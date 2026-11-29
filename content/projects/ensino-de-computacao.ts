@@ -21,6 +21,40 @@ const project: Project = {
       en: 'Four app screens on phones over a blue background: welcome with the robot mascot, tracks on History of Computing, the Internet and Computer Architecture, a quiz and the answer feedback for a question about ENIAC.',
     },
   },
+  gallery: [
+    {
+      src: '/projects/ensino-de-computacao/telas-finais.png',
+      caption: { pt: 'Telas finais', en: 'Final screens' },
+      alt: {
+        pt: 'Catorze telas finais do app: boas-vindas com o mascote robô, login, cadastro, trilhas com progresso, ranking geral por XP, lições sobre o surgimento da internet e perguntas de múltipla escolha e com imagens, com as respostas “Correto!” em azul e “Erro!” em vermelho.',
+        en: 'Fourteen final app screens: welcome with the robot mascot, login, sign-up, tracks with progress, an overall XP ranking, lessons on how the internet began, and multiple-choice and image questions, with the “Correto!” (correct) feedback in blue and “Erro!” (wrong) in red.',
+      },
+    },
+    {
+      src: '/projects/ensino-de-computacao/evolucao-wireframe-final.png',
+      caption: { pt: 'Do wireframe à versão final', en: 'From wireframe to final' },
+      alt: {
+        pt: 'Evolução de duas telas em três etapas: a Landing passa do wireframe em cinza para uma versão intermediária com um astronauta e texto provisório, e chega à versão final com o mascote robô; a Task passa do wireframe para a pergunta com três opções e o botão Responder.',
+        en: 'Two screens evolving in three steps: the Landing goes from a grey wireframe to an intermediate version with an astronaut and placeholder text, then to the final version with the robot mascot; the Task goes from wireframe to a question with three options and the Responder (answer) button.',
+      },
+    },
+    {
+      src: '/projects/ensino-de-computacao/style-guide.png',
+      caption: { pt: 'Guia de estilo', en: 'Style guide' },
+      alt: {
+        pt: 'Guia de estilo: tipografia Poppins em quatro pesos, paleta de sete cores entre cinzas, lilás, azul e vermelho, componentes de navegação e de trilha, conjunto de ícones e variações do card de trilha com barra de progresso.',
+        en: 'Style guide: Poppins typography in four weights, a seven-color palette of greys, lilac, blue and red, navigation and track components, an icon set and variations of the track card with a progress bar.',
+      },
+    },
+    {
+      src: '/projects/ensino-de-computacao/mockup-iphone.png',
+      caption: { pt: 'Detalhe das telas', en: 'Screen close-up' },
+      alt: {
+        pt: 'Detalhe de três celulares sobre fundo azul: boas-vindas com o mascote robô, trilhas pendentes com progresso e uma pergunta respondida corretamente com a faixa “Certo!”.',
+        en: 'Close-up of three phones over a blue background: welcome with the robot mascot, pending tracks with progress and a correctly answered question with the “Certo!” (correct) banner.',
+      },
+    },
+  ],
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['Começou como meu TCC em Engenharia de Software. Usa gamificação para ensinar história da computação, história da internet e arquitetura de computadores a jovens.'] },

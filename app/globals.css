@@ -2052,6 +2052,55 @@ a.card:focus-visible {
   }
 }
 
+/* Loading skeleton for project pages */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.sk {
+  background: var(--surface-muted);
+  border-radius: 6px;
+}
+
+.sk-back {
+  width: 72px;
+  height: 20px;
+  margin-top: 12px;
+}
+
+.sk-label {
+  width: 160px;
+  height: 14px;
+}
+
+.sk-title {
+  width: min(420px, 80%);
+  height: 56px;
+  margin-top: 18px;
+  border-radius: 8px;
+}
+
+.sk-line {
+  width: min(640px, 100%);
+  height: 22px;
+  margin-top: 24px;
+}
+
+.sk-short {
+  width: min(420px, 70%);
+  margin-top: 10px;
+}
+
+.sk-cover {
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+}
+
 /* ==========================================================================
    Motion — enter once on scroll; nothing with reduced motion.
    ========================================================================== */

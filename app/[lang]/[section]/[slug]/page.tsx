@@ -6,6 +6,7 @@ import { getDictionary, contact } from '@/content';
 import { getProject, nextProject, projects } from '@/content/projects';
 import type { Project } from '@/content/types';
 import { isLocale, otherLocale, projectHref, projectSegment, locales, type Locale } from '@/lib/i18n';
+import { blurProps } from '@/lib/blur';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Cover } from '@/components/Cover';
@@ -179,6 +180,8 @@ export default async function ProjectPage({ params }: Params) {
                             alt={g.alt[locale]}
                             width={1600}
                             height={1000}
+                            {...blurProps(g.src)}
+                            fetchPriority="low"
                             sizes={project.gallery!.length % 3 === 0 ? '(min-width: 1248px) 384px, (min-width: 761px) 33vw, 100vw' : '(min-width: 1248px) 600px, (min-width: 761px) 50vw, 100vw'}
                           />
                         </a>

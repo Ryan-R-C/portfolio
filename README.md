@@ -41,6 +41,18 @@ Texto entre `[colchetes]` é lacuna a preencher: aparece com sublinhado tracejad
 
 O cliente do Admissão Digital é confidencial: o site diz apenas "empresa cliente da Stefanini".
 
+## Desempenho
+
+- Imagens servidas por `next/image` só em **WebP**. O AVIF é ~40% menor, mas leva 0,7–0,9 s para codificar cada imagem com o cache vazio (o que acontece a cada deploy), contra ~0,1 s do WebP.
+- Prévias borradas (`placeholder="blur"`) em capas, galerias e foto, geradas em `content/blur.json`. **Depois de adicionar ou trocar uma imagem em `public/`, rode:**
+
+```bash
+npm run blur
+```
+
+- Imagens da galeria com `fetchPriority="low"`, para a capa chegar primeiro (efeito visível com HTTP/2, como na Vercel).
+- `app/[lang]/[section]/[slug]/loading.tsx` mostra o esqueleto da página de projeto logo no clique quando a página ainda não foi pré-carregada.
+
 ## Acessibilidade e qualidade
 
 - Contraste AA em toda a paleta; foco visível (anel de 2 px em `accent`) em todo elemento interativo.

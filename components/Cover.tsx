@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { Project } from '@/content/types';
+import { blurProps } from '@/lib/blur';
 
 type Props = {
   kind: Project['cover'];
@@ -15,7 +16,7 @@ export function Cover({ kind, label, image, sizes = '(min-width: 1280px) 384px, 
     return (
       <div className="cover has-image">
         <div className="cover-in">
-          <Image src={image.src} alt={image.alt} fill sizes={sizes} priority={priority} />
+          <Image src={image.src} alt={image.alt} fill sizes={sizes} priority={priority} {...blurProps(image.src)} />
         </div>
       </div>
     );

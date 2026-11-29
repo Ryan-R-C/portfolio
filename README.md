@@ -18,7 +18,7 @@ npm run dev
 npm run build
 ```
 
-Defina `NEXT_PUBLIC_SITE_URL` na Vercel com o domínio final (usado em `canonical`, `hreflang`, sitemap e Open Graph).
+No ar em **https://ryancosta.vercel.app** (projeto `ryancosta` na Vercel). `NEXT_PUBLIC_SITE_URL` define o domínio usado em `canonical`, `hreflang`, sitemap e Open Graph; sem ela, o padrão é `https://ryancosta.vercel.app`.
 
 ## Estrutura
 

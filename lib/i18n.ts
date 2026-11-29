@@ -51,5 +51,5 @@ export function ogBase(locale: Locale) {
 }
 
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://new-portfolio-16cx-ryanrcs-projects.vercel.app'
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ryancosta.vercel.app'
 ).replace(/\/$/, '');

@@ -8,6 +8,7 @@ Site pessoal de Ryan Costa, **Engenheiro de IA Full Stack Sênior** (o cargo for
 
 - Repositório: `Ryan-R-C/portfolio`. Base `main` (só um commit inicial vazio); trabalho no branch `claude/zen-ramanujan-x0tq40`, PR #1.
 - Design de referência (canvas no claude.ai): https://claude.ai/artifact/6A5gZWagrsayEyxVioW9b7 — artboards de desktop, mobile, hero escuro, componentes e páginas de projeto. O código é a fonte de verdade; o canvas foi mantido em sincronia com os textos, mas ainda tem capas desenhadas em CSS.
+- Produção: **https://ryancosta.vercel.app** (projeto Vercel `ryancosta`, time ryanrcs-projects; também responde em ryanrc.vercel.app e ryan-costa.vercel.app). `NEXT_PUBLIC_SITE_URL` definida em produção. Os projetos `new-portfolio` e `new-portfolio-16cx` são o site antigo — não mexer.
 - O briefing aprovado ("Contexto para o novo design", 29/11/2026) prevalece sobre a auditoria do site antigo.
 
 ## Stack e estrutura

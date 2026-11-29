@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Project } from '@/content/types';
+import { stackOf } from '@/content/projects';
 import { projectHref, type Locale } from '@/lib/i18n';
 import { Cover } from './Cover';
 import { ArrowRight } from './Icons';
@@ -14,7 +15,7 @@ export function ProjectCard({ project, locale, viewLabel }: { project: Project; 
         <h3 className="h3">{project.title[locale]}</h3>
         <p className="small muted">{project.summary[locale]}</p>
         <ul className="chips" aria-label="Stack">
-          {project.stack.map((s) => (
+          {stackOf(project, locale).map((s) => (
             <li key={s} className={s.startsWith('[') ? 'chip chip-ph' : 'chip'}>
               <Text>{s}</Text>
             </li>

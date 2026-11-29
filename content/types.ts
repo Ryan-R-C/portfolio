@@ -106,7 +106,8 @@ export type Project = {
   title: Localized;
   type: Localized;
   summary: Localized;
-  stack: string[];
+  /** Tech names; use { pt, en } only for an item that needs translating. */
+  stack: (string | Localized)[];
   links: ProjectLink[];
   /** Extra facts shown in the case-study header (label → value). */
   facts?: Localized<{ label: string; value: string }[]>;

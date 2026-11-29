@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getDictionary, contact } from '@/content';
-import { getProject, nextProject, projects } from '@/content/projects';
+import { getProject, nextProject, projects, stackOf } from '@/content/projects';
 import type { Project } from '@/content/types';
 import { isLocale, ogBase, otherLocale, projectHref, projectSegment, locales, type Locale } from '@/lib/i18n';
 import { blurProps } from '@/lib/blur';
@@ -115,7 +115,7 @@ export default async function ProjectPage({ params }: Params) {
                 <div className="project-stack">
                   <span className="label">{t.project.stackLabel}</span>
                   <ul className="chips">
-                    {project.stack.map((s) => (
+                    {stackOf(project, locale).map((s) => (
                       <li key={s} className="chip">
                         {s}
                       </li>
@@ -137,7 +137,7 @@ export default async function ProjectPage({ params }: Params) {
                 <dt className="label">{t.project.stackLabel}</dt>
                 <dd>
                   <ul className="chips">
-                    {project.stack.map((s) => (
+                    {stackOf(project, locale).map((s) => (
                       <li key={s} className={isPlaceholder(s) ? 'chip chip-ph' : 'chip'}>
                         {s}
                       </li>

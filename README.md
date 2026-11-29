@@ -51,7 +51,16 @@ npm run blur
 ```
 
 - Imagens da galeria com `fetchPriority="low"`, para a capa chegar primeiro (efeito visível com HTTP/2, como na Vercel).
+- CSS embutido no HTML (`experimental.inlineCss`): elimina a requisição que bloqueava a renderização. Com 4G real (Lighthouse, aceleração `devtools`, mediana de 3), o primeiro desenho caiu de ~1,6 s para ~0,9 s na home e nas páginas de projeto.
+- Foto do hero (LCP no mobile) com `priority` e `fetchPriority="high"`.
 - `app/[lang]/[section]/[slug]/loading.tsx` mostra o esqueleto da página de projeto logo no clique quando a página ainda não foi pré-carregada.
+
+## SEO
+
+- `title`, `description`, `canonical` e `hreflang` (pt-BR, en, x-default) em todas as páginas; sitemap com alternâncias de idioma; `robots.txt`.
+- Open Graph e Twitter completos (site_name, locale, locale:alternate), imagem 1200 × 630 por página com texto alternativo no idioma da página.
+- JSON-LD `Person` na home. Favicon, ícone e apple-touch-icon em `app/` (monograma RC, Geist).
+- Lighthouse (mobile, simulado): SEO 100, acessibilidade 100, boas práticas 100, desempenho 93–97.
 
 ## Acessibilidade e qualidade
 

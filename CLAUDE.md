@@ -72,6 +72,8 @@ npm run blur
 - Em `public/projects/<slug>/` (`cover.png` 16:10 + telas da galeria) e `public/ryan-costa.png` (foto 4:5, 434×542).
 - Ao receber imagens: largura máxima 1600 px, salvar sem canal alfa se for todo opaco, texto alternativo em PT e EN (descritivo; nos cards a capa é decorativa, `alt=""`), conferir os dois temas, depois `npm run blur`.
 - Pastas `originais/` dos zips enviados são só referência: não vão para o repositório.
+- CSS embutido no HTML (`experimental.inlineCss` em `next.config.ts`): ~0,7 s a menos no primeiro desenho em 4G. Não remover sem medir.
+- `stack` de projeto aceita `{ pt, en }` para itens que precisam de tradução (ex.: IA generativa); renderizar com `stackOf(project, locale)`.
 - `next/image` só em WebP (AVIF custava 0,7–0,9 s de codificação a frio por imagem). Galeria com `fetchPriority="low"`; 3 colunas quando o total é múltiplo de 3, senão 2.
 
 ## Pendências conhecidas

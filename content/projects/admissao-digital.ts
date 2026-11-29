@@ -10,7 +10,7 @@ const project: Project = {
     pt: 'Plataforma de admissão via WhatsApp, conduzida por IA, que processa mais de 500 contratações por mês, incluindo pessoas que não sabem ler.',
     en: "A WhatsApp-based, AI-driven onboarding platform that processes 500+ hires a month, including people who can't read.",
   },
-  stack: ['n8n', 'WhatsApp', 'OCR', 'OpenAI TTS', 'IA generativa'],
+  stack: ['n8n', 'WhatsApp', 'OCR', 'OpenAI TTS', { pt: 'IA generativa', en: 'Generative AI' }],
   links: [],
   facts: {
     pt: [

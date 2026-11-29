@@ -1,4 +1,5 @@
 import type { Project } from '../types';
+import type { Locale } from '@/lib/i18n';
 import admissaoDigital from './admissao-digital';
 import evoikio from './evoikio';
 import ensinoDeComputacao from './ensino-de-computacao';
@@ -27,4 +28,9 @@ export function getProject(slug: string) {
 export function nextProject(slug: string) {
   const i = projects.findIndex((p) => p.slug === slug);
   return projects[(i + 1) % projects.length];
+}
+
+/** Stack items in the given language. */
+export function stackOf(project: Project, locale: Locale): string[] {
+  return project.stack.map((s) => (typeof s === 'string' ? s : s[locale]));
 }

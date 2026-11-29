@@ -1649,6 +1649,10 @@ a.card:focus-visible {
   }
 }
 
+.gallery.gallery-few {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .gallery-item img {
   display: block;
   width: 100%;
@@ -2003,7 +2007,8 @@ a.card:focus-visible {
     left: 12px;
     bottom: 10px;
   }
-  .gallery {
+  .gallery,
+  .gallery.gallery-few {
     grid-template-columns: 1fr;
     gap: 12px;
   }

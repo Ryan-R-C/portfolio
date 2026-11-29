@@ -10,7 +10,7 @@ const project: Project = {
     en: 'Site for my first freelance client, with semantic HTML and a hand-built slider.',
   },
   stack: ['HTML', 'CSS', 'JavaScript'],
-  links: [{ kind: 'site', href: 'https://barbearia-do-parra.github.io/atendimento/' }],
+  links: [{ kind: 'github', href: 'https://github.com/Ryan-R-C/Barbershop-Client' }],
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['Meu primeiro cliente como freelancer.'] },

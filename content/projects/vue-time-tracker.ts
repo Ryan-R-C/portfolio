@@ -10,7 +10,7 @@ const project: Project = {
     en: 'Task timer with dark mode and notes, built with Vue 3.',
   },
   stack: ['Vue 3', 'Bulma'],
-  links: [{ kind: 'site', href: 'https://vue-js-time-tracker.netlify.app/' }],
+  links: [{ kind: 'github', href: 'https://github.com/Ryan-R-C/VueJsTimeTracker' }],
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['Projeto do curso de Vue.js da Alura.'] },

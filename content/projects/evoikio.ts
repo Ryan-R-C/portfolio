@@ -10,8 +10,7 @@ const project: Project = {
     en: 'Real estate app prototype built around UX, with landlord–tenant chat.',
   },
   stack: ['Figma'],
-  // TODO: URL do Figma do site atual.
-  links: [{ kind: 'figma' }],
+  links: [{ kind: 'figma', href: 'https://www.figma.com/design/Y8U4wxI6CvaAF3RtdSdvPQ/Prot%C3%B3tipo-Ev%C3%B3ikio?node-id=0-1' }],
   gallerySlots: 3,
   sections: {
     pt: [

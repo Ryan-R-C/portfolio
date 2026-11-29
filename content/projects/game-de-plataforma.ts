@@ -11,6 +11,22 @@ const project: Project = {
   },
   stack: ['HTML', 'CSS', 'JavaScript', 'Canvas'],
   links: [{ kind: 'github', href: 'https://github.com/Ryan-R-C/Plataformer-js-game' }],
+  coverImage: {
+    src: '/projects/game-de-plataforma/cover.png',
+    alt: {
+      pt: 'Fase do jogo: personagem astronauta pulando sobre plataformas num cenário verde e azul.',
+      en: 'Game level: an astronaut character jumping across platforms in a green and blue scene.',
+    },
+  },
+  gallery: [
+    {
+      src: '/projects/game-de-plataforma/screen.png',
+      alt: {
+        pt: 'Cena do jogo em tela cheia, com o personagem no alto de uma plataforma.',
+        en: 'Full-screen game scene with the character on top of a platform.',
+      },
+    },
+  ],
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['Jogo de plataforma feito do zero, sem frameworks nem bibliotecas.'] },

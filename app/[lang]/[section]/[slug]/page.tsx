@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getDictionary, contact } from '@/content';
@@ -160,10 +161,24 @@ export default async function ProjectPage({ params }: Params) {
             />
           ) : (
             <>
-              <div className="cover-lg">
-                <Cover kind={project.cover} label={t.project.coverLabel} />
+              <div className={project.coverImage ? 'cover-lg has-image' : 'cover-lg'}>
+                <Cover
+                  kind={project.cover}
+                  label={t.project.coverLabel}
+                  image={project.coverImage ? { src: project.coverImage.src, alt: project.coverImage.alt[locale] } : undefined}
+                  sizes="(min-width: 1248px) 1200px, 100vw"
+                  priority
+                />
               </div>
-              {project.gallerySlots ? (
+              {project.gallery?.length ? (
+                <ul className={project.gallery.length < 3 ? 'gallery gallery-few' : 'gallery'}>
+                  {project.gallery.map((g) => (
+                    <li key={g.src} className="gallery-item">
+                      <Image src={g.src} alt={g.alt[locale]} width={1600} height={1000} sizes="(min-width: 1248px) 600px, (min-width: 761px) 50vw, 100vw" />
+                    </li>
+                  ))}
+                </ul>
+              ) : project.gallerySlots ? (
                 <ul className="gallery">
                   {Array.from({ length: project.gallerySlots }, (_, i) => (
                     <li key={i} className="gallery-slot">

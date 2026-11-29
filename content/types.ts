@@ -99,6 +99,8 @@ export type ProjectLink = { kind: 'github' | 'site' | 'figma'; href?: string; /*
 
 export type ProjectSection = { id: string; heading: string; body: string[]; items?: { title: string; text: string }[] };
 
+export type ProjectImage = { src: string; alt: Localized };
+
 export type Project = {
   slug: string;
   featured?: boolean;
@@ -111,6 +113,10 @@ export type Project = {
   /** Extra facts shown in the case-study header (label → value). */
   facts?: Localized<{ label: string; value: string }[]>;
   sections: Localized<ProjectSection[]>;
+  /** 16:10 cover (1600 px wide) under /public/projects/<slug>/. Falls back to a CSS mockup. */
+  coverImage?: ProjectImage;
+  /** Extra screens for the project page. */
+  gallery?: ProjectImage[];
   /** Number of gallery slots to reserve until real screenshots exist. */
   gallerySlots?: number;
 };

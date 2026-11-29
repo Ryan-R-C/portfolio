@@ -11,6 +11,22 @@ const project: Project = {
   },
   stack: ['Vue 3', 'Bulma'],
   links: [{ kind: 'github', href: 'https://github.com/Ryan-R-C/VueJsTimeTracker' }],
+  coverImage: {
+    src: '/projects/vue-time-tracker/cover.png',
+    alt: {
+      pt: 'Cronômetro de tarefas: campo da tarefa atual, botões start e stop e lista de tarefas com o tempo registrado.',
+      en: 'Task timer: current task field, start and stop buttons and a list of tasks with tracked time.',
+    },
+  },
+  gallery: [
+    {
+      src: '/projects/vue-time-tracker/screen.png',
+      alt: {
+        pt: 'Lista de tarefas do Time Tracker com o botão para ativar o modo escuro.',
+        en: 'Time Tracker task list with the button to turn on dark mode.',
+      },
+    },
+  ],
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['Projeto do curso de Vue.js da Alura.'] },

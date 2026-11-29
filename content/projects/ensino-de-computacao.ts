@@ -14,6 +14,13 @@ const project: Project = {
     { kind: 'github', href: 'https://github.com/Ryan-R-C/computer-education-for-teenagers-app', label: { pt: 'GitHub · front-end', en: 'GitHub · front end' } },
     { kind: 'github', href: 'https://github.com/Ryan-R-C/computer-education-backend', label: { pt: 'GitHub · back-end', en: 'GitHub · back end' } },
   ],
+  coverImage: {
+    src: '/projects/ensino-de-computacao/cover.png',
+    alt: {
+      pt: 'Quatro telas do app: boas-vindas com o mascote robô, trilhas de História da Computação, da Internet e Arquitetura de Computadores, um quiz e um texto sobre o ENIAC.',
+      en: 'Four app screens: welcome with the robot mascot, tracks on History of Computing, the Internet and Computer Architecture, a quiz and a page about ENIAC.',
+    },
+  },
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['Começou como meu TCC em Engenharia de Software. Usa gamificação para ensinar história da computação, história da internet e arquitetura de computadores a jovens.'] },

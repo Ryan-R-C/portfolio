@@ -1,10 +1,25 @@
+import Image from 'next/image';
 import type { Project } from '@/content/types';
 
-/**
- * Standardized 16:10 cover drawn in CSS until real screenshots are added
- * under /public/projects/<slug>/ (see README). Decorative only.
- */
-export function Cover({ kind, label }: { kind: Project['cover']; label?: string }) {
+type Props = {
+  kind: Project['cover'];
+  label?: string;
+  /** Real cover; without it a CSS mockup in the same framing is drawn. */
+  image?: { src: string; alt: string };
+  sizes?: string;
+  priority?: boolean;
+};
+
+export function Cover({ kind, label, image, sizes = '(min-width: 1280px) 384px, (min-width: 761px) 50vw, 100vw', priority }: Props) {
+  if (image) {
+    return (
+      <div className="cover has-image">
+        <div className="cover-in">
+          <Image src={image.src} alt={image.alt} fill sizes={sizes} priority={priority} />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="cover" aria-hidden="true">
       <div className="cover-in">

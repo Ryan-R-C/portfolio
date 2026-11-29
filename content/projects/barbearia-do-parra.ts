@@ -11,6 +11,22 @@ const project: Project = {
   },
   stack: ['HTML', 'CSS', 'JavaScript'],
   links: [{ kind: 'github', href: 'https://github.com/Ryan-R-C/Barbershop-Client' }],
+  coverImage: {
+    src: '/projects/barbearia-do-parra/cover.png',
+    alt: {
+      pt: 'Página inicial do site da Barbearia do Parra, com o título “Um lugar de homem com estilo” e o menu com agendamento.',
+      en: "Home page of Parra's Barbershop site, with the headline “Um lugar de homem com estilo” and a booking menu.",
+    },
+  },
+  gallery: [
+    {
+      src: '/projects/barbearia-do-parra/screen.png',
+      alt: {
+        pt: 'Topo do site em tela cheia: menu com Sobre, Preços, Mural, Agendar, Facebook e Instagram.',
+        en: 'Full-width top of the site: menu with About, Prices, Wall, Booking, Facebook and Instagram.',
+      },
+    },
+  ],
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['Meu primeiro cliente como freelancer.'] },

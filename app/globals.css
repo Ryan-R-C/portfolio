@@ -1624,6 +1624,39 @@ a.card:focus-visible {
   }
 }
 
+/* Real cover images */
+.cover.has-image .cover-in {
+  position: relative;
+}
+
+.cover.has-image img {
+  object-fit: cover;
+}
+
+.cover-lg.has-image .cover {
+  aspect-ratio: 16 / 10;
+}
+
+:root[data-theme='dark'] .cover.has-image img,
+:root[data-theme='dark'] .gallery-item img {
+  filter: brightness(0.86);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .cover.has-image img,
+  :root:not([data-theme='light']) .gallery-item img {
+    filter: brightness(0.86);
+  }
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
 /* ==========================================================================
    Project pages
    ========================================================================== */

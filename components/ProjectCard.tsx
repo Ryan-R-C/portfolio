@@ -8,7 +8,7 @@ import { Text } from './Text';
 export function ProjectCard({ project, locale, viewLabel }: { project: Project; locale: Locale; viewLabel: string }) {
   return (
     <Link href={projectHref(locale, project.slug)} className="card project-card" data-reveal>
-      <Cover kind={project.cover} />
+      <Cover kind={project.cover} image={project.coverImage ? { src: project.coverImage.src, alt: '' } : undefined} />
       <div className="project-card-body">
         <p className="label">{project.type[locale]}</p>
         <h3 className="h3">{project.title[locale]}</h3>

@@ -26,7 +26,7 @@ const pt: Dictionary = {
     role: 'Engenheiro de IA Full Stack Sênior',
     name: 'Ryan Costa',
     tagline:
-      'Coloco IA em produção de ponta a ponta, do back-end à interface. Na Stefanini, lidero uma plataforma de admissão com IA via WhatsApp, pensada para incluir quem não sabe ler.',
+      'Coloco IA em produção de ponta a ponta, do back-end à interface. Na Stefanini, lidero um time de sete pessoas e uma plataforma de admissão com IA via WhatsApp, pensada para incluir quem não sabe ler.',
     ctaProjects: 'Ver projetos',
     ctaResume: 'Currículo (PDF)',
     status: 'Aberto a oportunidades',

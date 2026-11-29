@@ -26,7 +26,7 @@ const en: Dictionary = {
     role: 'Senior Full Stack AI Engineer',
     name: 'Ryan Costa',
     tagline:
-      "I take AI to production end to end, from back end to interface. At Stefanini, I lead an AI-driven hiring platform on WhatsApp, designed to include people who can't read.",
+      "I take AI to production end to end, from back end to interface. At Stefanini, I lead a team of seven and an AI-driven hiring platform on WhatsApp, designed to include people who can't read.",
     ctaProjects: 'View projects',
     ctaResume: 'Résumé (PDF)',
     status: 'Open to opportunities',

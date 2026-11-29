@@ -12,6 +12,7 @@ export function Photo({ alt }: { alt: string }) {
         height={542}
         sizes="(min-width: 761px) 384px, 60vw"
         priority
+        fetchPriority="high"
         {...blurProps('/ryan-costa.png')}
       />
     </div>

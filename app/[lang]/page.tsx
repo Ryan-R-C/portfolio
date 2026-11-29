@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { contact, getDictionary } from '@/content';
 import { cardProjects } from '@/content/projects';
-import { isLocale, projectHref, siteUrl, type Locale } from '@/lib/i18n';
+import { isLocale, projectHref, siteUrl, type Locale, ogBase } from '@/lib/i18n';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { SectionHead } from '@/components/SectionHead';
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       canonical: `/${lang}`,
       languages: { 'pt-BR': '/pt', en: '/en', 'x-default': '/en' },
     },
-    openGraph: { title: t.meta.title, description: t.meta.description, url: `/${lang}` },
+    openGraph: { type: 'website', ...ogBase(lang), title: t.meta.title, description: t.meta.description, url: `/${lang}` },
   };
 }
 

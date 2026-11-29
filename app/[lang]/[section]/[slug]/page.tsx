@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { getDictionary, contact } from '@/content';
 import { getProject, nextProject, projects } from '@/content/projects';
 import type { Project } from '@/content/types';
-import { isLocale, otherLocale, projectHref, projectSegment, locales, type Locale } from '@/lib/i18n';
+import { isLocale, ogBase, otherLocale, projectHref, projectSegment, locales, type Locale } from '@/lib/i18n';
 import { blurProps } from '@/lib/blur';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -43,9 +43,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description,
     alternates: {
       canonical: projectHref(locale, slug),
-      languages: { 'pt-BR': projectHref('pt', slug), en: projectHref('en', slug) },
+      languages: { 'pt-BR': projectHref('pt', slug), en: projectHref('en', slug), 'x-default': projectHref('en', slug) },
     },
-    openGraph: { type: 'article', title: `${title} — Ryan Costa`, description, url: projectHref(locale, slug) },
+    openGraph: { type: 'article', ...ogBase(locale), title: `${title} — Ryan Costa`, description, url: projectHref(locale, slug) },
   };
 }
 

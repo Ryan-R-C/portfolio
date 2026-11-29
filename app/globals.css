@@ -992,6 +992,7 @@ a.card:focus-visible {
 
 .flow-legend {
   margin-top: 24px;
+  color: var(--text-2);
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;

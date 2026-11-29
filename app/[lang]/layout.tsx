@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import { getDictionary, contact } from '@/content';
-import { htmlLang, isLocale, locales, siteUrl } from '@/lib/i18n';
+import { htmlLang, isLocale, locales, ogBase, siteUrl } from '@/lib/i18n';
 import { ThemeScript } from '@/components/ThemeScript';
 import '../globals.css';
 
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: { default: t.meta.title, template: '%s — Ryan Costa' },
     description: t.meta.description,
     authors: [{ name: 'Ryan Costa', url: contact.linkedin }],
-    openGraph: { type: 'website', siteName: 'Ryan Costa', locale: lang === 'pt' ? 'pt_BR' : 'en_US' },
+    openGraph: { type: 'website', ...ogBase(lang) },
     twitter: { card: 'summary_large_image' },
   };
 }

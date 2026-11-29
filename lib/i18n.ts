@@ -40,6 +40,16 @@ export function localeFromAcceptLanguage(header: string | null): Locale {
 
 export const LOCALE_COOKIE = 'lang';
 
+const ogLocale: Record<Locale, string> = { pt: 'pt_BR', en: 'en_US' };
+
+/**
+ * Open Graph fields every page needs. A page's `openGraph` replaces the
+ * layout's instead of merging with it, so pages spread this in.
+ */
+export function ogBase(locale: Locale) {
+  return { siteName: 'Ryan Costa', locale: ogLocale[locale], alternateLocale: [ogLocale[otherLocale(locale)]] };
+}
+
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://new-portfolio-16cx-ryanrcs-projects.vercel.app'
 ).replace(/\/$/, '');

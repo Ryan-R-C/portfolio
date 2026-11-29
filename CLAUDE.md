@@ -1,0 +1,86 @@
+# CLAUDE.md — portfólio de Ryan Costa
+
+Memória do projeto para sessões futuras. Leia antes de mexer no código ou no conteúdo.
+
+## O que é
+
+Site pessoal de Ryan Costa, **Engenheiro de IA Full Stack Sênior** (o cargo formal na Stefanini, "Desenvolvedor Full Stack Sênior", aparece só na trajetória). Público: recrutadores no Brasil e vagas remotas. Bilíngue PT/EN.
+
+- Repositório: `Ryan-R-C/portfolio`. Base `main` (só um commit inicial vazio); trabalho no branch `claude/zen-ramanujan-x0tq40`, PR #1.
+- Design de referência (canvas no claude.ai): https://claude.ai/artifact/6A5gZWagrsayEyxVioW9b7 — artboards de desktop, mobile, hero escuro, componentes e páginas de projeto. O código é a fonte de verdade; o canvas foi mantido em sincronia com os textos, mas ainda tem capas desenhadas em CSS.
+- O briefing aprovado ("Contexto para o novo design", 29/11/2026) prevalece sobre a auditoria do site antigo.
+
+## Stack e estrutura
+
+Next.js 15 (App Router, geração estática) na Vercel, TypeScript, CSS global com tokens (`app/globals.css`), fontes `geist`.
+
+| Caminho | Papel |
+| --- | --- |
+| `content/pt.ts`, `content/en.ts` | Todos os textos, um arquivo por idioma (tipos em `content/types.ts`) |
+| `content/projects/<slug>.ts` | Um arquivo por projeto (PT+EN); ordem em `content/projects/index.ts` |
+| `app/[lang]/page.tsx` | Página principal |
+| `app/[lang]/[section]/[slug]/page.tsx` | Página de projeto (`/pt/projetos/<slug>`, `/en/projects/<slug>`) + `loading.tsx` (esqueleto) |
+| `middleware.ts` | `/` → `/pt` ou `/en` (cookie `lang`, senão `Accept-Language`) |
+| `lib/og.tsx` + `opengraph-image.tsx` | Imagens de compartilhamento 1200×630 (foto na home, capa no projeto) |
+| `content/blur.json` | Prévias borradas das imagens (gerado; ver abaixo) |
+
+Slugs: `admissao-digital` (estudo de caso, em destaque), `evoikio`, `ensino-de-computacao`, `game-de-plataforma`, `vue-time-tracker`, `react-native-news`, `barbearia-do-parra`.
+
+## Comandos
+
+```bash
+npm run dev
+```
+
+```bash
+npm run build
+```
+
+```bash
+npm run blur
+```
+
+`npm run blur` regenera `content/blur.json`; **rode sempre que adicionar ou trocar imagem em `public/`**. `npm run lint` roda `tsc --noEmit`.
+
+## Regras de design (V1 Editorial claro)
+
+- Tokens como variáveis CSS em `:root` e `[data-theme='dark']`, com fallback por `prefers-color-scheme`. Tema aplicado antes da primeira pintura (`components/ThemeScript.tsx`).
+- Geist (corpo/títulos) + Geist Mono (rótulos, datas, tags, números). Um único azul (`--accent`) por bloco.
+- Botões 44 px, cantos 8 px; cards cantos 12 px, sem sombra; chips mono 12 px cantos 6 px.
+- Seção abre com "NN — Nome" em mono, título grande e linha fina. Espaço entre seções 128 px (72 px no mobile).
+- Movimento: só entrada ao rolar (8 px, 200 ms, uma vez) e hover de 150 ms. **Sem animação contínua**, sem parallax; respeitar `prefers-reduced-motion`.
+- Acessibilidade: foco visível (anel 2 px accent), um `h1` por página, link "Pular para o conteúdo", menu mobile com foco preso e Esc.
+- Nada de citações, coluna "Getting Personal", filtros de portfólio, modal de projeto, bandeiras no seletor de idioma, AngularJS/jQuery/Heroku/WordPress.
+
+## Conteúdo: fatos confirmados pelo Ryan
+
+- Faixa de números: **5+ anos · 7 pessoas (devs, suporte e QA) · +50%**. O "500+/mês" foi retirado da faixa a pedido; continua no destaque do Admissão Digital.
+- Time atual: 5 devs plenos, 1 suporte, 1 QA (com PO e Tech Lead).
+- Datas: Stefanini ago 2025 – atual; Facilita Jurídico ago 2024 – ago 2025; 42 Dias / Symtropy nov 2021 – ago 2024; freelancer abr 2021; "Hello World" jul 2019.
+- Formação: Engenharia de Software, UNINTER, **em andamento** — mostrar com pouca visibilidade (último item da trajetória).
+- TypeScript: desde 2020 (mesma data do JavaScript).
+- **Admissão Digital — cliente confidencial.** O site diz só "empresa cliente da Stefanini". Nunca nomear o cliente em código, commit, PR ou texto público. Stack: n8n, WhatsApp, OCR, OpenAI TTS (fluxo em áudio para quem não lê), IA generativa.
+- Fluxo da admissão: manter na versão básica (5 etapas, sem detalhar cada etapa).
+- Agentes de IA (+50%): Codex e Claude Code, documentação em Markdown por camada; tarefas simples de 3 para 1,5 dia.
+- Links de projeto apontam para o **código-fonte** (GitHub); Evóikio aponta para o Figma. Ensino de Computação tem dois repositórios (front-end e back-end).
+- Não inventar números, empresas nem resultados. Texto entre `[colchetes]` é lacuna e aparece tracejado.
+
+## Imagens
+
+- Em `public/projects/<slug>/` (`cover.png` 16:10 + telas da galeria) e `public/ryan-costa.png` (foto 4:5, 434×542).
+- Ao receber imagens: largura máxima 1600 px, salvar sem canal alfa se for todo opaco, texto alternativo em PT e EN (descritivo; nos cards a capa é decorativa, `alt=""`), conferir os dois temas, depois `npm run blur`.
+- Pastas `originais/` dos zips enviados são só referência: não vão para o repositório.
+- `next/image` só em WebP (AVIF custava 0,7–0,9 s de codificação a frio por imagem). Galeria com `fetchPriority="low"`; 3 colunas quando o total é múltiplo de 3, senão 2.
+
+## Pendências conhecidas
+
+- Foto: só 434 px de largura e ainda mostra microfone e copo (o brief pede recorte mais fechado e mais resolução).
+- Barbearia do Parra: `screen.png` (e a capa) cortam 61 px da esquerda — o título encosta na borda.
+- Capas de Ensino (fundo azul) e Evóikio (azul-marinho) fogem do padrão das demais (fundo neutro, tela centralizada).
+- Currículos em PDF ausentes em `public/` (links já apontam para `Ryan_Rodrigo_Costa_Currículo--Português.pdf` e `Ryan_Rodrigo_Costa_Curriculum_Vitae--English.pdf`). Não publicar o PDF com telefone sem o Ryan pedir.
+- Mobile da página principal tem ~11 telas (meta do brief: 10).
+
+## Fluxo de trabalho
+
+- Verificar mudanças visuais com `next build` + `next start` e capturas Playwright em 1440 e 390 px (também 320 px para rolagem horizontal), temas claro e escuro.
+- Commits em português, com as linhas de atribuição do ambiente; enviar para o branch do PR #1.

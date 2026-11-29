@@ -10,7 +10,10 @@ const project: Project = {
     en: 'Gamified platform that teaches computing fundamentals to teens.',
   },
   stack: ['React', 'Node.js', 'Express', 'MongoDB'],
-  links: [{ kind: 'github', href: 'https://github.com/Ryan-R-C/computer-education-for-teenagers-app' }],
+  links: [
+    { kind: 'github', href: 'https://github.com/Ryan-R-C/computer-education-for-teenagers-app', label: { pt: 'GitHub · front-end', en: 'GitHub · front end' } },
+    { kind: 'github', href: 'https://github.com/Ryan-R-C/computer-education-backend', label: { pt: 'GitHub · back-end', en: 'GitHub · back end' } },
+  ],
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['Começou como meu TCC em Engenharia de Software. Usa gamificação para ensinar história da computação, história da internet e arquitetura de computadores a jovens.'] },

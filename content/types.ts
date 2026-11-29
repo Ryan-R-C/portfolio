@@ -95,7 +95,7 @@ export type Dictionary = {
   };
 };
 
-export type ProjectLink = { kind: 'github' | 'site' | 'figma'; href?: string };
+export type ProjectLink = { kind: 'github' | 'site' | 'figma'; href?: string; /** Overrides the default label, e.g. to tell two repos apart. */ label?: Localized };
 
 export type ProjectSection = { id: string; heading: string; body: string[]; items?: { title: string; text: string }[] };
 

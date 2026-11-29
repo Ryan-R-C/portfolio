@@ -53,9 +53,9 @@ function ProjectLinks({ project, locale, labels }: { project: Project; locale: L
     <ul className="btn-row project-links">
       {project.links.map((l) =>
         l.href ? (
-          <li key={l.kind}>
+          <li key={l.href}>
             <a className="btn btn-secondary" href={l.href} target="_blank" rel="noopener">
-              {labels[l.kind]}
+              {l.label?.[locale] ?? labels[l.kind]}
               <ArrowUpRight />
             </a>
           </li>

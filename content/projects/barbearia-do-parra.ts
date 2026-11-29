@@ -14,16 +14,16 @@ const project: Project = {
   coverImage: {
     src: '/projects/barbearia-do-parra/cover.png',
     alt: {
-      pt: 'Página inicial do site da Barbearia do Parra, com o título “Um lugar de homem com estilo” e o menu com agendamento.',
-      en: "Home page of Parra's Barbershop site, with the headline “Um lugar de homem com estilo” and a booking menu.",
+      pt: 'Página inicial do site da Barbearia do Parra: logo, menu com agendamento e o título “Um lugar de homem com estilo” sobre a foto de uma cadeira de barbeiro.',
+      en: "Home page of Parra's Barbershop site: logo, booking menu and the headline “Um lugar de homem com estilo” over a photo of a barber chair.",
     },
   },
   gallery: [
     {
       src: '/projects/barbearia-do-parra/screen.png',
       alt: {
-        pt: 'Topo do site em tela cheia: menu com Sobre, Preços, Mural, Agendar, Facebook e Instagram.',
-        en: 'Full-width top of the site: menu with About, Prices, Wall, Booking, Facebook and Instagram.',
+        pt: 'Topo do site em tela cheia: cadeira de barbeiro e bancada de madeira ao fundo, com o menu Sobre, Preços, Mural, Agendar, Facebook e Instagram.',
+        en: 'Full-width top of the site: a barber chair and wooden counter in the background, with the About, Prices, Wall, Booking, Facebook and Instagram menu.',
       },
     },
   ],

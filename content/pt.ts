@@ -32,7 +32,7 @@ const pt: Dictionary = {
     status: 'Aberto a oportunidades',
     location: 'Brasil, remoto',
     email: 'E-mail',
-    photoAlt: 'Foto de Ryan Costa',
+    photoAlt: 'Ryan Costa sorrindo, de óculos e camiseta azul',
   },
   resumeHref: '/Ryan_Rodrigo_Costa_Currículo--Português.pdf',
   statsLabel: 'Números',

@@ -11,6 +11,13 @@ const project: Project = {
   },
   stack: ['React Native', 'Expo'],
   links: [{ kind: 'github', href: 'https://github.com/Ryan-R-C/Computer-React-Native-App' }],
+  coverImage: {
+    src: '/projects/react-native-news/cover.png',
+    alt: {
+      pt: 'Versão web do app em tema escuro: campo de busca no topo e cards de notícias com foto, título e botões de compartilhar.',
+      en: 'Web version of the app in dark mode: search field at the top and news cards with a photo, headline and share buttons.',
+    },
+  },
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['App multiplataforma com React Native e Expo.'] },

@@ -11,6 +11,13 @@ const project: Project = {
   },
   stack: ['Figma'],
   links: [{ kind: 'figma', href: 'https://www.figma.com/design/Y8U4wxI6CvaAF3RtdSdvPQ/Prot%C3%B3tipo-Ev%C3%B3ikio?node-id=0-1' }],
+  coverImage: {
+    src: '/projects/evoikio/cover.png',
+    alt: {
+      pt: 'Telas do protótipo do Evóikio em celulares inclinados sobre fundo azul-marinho: login, busca de imóveis em São Paulo, mapa, destinos em destaque e o anúncio de um sobrado em Pinheiros.',
+      en: 'Evóikio prototype screens on tilted phones over a navy background: login, property search in São Paulo, a map, featured destinations and a listing for a townhouse in Pinheiros.',
+    },
+  },
   gallerySlots: 3,
   sections: {
     pt: [

@@ -11,7 +11,7 @@ import { FlowDiagram } from '@/components/FlowDiagram';
 import { ProjectCard } from '@/components/ProjectCard';
 import { Timeline } from '@/components/Timeline';
 import { CopyEmail } from '@/components/CopyEmail';
-import { PhotoPlaceholder } from '@/components/PhotoPlaceholder';
+import { Photo } from '@/components/Photo';
 import { RevealObserver } from '@/components/RevealObserver';
 import { Text } from '@/components/Text';
 import { ArrowRight, ArrowUpRight, Download, GitHub, LinkedIn, Mail } from '@/components/Icons';
@@ -112,7 +112,7 @@ export default async function Home({ params }: Params) {
             </p>
           </div>
           <div className="hero-photo">
-            <PhotoPlaceholder alt={t.hero.photoAlt} />
+            <Photo alt={t.hero.photoAlt} />
           </div>
         </section>
 

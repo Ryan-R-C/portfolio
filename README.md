@@ -37,8 +37,8 @@ Texto entre `[colchetes]` é lacuna a preencher: aparece com sublinhado tracejad
 ## Pendências antes de publicar
 
 - [ ] Admissão Digital: confirmar as etapas do diagrama do fluxo (`featured.flow` em `content/pt.ts` / `en.ts`) e a linha de cada etapa na página do estudo de caso.
-- [ ] Foto 4:5 em `public/` e troca do `PhotoPlaceholder` por `next/image`.
-- [ ] Capas 16:10 por projeto em `public/projects/<slug>/` (hoje são desenhadas em CSS) e telas da galeria.
+- [ ] Foto: `public/ryan-costa.png` tem 434 × 542 px e ainda mostra microfone e copo; o brief pede recorte mais fechado no rosto e mais resolução.
+- [ ] Evóikio: telas do Figma para a galeria (hoje 3 espaços reservados) e capa com mais resolução (hoje 1080 px).
 - [ ] Currículos: `public/Ryan_Rodrigo_Costa_Currículo--Português.pdf` e `public/Ryan_Rodrigo_Costa_Curriculum_Vitae--English.pdf`, com o título alinhado ao do site.
 
 O cliente do Admissão Digital é confidencial: o site diz apenas "empresa cliente da Stefanini".

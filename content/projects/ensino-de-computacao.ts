@@ -17,8 +17,8 @@ const project: Project = {
   coverImage: {
     src: '/projects/ensino-de-computacao/cover.png',
     alt: {
-      pt: 'Quatro telas do app: boas-vindas com o mascote robô, trilhas de História da Computação, da Internet e Arquitetura de Computadores, um quiz e um texto sobre o ENIAC.',
-      en: 'Four app screens: welcome with the robot mascot, tracks on History of Computing, the Internet and Computer Architecture, a quiz and a page about ENIAC.',
+      pt: 'Quatro telas do app em celulares sobre fundo azul: boas-vindas com o mascote robô, trilhas de História da Computação, da Internet e Arquitetura de Computadores, um quiz e a correção de uma resposta sobre o ENIAC.',
+      en: 'Four app screens on phones over a blue background: welcome with the robot mascot, tracks on History of Computing, the Internet and Computer Architecture, a quiz and the answer feedback for a question about ENIAC.',
     },
   },
   sections: {

@@ -39,7 +39,6 @@ const en: Dictionary = {
   stats: [
     { value: '5+ years', label: 'building software professionally' },
     { value: '7 people', label: 'coordinated on my current team (devs, support, QA)' },
-    { value: '500+/mo', label: 'hires through the AI platform I lead' },
     { value: '+50%', label: 'team productivity with AI agents', accent: true },
   ],
   sections: {

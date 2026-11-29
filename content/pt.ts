@@ -39,7 +39,6 @@ const pt: Dictionary = {
   stats: [
     { value: '5+ anos', label: 'desenvolvendo profissionalmente' },
     { value: '7 pessoas', label: 'coordenadas no time atual (devs, suporte e QA)' },
-    { value: '500+/mês', label: 'admissões na plataforma com IA que lidero' },
     { value: '+50%', label: 'de produtividade do time com agentes de IA', accent: true },
   ],
   sections: {

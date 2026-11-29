@@ -784,7 +784,7 @@ a.card:focus-visible {
   }
   .hero-photo {
     width: 60%;
-    margin-top: 24px;
+    margin: 24px auto 0;
   }
   .stats-grid {
     grid-auto-flow: row;

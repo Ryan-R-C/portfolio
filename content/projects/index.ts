@@ -1,0 +1,30 @@
+import type { Project } from '../types';
+import admissaoDigital from './admissao-digital';
+import evoikio from './evoikio';
+import ensinoDeComputacao from './ensino-de-computacao';
+import gameDePlataforma from './game-de-plataforma';
+import vueTimeTracker from './vue-time-tracker';
+import reactNativeNews from './react-native-news';
+import barbeariaDoParra from './barbearia-do-parra';
+
+/** Display order: the featured case study first, then the project cards. */
+export const projects: Project[] = [
+  admissaoDigital,
+  evoikio,
+  ensinoDeComputacao,
+  gameDePlataforma,
+  vueTimeTracker,
+  reactNativeNews,
+  barbeariaDoParra,
+];
+
+export const cardProjects = projects.filter((p) => !p.featured);
+
+export function getProject(slug: string) {
+  return projects.find((p) => p.slug === slug);
+}
+
+export function nextProject(slug: string) {
+  const i = projects.findIndex((p) => p.slug === slug);
+  return projects[(i + 1) % projects.length];
+}

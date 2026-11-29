@@ -5,7 +5,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
   return (
     <ol className="timeline">
       {items.map((t) => (
-        <li key={t.date + t.role} className={t.current ? 'tl-item is-current' : t.ongoing ? 'tl-item is-ongoing' : 'tl-item'}>
+        <li key={t.date + t.role} className={t.current ? 'tl-item is-current' : 'tl-item'}>
           <span className="tl-date">{t.date}</span>
           <div className="tl-body">
             <span className="tl-dot" aria-hidden="true" />

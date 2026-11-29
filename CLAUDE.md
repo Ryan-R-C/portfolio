@@ -57,7 +57,7 @@ npm run blur
 - Faixa de números: **5+ anos · 7 pessoas (devs, suporte e QA) · +50%**. O "500+/mês" foi retirado da faixa a pedido; continua no destaque do Admissão Digital.
 - Time atual: 5 devs plenos, 1 suporte, 1 QA (com PO e Tech Lead).
 - Datas: Stefanini ago 2025 – atual; Facilita Jurídico ago 2024 – ago 2025; 42 Dias / Symtropy nov 2021 – ago 2024; freelancer abr 2021; "Hello World" jul 2019.
-- Formação: Engenharia de Software, UNINTER, **em andamento** — mostrar com pouca visibilidade (último item da trajetória).
+- Formação: **não aparece no site** (retirada da trajetória a pedido do Ryan). Não reincluir.
 - TypeScript: desde 2020 (mesma data do JavaScript).
 - **Admissão Digital — cliente confidencial.** O site diz só "empresa cliente da Stefanini". Nunca nomear o cliente em código, commit, PR ou texto público. Stack: n8n, WhatsApp, OCR, OpenAI TTS (fluxo em áudio para quem não lê), IA generativa.
 - Fluxo da admissão: manter na versão básica (5 etapas, sem detalhar cada etapa).

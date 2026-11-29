@@ -105,7 +105,6 @@ const en: Dictionary = {
       },
       { date: 'Apr 2021', org: 'Freelancer', role: "First client: Parra's Barbershop." },
       { date: 'Jul 2019', role: 'First “Hello World”, in Python.' },
-      { date: 'Education', role: 'Software Engineering · UNINTER, in progress.', ongoing: true },
     ],
   },
   stack: {

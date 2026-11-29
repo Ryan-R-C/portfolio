@@ -105,7 +105,6 @@ const pt: Dictionary = {
       },
       { date: 'abr 2021', org: 'Freelancer', role: 'Primeiro cliente: Barbearia do Parra.' },
       { date: 'jul 2019', role: 'Primeiro “Hello World”, em Python.' },
-      { date: 'Formação', role: 'Engenharia de Software · UNINTER, em andamento.', ongoing: true },
     ],
   },
   stack: {

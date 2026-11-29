@@ -14,7 +14,6 @@ export type TimelineItem = {
   role: string;
   line?: string;
   current?: boolean;
-  ongoing?: boolean;
 };
 
 export type StackPrincipal = { name: string; abbr: string; since: string; line: string };

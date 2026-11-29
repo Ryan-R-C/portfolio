@@ -1331,11 +1331,6 @@ a.card:focus-visible {
   background: var(--accent);
 }
 
-.is-ongoing .tl-dot {
-  background: var(--bg);
-  box-shadow: inset 0 0 0 1px var(--text-2);
-}
-
 .tl-org {
   font-weight: 500;
 }

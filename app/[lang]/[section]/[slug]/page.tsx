@@ -169,10 +169,21 @@ export default async function ProjectPage({ params }: Params) {
                 />
               </div>
               {project.gallery?.length ? (
-                <ul className={project.gallery.length < 3 ? 'gallery gallery-few' : 'gallery'}>
+                <ul className={project.gallery.length % 3 === 0 ? 'gallery' : 'gallery gallery-two'}>
                   {project.gallery.map((g) => (
                     <li key={g.src} className="gallery-item">
-                      <Image src={g.src} alt={g.alt[locale]} width={1600} height={1000} sizes="(min-width: 1248px) 600px, (min-width: 761px) 50vw, 100vw" />
+                      <figure>
+                        <a href={g.src} target="_blank" rel="noopener" className="gallery-link">
+                          <Image
+                            src={g.src}
+                            alt={g.alt[locale]}
+                            width={1600}
+                            height={1000}
+                            sizes={project.gallery!.length % 3 === 0 ? '(min-width: 1248px) 384px, (min-width: 761px) 33vw, 100vw' : '(min-width: 1248px) 600px, (min-width: 761px) 50vw, 100vw'}
+                          />
+                        </a>
+                        {g.caption && <figcaption className="label">{g.caption[locale]}</figcaption>}
+                      </figure>
                     </li>
                   ))}
                 </ul>

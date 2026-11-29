@@ -98,7 +98,7 @@ export type ProjectLink = { kind: 'github' | 'site' | 'figma'; href?: string; /*
 
 export type ProjectSection = { id: string; heading: string; body: string[]; items?: { title: string; text: string }[] };
 
-export type ProjectImage = { src: string; alt: Localized };
+export type ProjectImage = { src: string; alt: Localized; /** Short label shown under gallery images. */ caption?: Localized };
 
 export type Project = {
   slug: string;

@@ -107,8 +107,9 @@ export default async function Home({ params }: Params) {
             </ul>
             <p className="status">
               <span className="status-dot" aria-hidden="true" />
-              {t.hero.status}
-              <span className="muted-mono">· {t.hero.location}</span>
+              <span>{t.hero.status}</span>
+              <span className="status-sep muted-mono" aria-hidden="true">·</span>
+              <span className="status-loc muted-mono">{t.hero.location}</span>
             </p>
           </div>
           <div className="hero-photo">

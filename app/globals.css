@@ -461,6 +461,7 @@ a.card:focus-visible {
 .status-dot {
   width: 8px;
   height: 8px;
+  flex: none;
   border-radius: 50%;
   background: var(--success);
 }
@@ -765,6 +766,21 @@ a.card:focus-visible {
   .hero-text .status {
     margin-top: 20px;
     font-size: 12px;
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr);
+    gap: 4px 10px;
+    line-height: 1.5;
+  }
+  /* Dot sits on the first line; location gets its own line, no separator. */
+  .hero-text .status-dot {
+    margin-top: 5px;
+    align-self: start;
+  }
+  .hero-text .status-sep {
+    display: none;
+  }
+  .hero-text .status-loc {
+    grid-column: 2;
   }
   .hero-photo {
     width: 60%;

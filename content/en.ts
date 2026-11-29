@@ -129,6 +129,12 @@ const en: Dictionary = {
         line: 'End-to-end typing across front end and back end, with React, Next.js and Node.js.',
       },
       {
+        name: 'Python',
+        abbr: 'Py',
+        since: 'since 2019',
+        line: 'My first programming language. I still use it whenever it is the right tool for the job.',
+      },
+      {
         name: 'Docker',
         abbr: 'Dk',
         since: 'since 2021',

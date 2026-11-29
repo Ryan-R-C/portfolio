@@ -59,6 +59,7 @@ npm run blur
 - Datas: Stefanini ago 2025 – atual; Facilita Jurídico ago 2024 – ago 2025; 42 Dias / Symtropy nov 2021 – ago 2024; freelancer abr 2021; "Hello World" jul 2019.
 - Formação: **não aparece no site** (retirada da trajetória a pedido do Ryan). Não reincluir.
 - TypeScript: desde 2020 (mesma data do JavaScript).
+- Python: primeira linguagem (2019), ainda usada quando é a ferramenta certa; cartão em "Principais" (grade 3 × 2).
 - **Admissão Digital — cliente confidencial.** O site diz só "empresa cliente da Stefanini". Nunca nomear o cliente em código, commit, PR ou texto público. Stack: n8n, WhatsApp, OCR, OpenAI TTS (fluxo em áudio para quem não lê), IA generativa.
 - Fluxo da admissão: manter na versão básica (5 etapas, sem detalhar cada etapa).
 - Agentes de IA (+50%): Codex e Claude Code, documentação em Markdown por camada; tarefas simples de 3 para 1,5 dia.

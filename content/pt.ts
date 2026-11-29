@@ -129,6 +129,12 @@ const pt: Dictionary = {
         line: 'Tipagem de ponta a ponta no front-end e no back-end, com React, Next.js e Node.js.',
       },
       {
+        name: 'Python',
+        abbr: 'Py',
+        since: 'desde 2019',
+        line: 'Minha primeira linguagem de programação. Sigo usando até hoje quando é a ferramenta certa para o problema.',
+      },
+      {
         name: 'Docker',
         abbr: 'Dk',
         since: 'desde 2021',

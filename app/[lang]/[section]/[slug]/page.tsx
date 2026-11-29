@@ -155,8 +155,6 @@ export default async function ProjectPage({ params }: Params) {
               steps={t.featured.flow}
               aiStep={t.featured.aiStep}
               label={t.featured.flowLabel}
-              note={t.featured.flowNote}
-              stepTodo={locale === 'pt' ? '[O que acontece nesta etapa, em uma linha]' : '[What happens at this step, in one line]'}
               legend={locale === 'pt' ? { ai: 'Etapa conduzida por IA', person: 'Etapa com pessoa' } : { ai: 'AI-led step', person: 'Step with a person' }}
             />
           ) : (

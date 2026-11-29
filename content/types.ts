@@ -64,7 +64,6 @@ export type Dictionary = {
     result: string;
     cta: string;
     flowLabel: string;
-    flowNote: string;
     flow: string[];
     aiStep: number;
     mini: { label: string; title: string; value: string; text: string; todo: string };

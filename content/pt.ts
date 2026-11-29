@@ -65,7 +65,6 @@ const pt: Dictionary = {
     result: '500+ admissões por mês, com foco em inclusão digital.',
     cta: 'Ler estudo de caso',
     flowLabel: 'Fluxo da admissão',
-    flowNote: '[Etapas a confirmar antes da publicação]',
     flow: ['Candidato', 'Conversa no WhatsApp', 'IA conduz as etapas da admissão', 'Validação', 'RH'],
     aiStep: 2,
     mini: {

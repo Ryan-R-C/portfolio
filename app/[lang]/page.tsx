@@ -157,7 +157,7 @@ export default async function Home({ params }: Params) {
                   <p>{t.featured.result}</p>
                 </div>
               </div>
-              <FlowDiagram steps={t.featured.flow} aiStep={t.featured.aiStep} label={t.featured.flowLabel} note={t.featured.flowNote} />
+              <FlowDiagram steps={t.featured.flow} aiStep={t.featured.aiStep} label={t.featured.flowLabel} />
               <aside className="card mini-case" aria-labelledby="h-mini">
                 <p className="stat-value">{t.featured.mini.value}</p>
                 <div>

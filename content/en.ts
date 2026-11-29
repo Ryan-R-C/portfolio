@@ -65,7 +65,6 @@ const en: Dictionary = {
     result: '500+ hires a month, with a focus on digital inclusion.',
     cta: 'Read case study',
     flowLabel: 'Onboarding flow',
-    flowNote: '[Steps to be confirmed before publishing]',
     flow: ['Candidate', 'WhatsApp conversation', 'AI guides the onboarding steps', 'Validation', 'HR'],
     aiStep: 2,
     mini: {

@@ -958,7 +958,7 @@ a.card:focus-visible {
 
 .flow-lg .flow-step {
   padding: 20px;
-  min-height: 168px;
+  min-height: 120px;
 }
 
 .flow-lg .flow-step + .flow-step {

@@ -56,9 +56,9 @@ npm run blur
 ## Conteúdo: fatos confirmados pelo Ryan
 
 - Faixa de números: **5+ anos · 7 pessoas (devs, suporte e QA) · +50%**. O "500+/mês" foi retirado da faixa a pedido; continua no destaque do Admissão Digital.
-- Time atual: 5 devs plenos, 1 suporte, 1 QA (com PO e Tech Lead).
+- Time atual: 5 devs plenos, 1 suporte, 1 QA (com PO e Tech Lead). Ryan acompanhou a evolução dos 5 de júnior para pleno.
 - Datas: Stefanini ago 2025 – atual; Facilita Jurídico ago 2024 – ago 2025; 42 Dias / Symtropy nov 2021 – ago 2024; freelancer abr 2021; "Hello World" jul 2019.
-- Formação: **não aparece no site** (retirada da trajetória a pedido do Ryan). Não reincluir.
+- Formação: **não aparece no site** (retirada da trajetória a pedido do Ryan). Não reincluir. No currículo: Engenharia de Software, UNINTER, 2022–2027 (em andamento).
 - Disponibilidade (hero e blocos de contato, mesmo texto): "Aberto a vagas no Brasil e no exterior" · "Brasil (UTC−3) · remoto" / "Open to roles in Brazil and internationally" · "Brazil (UTC−3) · remote".
 - TypeScript: desde 2020 (mesma data do JavaScript).
 - Python: primeira linguagem (2019), ainda usada quando é a ferramenta certa; cartão em "Principais" (grade 3 × 2).
@@ -82,7 +82,7 @@ npm run blur
 - Foto: só 434 px de largura e ainda mostra microfone e copo (o brief pede recorte mais fechado e mais resolução).
 - Barbearia do Parra: `screen.png` (e a capa) cortam 61 px da esquerda — o título encosta na borda.
 - Capas de Ensino (fundo azul) e Evóikio (azul-marinho) fogem do padrão das demais (fundo neutro, tela centralizada).
-- Currículos: `public/Ryan-Costa-Curriculo.pdf` e `public/Ryan-Costa-Resume.pdf` (7 páginas, exportados do Google Docs). **Publicados sem o telefone, a pedido do Ryan**: a linha do telefone é removida (redação real, não tarja) e o restante da linha recentralizado. Ao receber nova versão, repetir isso. Ainda divergem do site: cargo "Full Stack Developer", link para o portfólio antigo e time descrito como 1 pleno, 2 juniores, 2 QAs e 1 designer (o site está certo: 5 plenos, 1 suporte, 1 QA) — o Ryan vai corrigir no Docs.
+- Currículos: `public/Ryan-Costa-Curriculo.pdf` e `public/Ryan-Costa-Resume.pdf` (7 páginas) são gerados por `scripts/cv-edit.py` a partir do PDF exportado do Google Docs: **sem o telefone** (a pedido do Ryan; nunca escrever o número em código, commit ou texto), link para ryancosta.vercel.app, título "Engenheiro de IA Full Stack Sênior" / "Senior Full Stack AI Engineer", time "5 devs plenos (que ele acompanhou de júnior a pleno), 1 suporte e 1 QA" e formação 2022–2027. O Google Docs do Ryan ainda tem o texto antigo; numa nova versão, rodar o script de novo (etapas que já vierem corrigidas falham de propósito — remover a etapa).
 - Mobile da página principal tem ~11 telas (meta do brief: 10).
 
 ## Fluxo de trabalho

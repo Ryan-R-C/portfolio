@@ -34,7 +34,7 @@ const pt: Dictionary = {
     email: 'E-mail',
     photoAlt: 'Ryan Costa sorrindo, de óculos e camiseta azul',
   },
-  resumeHref: '/Ryan_Rodrigo_Costa_Currículo--Português.pdf',
+  resumeHref: '/Ryan-Costa-Curriculo.pdf',
   statsLabel: 'Números',
   stats: [
     { value: '5+ anos', label: 'desenvolvendo profissionalmente' },

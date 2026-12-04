@@ -34,7 +34,7 @@ const en: Dictionary = {
     email: 'Email',
     photoAlt: 'Ryan Costa smiling, wearing glasses and a blue T-shirt',
   },
-  resumeHref: '/Ryan_Rodrigo_Costa_Curriculum_Vitae--English.pdf',
+  resumeHref: '/Ryan-Costa-Resume.pdf',
   statsLabel: 'Numbers',
   stats: [
     { value: '5+ years', label: 'building software professionally' },

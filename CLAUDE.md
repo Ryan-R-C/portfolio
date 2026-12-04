@@ -82,7 +82,7 @@ npm run blur
 - Foto: só 434 px de largura e ainda mostra microfone e copo (o brief pede recorte mais fechado e mais resolução).
 - Barbearia do Parra: `screen.png` (e a capa) cortam 61 px da esquerda — o título encosta na borda.
 - Capas de Ensino (fundo azul) e Evóikio (azul-marinho) fogem do padrão das demais (fundo neutro, tela centralizada).
-- Currículos em PDF ausentes em `public/` (links já apontam para `Ryan_Rodrigo_Costa_Currículo--Português.pdf` e `Ryan_Rodrigo_Costa_Curriculum_Vitae--English.pdf`). Não publicar o PDF com telefone sem o Ryan pedir.
+- Currículos: `public/Ryan-Costa-Curriculo.pdf` e `public/Ryan-Costa-Resume.pdf` (7 páginas, exportados do Google Docs). **Publicados sem o telefone, a pedido do Ryan**: a linha do telefone é removida (redação real, não tarja) e o restante da linha recentralizado. Ao receber nova versão, repetir isso. Ainda divergem do site: cargo "Full Stack Developer", link para o portfólio antigo e time descrito como 1 pleno, 2 juniores, 2 QAs e 1 designer (o site está certo: 5 plenos, 1 suporte, 1 QA) — o Ryan vai corrigir no Docs.
 - Mobile da página principal tem ~11 telas (meta do brief: 10).
 
 ## Fluxo de trabalho

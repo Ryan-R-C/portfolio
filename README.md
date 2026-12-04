@@ -37,7 +37,7 @@ Texto entre `[colchetes]` é lacuna a preencher: aparece com sublinhado tracejad
 ## Pendências antes de publicar
 
 - [ ] Foto: `public/ryan-costa.png` tem 434 × 542 px e ainda mostra microfone e copo; o brief pede recorte mais fechado no rosto e mais resolução.
-- [ ] Currículos: `public/Ryan_Rodrigo_Costa_Currículo--Português.pdf` e `public/Ryan_Rodrigo_Costa_Curriculum_Vitae--English.pdf`, com o título alinhado ao do site.
+- [ ] Currículos (`public/Ryan-Costa-Curriculo.pdf`, `public/Ryan-Costa-Resume.pdf`, publicados sem o telefone): atualizar no Google Docs o cargo ("Full Stack Developer" → título do site), o link do portfólio (ainda aponta para o site antigo) e a composição do time atual.
 
 O cliente do Admissão Digital é confidencial: o site diz apenas "empresa cliente da Stefanini".
 

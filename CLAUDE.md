@@ -95,3 +95,14 @@ O estado de hoje (o que está no ar, PRs abertos e próximo passo) fica em `docs
 
 - Verificar mudanças visuais com `next build` + `next start` e capturas Playwright em 1440 e 390 px (também 320 px para rolagem horizontal), temas claro e escuro.
 - Commits em português, com as linhas de atribuição do ambiente; enviar para o branch do PR #1.
+
+## Trama (plugin trama-agent)
+
+Este repositório adotou a Trama em modo `ADOPTION` (`.trama/config.toml`). Com o plugin `trama-agent`, a skill de entrada `using-trama` entra no início de cada sessão, lê o estado e chama a skill da etapa.
+
+- **Instalar:** ao confiar na pasta, o Claude Code oferece o plugin declarado em `.claude/settings.json`. À mão: `/plugin marketplace add Ryan-R-C/trama` e `/plugin install trama-agent@trama`. As skills chamam `uv run trama`, então o CLI precisa estar no PATH: `uv tool install "git+https://github.com/Ryan-R-C/trama#subdirectory=tools/trama"`. Só funciona depois do merge dos PRs #29 e #30 do trama.
+- **Portões:** só o dono digita `/trama-agent:approve spec docs/spec/02-rules.md` e `/trama-agent:approve plan <plano>`. Nenhuma sessão roda `trama approve` nem edita `.trama/approvals/`.
+- **Fontes:** regras em `CLAUDE.md`, indexadas com hash em `docs/spec/02-rules.md`. Plano: o "Próximo passo" de `docs/ESTADO.md`. Mudou uma regra? Atualize o hash no mesmo commit; isso reabre o portão da spec.
+- **Plano:** quando a Trama chamar `trama-agent:plan`, converta só o próximo pedaço do plano do projeto em tarefas de `docs/plans/`. Não replaneje o projeto.
+- **Implementar:** o "Fluxo de trabalho" do `CLAUDE.md`: branch por tarefa, PR sem merge, CI verde. Fato novo sobre o dono só com confirmação dele, e nunca o telefone. Não use `trama-agent:implement`, que gera esqueletos em Python no formato do scaffold da Trama.
+- **Revisar:** `npm run build` e o CI do PR; depois, `trama-agent:review <ID>` grava `docs/reviews/<ID>.md`.

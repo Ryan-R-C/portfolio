@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "columns": [
+    "Ideas",
+    "Spec",
+    "Plan",
+    "Approved",
+    "In Progress",
+    "Review",
+    "Done"
+  ],
+  "cards": [
+    {
+      "id": "T-000-1",
+      "title": "Adoção da Trama: aprovar a spec (docs/spec/02-rules.md)",
+      "column": "Spec",
+      "plan": "",
+      "rn": [],
+      "branch": "",
+      "pr": null,
+      "updated_at": "2026-12-18T17:41:22+00:00"
+    }
+  ]
+}

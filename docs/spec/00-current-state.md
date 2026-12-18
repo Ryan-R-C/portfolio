@@ -1,6 +1,6 @@
 # Estado atual (adoção)
 
-Mapa do Portfólio na adoção da Trama (18/12/2026), sem mudar código do app (RN-802 e RN-804). O estado do dia a dia continua em `docs/ESTADO.md`.
+Mapa do Portfólio na adoção da Trama (18/12/2026), sem mudar código do app, como pede o modo de adoção da Trama. O estado do dia a dia continua em `docs/ESTADO.md`.
 
 ## Stack
 
@@ -12,7 +12,7 @@ Next.js 15 (App Router, geração estática) na Vercel, TypeScript, textos em `c
 
 ## Testes
 
-build e CI (entra com o PR #3); não há testes de unidade.
+build e CI em `.github/workflows/`; não há testes de unidade.
 
 ## Fontes da verdade
 

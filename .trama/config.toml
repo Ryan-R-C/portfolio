@@ -5,7 +5,7 @@ docs_language = "pt-BR"
 
 [app]
 path = "."
-check_command = "npm run build"
+check_command = "npm run lint && npm run build"
 code_paths = ["app/**", "content/**", "lib/**", "public/**"]
 
 [tools]

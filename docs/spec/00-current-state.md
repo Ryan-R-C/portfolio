@@ -8,7 +8,7 @@ Next.js 15 (App Router, geração estática) na Vercel, TypeScript, textos em `c
 
 ## Checagem
 
-`npm run build`
+`npm run lint && npm run build`
 
 ## Testes
 

@@ -4,11 +4,19 @@
     "trama": {
       "source": {
         "source": "github",
-        "repo": "Ryan-R-C/trama"
+        "repo": "Ryan-R-C/trama",
+        "ref": "trama-agent-v0.1.0"
       }
     }
   },
   "enabledPlugins": {
     "trama-agent@trama": true
+  },
+  "permissions": {
+    "deny": [
+      "Bash(uv run trama approve *)",
+      "Bash(trama approve *)",
+      "Edit(/.trama/approvals/**)"
+    ]
   }
 }

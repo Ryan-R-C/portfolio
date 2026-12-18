@@ -107,4 +107,4 @@ Este repositório adotou a Trama em modo `ADOPTION` (`.trama/config.toml`). Com 
 - **Implementar:** uma tarefa, ou um cartão em Approved ou In Progress, se implementa com o "Fluxo de trabalho" do `CLAUDE.md`: branch por tarefa, PR sem merge, CI verde. Fato novo sobre o dono só com confirmação dele, e nunca o telefone. Não use `trama-agent:implement`, que gera esqueletos em Python no formato do scaffold da Trama.
 - **Arquitetura:** o ADR `docs/adr/0001` aponta para as decisões que já existem; não chame `trama-agent:architecture` para redesenhar.
 - **Sem o CLI:** se `uv run trama` falhar (CLI não instalado), siga este `CLAUDE.md` como antes e avise o dono. Não trate nenhum portão como aprovado.
-- **Revisar:** `npm run build` e o CI do PR; depois, `trama-agent:review <ID>` grava `docs/reviews/<ID>.md`.
+- **Revisar:** `npm run lint && npm run build` e o CI do PR; depois, `trama-agent:review <ID>` grava `docs/reviews/<ID>.md`.

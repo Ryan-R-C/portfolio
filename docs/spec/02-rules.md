@@ -4,6 +4,6 @@ As regras do Portfólio já existiam antes da Trama e continuam onde estão. Est
 
 | Fonte | O que tem | sha256 na aprovação |
 | --- | --- | --- |
-| `CLAUDE.md` | regras de design (V1 Editorial claro) e fatos confirmados pelo dono | `6bf1b5aa19294e6cb9bc1557f0005152eb9cbaf6c5eefa487b3bce9b030b8aec` |
+| `CLAUDE.md` | regras de design (V1 Editorial claro) e fatos confirmados pelo dono | `35b64ee4ede0563d2c20c808cb0f6d91d68e22c03614c1f63a786dd3fff0d405` |
 
 Mudou uma fonte? Atualize o hash dela aqui no mesmo commit (`sha256sum <arquivo>`). A aprovação da spec deixa de valer até o dono aprovar de novo, que é o objetivo: regra nova não entra sem portão.

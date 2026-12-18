@@ -73,6 +73,8 @@ npm run blur
 - Em `public/projects/<slug>/` (`cover.png` 16:10 + telas da galeria) e `public/ryan-costa.png` (foto 4:5, 434×542).
 - Ao receber imagens: largura máxima 1600 px, salvar sem canal alfa se for todo opaco, texto alternativo em PT e EN (descritivo; nos cards a capa é decorativa, `alt=""`), conferir os dois temas, depois `npm run blur`.
 - Pastas `originais/` dos zips enviados são só referência: não vão para o repositório.
+- Barbearia do Parra: `screen.png` é um print do site publicado (ryan-r-c.github.io/Barbershop-Client) em 1280 × 800 × 1,25; a capa reaproveita a moldura de navegador da capa anterior (tela em x 201–1398, y 141–889). O ambiente "portfolio" da sessão libera ryan-r-c.github.io e i.ibb.co para refazer o print.
+- Depois de trocar uma imagem mantendo o nome, apague `.next/cache/images` antes de conferir localmente: o otimizador do Next serve a versão antiga do cache.
 - CSS embutido no HTML (`experimental.inlineCss` em `next.config.ts`): ~0,7 s a menos no primeiro desenho em 4G. Não remover sem medir.
 - `stack` de projeto aceita `{ pt, en }` para itens que precisam de tradução (ex.: IA generativa); renderizar com `stackOf(project, locale)`.
 - `next/image` só em WebP (AVIF custava 0,7–0,9 s de codificação a frio por imagem). Galeria com `fetchPriority="low"`; 3 colunas quando o total é múltiplo de 3, senão 2.
@@ -80,11 +82,9 @@ npm run blur
 ## Pendências conhecidas
 
 - Foto: só 434 px de largura e ainda mostra microfone e copo (o brief pede recorte mais fechado e mais resolução).
-- Barbearia do Parra: `screen.png` (e a capa) cortam 61 px da esquerda — o título encosta na borda.
 - Capas de Ensino (fundo azul) e Evóikio (azul-marinho) fogem do padrão das demais (fundo neutro, tela centralizada).
 - Currículos: `public/Ryan-Costa-Curriculo.pdf` e `public/Ryan-Costa-Resume.pdf` (7 páginas) são gerados por `scripts/cv-edit.py` a partir do PDF exportado do Google Docs: **sem o telefone** (a pedido do Ryan; nunca escrever o número em código, commit ou texto), link para ryancosta.vercel.app, título "Engenheiro de IA Full Stack Sênior" / "Senior Full Stack AI Engineer", time "5 devs plenos (que ele acompanhou de júnior a pleno), 1 suporte e 1 QA" e formação 2022–2027. O Google Docs do Ryan ainda tem o texto antigo; numa nova versão, rodar o script de novo (etapas que já vierem corrigidas falham de propósito — remover a etapa).
 - Mobile da página principal: 9.472 px em 390 × 844 = 11,2 telas (meta do brief: 10, ou seja, ≤ 8.440 px). Maiores blocos: projetos 4.478 px (6 cards de ~450 px), stack 1.982 px, destaque 1.371 px. Ajuste fino rende ~600 px; chegar a 10 exige mudar um padrão no mobile (ex.: cards de projeto em carrossel horizontal ou em versão compacta) — decisão do Ryan.
-- Barbearia do Parra: dá para refazer `screen.png`/capa com um print novo do site (repositório público Barbershop-Client, publicado em ryan-r-c.github.io/Barbershop-Client), mas as imagens dele ficam em i.ibb.co; os dois hosts precisam estar liberados na rede do ambiente.
 
 ## Fluxo de trabalho
 

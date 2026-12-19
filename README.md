@@ -37,9 +37,12 @@ Texto entre `[colchetes]` é lacuna a preencher: aparece com sublinhado tracejad
 ## Pendências antes de publicar
 
 - [ ] Foto: `public/ryan-costa.png` tem 434 × 542 px e ainda mostra microfone e copo; o brief pede recorte mais fechado no rosto e mais resolução.
-- [ ] Currículos: `public/Ryan_Rodrigo_Costa_Currículo--Português.pdf` e `public/Ryan_Rodrigo_Costa_Curriculum_Vitae--English.pdf`, com o título alinhado ao do site.
 
 O cliente do Admissão Digital é confidencial: o site diz apenas "empresa cliente da Stefanini".
+
+## Currículos
+
+`public/Ryan-Costa-Curriculo.pdf` e `public/Ryan-Costa-Resume.pdf` saem do PDF exportado do Google Docs via `scripts/cv-edit.py`, que remove o telefone e alinha cabeçalho, time e formação ao site. Requer `pip install pymupdf` e as fontes Caladea e Liberation Sans, que o script procura em caminhos fixos de Linux (`/usr/share/fonts/truetype/crosextra/` e `/usr/share/fonts/truetype/liberation/`; no Debian/Ubuntu, pacotes `fonts-crosextra-caladea` e `fonts-liberation`). Em outra máquina, ajuste os caminhos no início do script.
 
 ## Desempenho
 

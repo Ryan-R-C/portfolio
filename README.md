@@ -42,7 +42,7 @@ O cliente do Admissão Digital é confidencial: o site diz apenas "empresa clien
 
 ## Currículos
 
-`public/Ryan-Costa-Curriculo.pdf` e `public/Ryan-Costa-Resume.pdf` saem do PDF exportado do Google Docs via `scripts/cv-edit.py`, que remove o telefone e alinha cabeçalho, time e formação ao site. Requer `pip install pymupdf`.
+`public/Ryan-Costa-Curriculo.pdf` e `public/Ryan-Costa-Resume.pdf` saem do PDF exportado do Google Docs via `scripts/cv-edit.py`, que remove o telefone e alinha cabeçalho, time e formação ao site. Requer `pip install pymupdf` e as fontes Caladea e Liberation Sans, que o script procura em caminhos fixos de Linux (`/usr/share/fonts/truetype/crosextra/` e `/usr/share/fonts/truetype/liberation/`; no Debian/Ubuntu, pacotes `fonts-crosextra-caladea` e `fonts-liberation`). Em outra máquina, ajuste os caminhos no início do script.
 
 ## Desempenho
 

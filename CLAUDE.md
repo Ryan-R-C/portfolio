@@ -43,6 +43,12 @@ npm run blur
 
 `npm run blur` regenera `content/blur.json`; **rode sempre que adicionar ou trocar imagem em `public/`**. `npm run lint` roda `tsc --noEmit`.
 
+O CI (`.github/workflows/ci.yml`) roda `npm ci`, `npm run lint` e `npm run build` em todo PR e em todo push no `main`. Não faça merge com ele vermelho.
+
+## Onde estamos
+
+O estado de hoje (o que está no ar, PRs abertos e próximo passo) fica em `docs/ESTADO.md`, até 30 linhas. Leia antes de qualquer tarefa e atualize no mesmo PR que muda o estado. Este arquivo guarda regras e fatos confirmados, não diário.
+
 ## Regras de design (V1 Editorial claro)
 
 - Tokens como variáveis CSS em `:root` e `[data-theme='dark']`, com fallback por `prefers-color-scheme`. Tema aplicado antes da primeira pintura (`components/ThemeScript.tsx`).

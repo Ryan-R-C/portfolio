@@ -116,4 +116,4 @@ The site's **content is not covered by the MIT License**. It is © Ryan Costa, a
 
 If you reuse the code, replace that content with your own.
 
-Third-party material keeps its own license: Geist and Geist Mono (SIL Open Font License 1.1, © Vercel with basement.studio), the GitHub glyph in `components/Icons.tsx` (from Feather Icons, MIT, © Cole Bemis), the Caladea and Liberation Sans subsets embedded in the résumé PDFs (SIL OFL 1.1), and the npm dependencies. Product names and logos are trademarks of their owners. Details in [`LICENSE`](LICENSE).
+Third-party material keeps its own license: Geist and Geist Mono (SIL Open Font License 1.1, © Vercel with basement.studio), the GitHub glyph in `components/Icons.tsx` (from Feather Icons, MIT, © Cole Bemis), the Caladea and Liberation Sans subsets embedded in the résumé PDFs (SIL OFL 1.1), and the npm dependencies. Product names and logos are trademarks of their owners. Details in [`NOTICE.md`](NOTICE.md).

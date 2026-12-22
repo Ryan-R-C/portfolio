@@ -45,7 +45,7 @@ CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint` and `npm run build
 - New or replaced images: max 1600 px wide, PT and EN alt text, then `npm run blur`.
 - Leave the Vercel projects `new-portfolio` and `new-portfolio-16cx` (the old site) alone.
 - Everything committed is in English (docs, comments, commits, PR text); visitor-facing site copy stays as it is in PT and EN.
-- Code is MIT; site copy, images, logos and résumés are © Ryan Costa, all rights reserved (`LICENSE`).
+- Code is MIT; site copy, images, logos and résumés are © Ryan Costa, all rights reserved (`LICENSE`, `NOTICE.md`).
 
 ## Workflow
 

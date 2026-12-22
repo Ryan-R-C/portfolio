@@ -25,4 +25,4 @@ nenhuma.
 
 ## Lacunas conhecidas
 
-Na main, os links de currículo apontam para PDFs que não existem; o PR #2 resolve.
+Nenhuma aberta na adoção: o PR #2 consertou os links de currículo. O estado do dia a dia fica em `docs/ESTADO.md`.

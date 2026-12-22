@@ -6,7 +6,7 @@ Memória do projeto para sessões futuras. Leia antes de mexer no código ou no 
 
 Site pessoal de Ryan Costa, **Engenheiro de IA Full Stack Sênior** (o cargo formal na Stefanini, "Desenvolvedor Full Stack Sênior", aparece só na trajetória). Público: recrutadores no Brasil e vagas remotas. Bilíngue PT/EN.
 
-- Repositório: `Ryan-R-C/portfolio`. Base `main` (só um commit inicial vazio); trabalho no branch `claude/zen-ramanujan-x0tq40`, PR #1.
+- Repositório: `Ryan-R-C/portfolio`. O PR #1 (site inteiro) foi mergeado no `main` em 04/12/2026. **`main` é o branch de produção: cada push/merge nele publica sozinho em ryancosta.vercel.app.** Trabalho novo vai no branch `claude/zen-ramanujan-x0tq40` (refeito sobre o `main` depois do merge) e entra por um PR novo.
 - Design de referência (canvas no claude.ai): https://claude.ai/artifact/6A5gZWagrsayEyxVioW9b7 — artboards de desktop, mobile, hero escuro, componentes e páginas de projeto. O código é a fonte de verdade; o canvas foi mantido em sincronia com os textos, mas ainda tem capas desenhadas em CSS.
 - Produção: **https://ryancosta.vercel.app** (projeto Vercel `ryancosta`, time ryanrcs-projects; também responde em ryanrc.vercel.app e ryan-costa.vercel.app). `NEXT_PUBLIC_SITE_URL` definida em produção. Os projetos `new-portfolio` e `new-portfolio-16cx` são o site antigo — não mexer.
 - O briefing aprovado ("Contexto para o novo design", 29/11/2026) prevalece sobre a auditoria do site antigo.
@@ -62,9 +62,9 @@ O estado de hoje (o que está no ar, PRs abertos e próximo passo) fica em `docs
 ## Conteúdo: fatos confirmados pelo Ryan
 
 - Faixa de números: **5+ anos · 7 pessoas (devs, suporte e QA) · +50%**. O "500+/mês" foi retirado da faixa a pedido; continua no destaque do Admissão Digital.
-- Time atual: 5 devs plenos, 1 suporte, 1 QA (com PO e Tech Lead).
+- Time atual: 5 devs plenos, 1 suporte, 1 QA (com PO e Tech Lead). Ryan acompanhou a evolução dos 5 de júnior para pleno.
 - Datas: Stefanini ago 2025 – atual; Facilita Jurídico ago 2024 – ago 2025; 42 Dias / Symtropy nov 2021 – ago 2024; freelancer abr 2021; "Hello World" jul 2019.
-- Formação: **não aparece no site** (retirada da trajetória a pedido do Ryan). Não reincluir.
+- Formação: **não aparece no site** (retirada da trajetória a pedido do Ryan). Não reincluir. No currículo: Engenharia de Software, UNINTER, 2022–2027 (em andamento).
 - Disponibilidade (hero e blocos de contato, mesmo texto): "Aberto a vagas no Brasil e no exterior" · "Brasil (UTC−3) · remoto" / "Open to roles in Brazil and internationally" · "Brazil (UTC−3) · remote".
 - TypeScript: desde 2020 (mesma data do JavaScript).
 - Python: primeira linguagem (2019), ainda usada quando é a ferramenta certa; cartão em "Principais" (grade 3 × 2).
@@ -79,6 +79,8 @@ O estado de hoje (o que está no ar, PRs abertos e próximo passo) fica em `docs
 - Em `public/projects/<slug>/` (`cover.png` 16:10 + telas da galeria) e `public/ryan-costa.png` (foto 4:5, 434×542).
 - Ao receber imagens: largura máxima 1600 px, salvar sem canal alfa se for todo opaco, texto alternativo em PT e EN (descritivo; nos cards a capa é decorativa, `alt=""`), conferir os dois temas, depois `npm run blur`.
 - Pastas `originais/` dos zips enviados são só referência: não vão para o repositório.
+- Barbearia do Parra: `screen.png` é um print do site publicado (ryan-r-c.github.io/Barbershop-Client) em 1280 × 800 × 1,25; a capa reaproveita a moldura de navegador da capa anterior (tela em x 201–1398, y 141–889). O ambiente "portfolio" da sessão libera ryan-r-c.github.io e i.ibb.co para refazer o print.
+- Depois de trocar uma imagem mantendo o nome, apague `.next/cache/images` antes de conferir localmente: o otimizador do Next serve a versão antiga do cache.
 - CSS embutido no HTML (`experimental.inlineCss` em `next.config.ts`): ~0,7 s a menos no primeiro desenho em 4G. Não remover sem medir.
 - `stack` de projeto aceita `{ pt, en }` para itens que precisam de tradução (ex.: IA generativa); renderizar com `stackOf(project, locale)`.
 - `next/image` só em WebP (AVIF custava 0,7–0,9 s de codificação a frio por imagem). Galeria com `fetchPriority="low"`; 3 colunas quando o total é múltiplo de 3, senão 2.
@@ -86,21 +88,21 @@ O estado de hoje (o que está no ar, PRs abertos e próximo passo) fica em `docs
 ## Pendências conhecidas
 
 - Foto: só 434 px de largura e ainda mostra microfone e copo (o brief pede recorte mais fechado e mais resolução).
-- Barbearia do Parra: `screen.png` (e a capa) cortam 61 px da esquerda — o título encosta na borda.
 - Capas de Ensino (fundo azul) e Evóikio (azul-marinho) fogem do padrão das demais (fundo neutro, tela centralizada).
-- Currículos em PDF ausentes em `public/` (links já apontam para `Ryan_Rodrigo_Costa_Currículo--Português.pdf` e `Ryan_Rodrigo_Costa_Curriculum_Vitae--English.pdf`). Não publicar o PDF com telefone sem o Ryan pedir.
-- Mobile da página principal tem ~11 telas (meta do brief: 10).
+- Currículos: `public/Ryan-Costa-Curriculo.pdf` e `public/Ryan-Costa-Resume.pdf` (7 páginas) são gerados por `scripts/cv-edit.py` a partir do PDF exportado do Google Docs: **sem o telefone** (a pedido do Ryan; nunca escrever o número em código, commit ou texto), link para ryancosta.vercel.app, título "Engenheiro de IA Full Stack Sênior" / "Senior Full Stack AI Engineer", time "5 devs plenos (que ele acompanhou de júnior a pleno), 1 suporte e 1 QA" e formação 2022–2027. O Google Docs do Ryan ainda tem o texto antigo; numa nova versão, rodar o script de novo (etapas que já vierem corrigidas falham de propósito — remover a etapa).
+- Mobile da página principal: 9.472 px em 390 × 844 = 11,2 telas (meta do brief: 10, ou seja, ≤ 8.440 px). Maiores blocos: projetos 4.478 px (6 cards de ~450 px), stack 1.982 px, destaque 1.371 px. Ajuste fino rende ~600 px; chegar a 10 exige mudar um padrão no mobile (ex.: cards de projeto em carrossel horizontal ou em versão compacta) — decisão do Ryan.
 
 ## Fluxo de trabalho
 
 - Verificar mudanças visuais com `next build` + `next start` e capturas Playwright em 1440 e 390 px (também 320 px para rolagem horizontal), temas claro e escuro.
-- Commits em português, com as linhas de atribuição do ambiente; enviar para o branch do PR #1.
+- Commits em português, com as linhas de atribuição do ambiente; enviar para o branch de trabalho e abrir PR para o `main` (só quando o Ryan pedir). Deploy manual na Vercel (`create_deployment` com `target: production` a partir do branch) só em caso de urgência — o normal é o merge no `main`.
+- Antes de declarar algo pronto: `npx tsc --noEmit`, `npm run build` e a varredura de links (todas as páginas 200, um `h1`, imagens com `alt`, PDFs 200).
 
 ## Trama (plugin trama-agent)
 
 Este repositório adotou a Trama em modo `ADOPTION` (`.trama/config.toml`). Com o plugin `trama-agent`, a skill de entrada `using-trama` entra no início de cada sessão, lê o estado e chama a skill da etapa.
 
-- **Instalar:** ao confiar na pasta, o Claude Code oferece o plugin declarado em `.claude/settings.json`. À mão: `/plugin marketplace add Ryan-R-C/trama#trama-agent-v0.1.0` (o mesmo ref do `.claude/settings.json`; com outro, o Claude Code recusa) e `/plugin install trama-agent@trama`. As skills chamam `uv run trama`, então o CLI precisa estar no PATH: `uv tool install "git+https://github.com/Ryan-R-C/trama@trama-agent-v0.1.0#subdirectory=tools/trama"`, na mesma versão do plugin. Só funciona depois do merge dos PRs #29 e #30 do trama e da tag `trama-agent-v0.1.0`, que fixa a versão do plugin.
+- **Instalar:** ao confiar na pasta, o Claude Code oferece o plugin declarado em `.claude/settings.json`. À mão: `/plugin marketplace add Ryan-R-C/trama#trama-agent-v0.1.0` (o mesmo ref do `.claude/settings.json`; com outro, o Claude Code recusa) e `/plugin install trama-agent@trama`. As skills chamam `uv run trama`, então o CLI precisa estar no PATH: `uv tool install "git+https://github.com/Ryan-R-C/trama@trama-agent-v0.1.0#subdirectory=tools/trama"`, na mesma versão do plugin. Só funciona quando existir no trama a tag `trama-agent-v0.1.0`, que fixa a versão do plugin.
 - **Portões:** só o dono digita `/trama-agent:approve spec docs/spec/02-rules.md` e `/trama-agent:approve plan <plano>`. Nenhuma sessão roda `trama approve` nem edita `.trama/approvals/`.
 - **Fontes:** regras em `CLAUDE.md`, indexadas com hash em `docs/spec/02-rules.md`. Plano: o "Próximo passo" de `docs/ESTADO.md`. Mudou uma regra? Atualize o hash no mesmo commit; isso reabre o portão da spec.
 - **Plano:** quando a Trama chamar `trama-agent:plan`, converta só o próximo pedaço do plano do projeto em tarefas de `docs/plans/`. Não replaneje o projeto.

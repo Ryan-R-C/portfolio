@@ -6,15 +6,13 @@ Atualizado em 18/12/2026. Até 30 linhas; regras e fatos confirmados ficam no `C
 
 - `main` é produção: cada merge publica sozinho em ryancosta.vercel.app.
 - O site inteiro entrou no `main` pelo PR #1 (04/12/2026).
-- Na `main`, os links de currículo apontam para PDFs que não existem em `public/`.
+- Os links de currículo apontavam para PDFs que não existiam em `public/`; o PR #2 traz os PDFs (sem o telefone). Se o #2 já entrou na `main`, os links funcionam.
 
-## PR aberto
-
-- #2 (`claude/zen-ramanujan-x0tq40`): currículos em PDF sem o telefone, correções da revisão e novo print da Barbearia do Parra. Resolve os links quebrados dos currículos.
+Os PRs abertos mudam a cada merge: confira no GitHub antes de começar.
 
 ## Próximo passo
 
-1. Revisar e fazer o merge do #2.
+1. Garantir que o #2 está na `main` (é ele que corrige os links dos currículos).
 2. Depois dele, as pendências que dependem do Ryan: foto com mais resolução e recorte mais fechado, capas de Ensino e Evóikio fora do padrão, e o mobile da página principal com 11 telas (meta: 10).
 
 ## Regras para qualquer sessão
@@ -24,4 +22,4 @@ Atualizado em 18/12/2026. Até 30 linhas; regras e fatos confirmados ficam no `C
 
 ## Trama
 
-- Adotada em 18/12 (PR do plugin `trama-agent`). Depois do merge dos PRs #29 e #30 do trama, o dono aprova a spec com `/trama-agent:approve spec docs/spec/02-rules.md`.
+- Adotada em 18/12 (PR do plugin `trama-agent`). Quando existir a tag `trama-agent-v0.1.0` no trama, o dono aprova a spec com `/trama-agent:approve spec docs/spec/02-rules.md`.

@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 
-# Um push novo no mesmo PR cancela a execução anterior; na main, cada push roda até o fim.
+# A new push to the same PR cancels the previous run; on main, every push runs to completion.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -27,8 +27,8 @@ jobs:
 
       - run: npm ci
 
-      - name: Tipos (npm run lint = tsc --noEmit)
+      - name: Types (npm run lint = tsc --noEmit)
         run: npm run lint
 
-      - name: Build estático
+      - name: Static build
         run: npm run build

@@ -25,7 +25,7 @@ Next.js 15 (App Router, geração estática) na Vercel, TypeScript, CSS global c
 | `lib/og.tsx` + `opengraph-image.tsx` | Imagens de compartilhamento 1200×630 (foto na home, capa no projeto) |
 | `content/blur.json` | Prévias borradas das imagens (gerado; ver abaixo) |
 
-Slugs: `admissao-digital` (estudo de caso, em destaque), `evoikio`, `ensino-de-computacao`, `game-de-plataforma`, `vue-time-tracker`, `react-native-news`, `barbearia-do-parra`.
+Slugs: `admissao-digital` (estudo de caso, em destaque), `ipsis`, `trama`, `extrator-de-documentos`, `bit-a-bit`, `gradus`, `ai-vision-pan-tilt`, `avaliacao-de-gamificacao`, `evoikio`, `ensino-de-computacao`, `game-de-plataforma`, `vue-time-tracker`, `react-native-news`, `barbearia-do-parra`.
 
 ## Comandos
 
@@ -76,7 +76,7 @@ O estado de hoje (o que está no ar, PRs abertos e próximo passo) fica em `docs
 
 ## Imagens
 
-- Em `public/projects/<slug>/` (`cover.png` 16:10 + telas da galeria) e `public/ryan-costa.png` (foto 4:5, 434×542).
+- Em `public/projects/<slug>/` (`cover.png` 16:10 + telas da galeria). As capas dos sete projetos de 22/12/2026 (Ipsis a Avaliação de Gamificação) seguem a moldura de navegador das capas atuais (fundo #ECEAE4, janela 1200 × 780 em x 200, y 110) e saem de um script fora deste repositório, a partir de telas, saídas e diagramas reais de cada projeto e `public/ryan-costa.png` (foto 4:5, 434×542).
 - Ao receber imagens: largura máxima 1600 px, salvar sem canal alfa se for todo opaco, texto alternativo em PT e EN (descritivo; nos cards a capa é decorativa, `alt=""`), conferir os dois temas, depois `npm run blur`.
 - Pastas `originais/` dos zips enviados são só referência: não vão para o repositório.
 - Barbearia do Parra: `screen.png` é um print do site publicado (ryan-r-c.github.io/Barbershop-Client) em 1280 × 800 × 1,25; a capa reaproveita a moldura de navegador da capa anterior (tela em x 201–1398, y 141–889). O ambiente "portfolio" da sessão libera ryan-r-c.github.io e i.ibb.co para refazer o print.

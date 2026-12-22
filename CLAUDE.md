@@ -95,5 +95,5 @@ O estado de hoje (o que está no ar, PRs abertos e próximo passo) fica em `docs
 ## Fluxo de trabalho
 
 - Verificar mudanças visuais com `next build` + `next start` e capturas Playwright em 1440 e 390 px (também 320 px para rolagem horizontal), temas claro e escuro.
-- Commits em português, com as linhas de atribuição do ambiente; enviar para o branch de trabalho e abrir PR para o `main` (só quando o Ryan pedir). Deploy manual na Vercel (`create_deployment` com `target: production` a partir do branch) só em caso de urgência — o normal é o merge no `main`.
+- Commits, título e corpo dos PRs e documentos novos em inglês; os textos do site seguem nos dois idiomas (`content/pt.ts` e `content/en.ts`), e os documentos que já existem em português ficam assim até alguém traduzi-los de propósito. Commits com as linhas de atribuição do ambiente; enviar para o branch de trabalho e abrir PR para o `main` (só quando o Ryan pedir). Deploy manual na Vercel (`create_deployment` com `target: production` a partir do branch) só em caso de urgência — o normal é o merge no `main`.
 - Antes de declarar algo pronto: `npx tsc --noEmit`, `npm run build` e a varredura de links (todas as páginas 200, um `h1`, imagens com `alt`, PDFs 200).

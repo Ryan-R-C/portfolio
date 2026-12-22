@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/hooks.mjs --test \"tests/**/*.test.ts\"",
     "blur": "node scripts/generate-blur.mjs"
   },
   "dependencies": {

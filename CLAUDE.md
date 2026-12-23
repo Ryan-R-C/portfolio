@@ -97,6 +97,6 @@ Today's state (what is live, open PRs and next step) lives in `docs/STATUS.md`, 
 ## Workflow
 
 - Verify visual changes with `next build` + `next start` and Playwright screenshots at 1440 and 390 px (also 320 px for horizontal scroll), light and dark themes.
-- Commits in English (Conventional Commits, e.g. `docs: …`, `fix: …`), with the environment's attribution lines; push to the task's branch and open a PR to `main` (only when Ryan asks). Manual Vercel deploy (`create_deployment` with `target: production` from the branch) only in an emergency — the normal path is the merge into `main`.
+- Commits, PR titles and bodies, and new docs in English (Conventional Commits, e.g. `docs: …`, `fix: …`); the site text stays in both languages (`content/pt.ts` and `content/en.ts`). Commits carry the environment's attribution lines; push to the task's branch and open a PR to `main` (only when Ryan asks). Manual Vercel deploy (`create_deployment` with `target: production` from the branch) only in an emergency — the normal path is the merge into `main`.
 - Before declaring something done: `npx tsc --noEmit`, `npm run build` and the link sweep (every page 200, one `h1`, images with `alt`, PDFs 200).
 - Licensing: code is MIT; the site's written content, images, photos, logos and résumés are © Ryan Costa, all rights reserved (see `LICENSE`, `NOTICE.md` and the README). Keep that split when adding files.

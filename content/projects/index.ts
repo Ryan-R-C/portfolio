@@ -1,6 +1,13 @@
 import type { Project } from '../types';
 import type { Locale } from '@/lib/i18n';
 import admissaoDigital from './admissao-digital';
+import ipsis from './ipsis';
+import trama from './trama';
+import extratorDeDocumentos from './extrator-de-documentos';
+import bitABit from './bit-a-bit';
+import gradus from './gradus';
+import aiVisionPanTilt from './ai-vision-pan-tilt';
+import avaliacaoDeGamificacao from './avaliacao-de-gamificacao';
 import evoikio from './evoikio';
 import ensinoDeComputacao from './ensino-de-computacao';
 import gameDePlataforma from './game-de-plataforma';
@@ -11,6 +18,13 @@ import barbeariaDoParra from './barbearia-do-parra';
 /** Display order: the featured case study first, then the project cards. */
 export const projects: Project[] = [
   admissaoDigital,
+  ipsis,
+  trama,
+  extratorDeDocumentos,
+  bitABit,
+  gradus,
+  aiVisionPanTilt,
+  avaliacaoDeGamificacao,
   evoikio,
   ensinoDeComputacao,
   gameDePlataforma,

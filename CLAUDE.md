@@ -27,7 +27,7 @@ Next.js 15 (App Router, static generation) on Vercel, TypeScript, global CSS wit
 | `lib/og.tsx` + `opengraph-image.tsx` | 1200×630 sharing images (photo on the home page, cover on the project page) |
 | `content/blur.json` | Blurred image previews (generated; see below) |
 
-Slugs: `admissao-digital` (case study, featured), `evoikio`, `ensino-de-computacao`, `game-de-plataforma`, `vue-time-tracker`, `react-native-news`, `barbearia-do-parra`.
+Slugs: `admissao-digital` (case study, featured), `ipsis`, `trama`, `extrator-de-documentos`, `bit-a-bit`, `gradus`, `ai-vision-pan-tilt`, `avaliacao-de-gamificacao`, `evoikio`, `ensino-de-computacao`, `game-de-plataforma`, `vue-time-tracker`, `react-native-news`, `barbearia-do-parra`.
 
 ## Commands
 
@@ -79,6 +79,7 @@ Today's state (what is live, open PRs and next step) lives in `docs/STATUS.md`, 
 ## Images
 
 - In `public/projects/<slug>/` (`cover.png` 16:10 + gallery screens) and `public/ryan-costa.png` (4:5 photo, 434×542).
+- The covers of the seven projects added on 22/12/2026 (Ipsis to Avaliação de Gamificação) use the same browser frame as the other covers (background #ECEAE4, 1200 × 780 window at x 200, y 110). They come from a script outside this repository, built from real screens, outputs and diagrams of each project.
 - When you receive images: maximum width 1600 px, save without an alpha channel if it is fully opaque, alt text in PT and EN (descriptive; on the cards the cover is decorative, `alt=""`), check both themes, then `npm run blur`.
 - `originais/` folders from the zips you receive are reference only: they do not go into the repository.
 - Barbearia do Parra: `screen.png` is a screenshot of the published site (ryan-r-c.github.io/Barbershop-Client) at 1280 × 800 × 1.25; the cover reuses the browser frame of the previous cover (screen at x 201–1398, y 141–889). The session's "portfolio" environment allows ryan-r-c.github.io and i.ibb.co to retake the screenshot.

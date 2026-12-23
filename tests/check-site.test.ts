@@ -160,3 +160,25 @@ test('missing og:image is reported', () => {
   const html = page().replace(/<meta property="og:image"[^>]*>/, '');
   assert.match(checkPage(html, '/pt').join('\n'), /og:image/);
 });
+
+test('links and buttons need an accessible name', () => {
+  const ok = page({
+    body: [
+      '<h1>Ryan</h1>',
+      '<a href="#top">Topo</a>',
+      '<a href="#top"><svg aria-hidden="true"></svg>LinkedIn</a>',
+      '<button type="button" aria-label="Abrir menu"><svg aria-hidden="true"></svg></button>',
+      '<a href="#top"><img src="/a.png" alt="Capa do projeto"/></a>',
+      '<span id="lbl">Tema</span><button aria-labelledby="lbl"></button>',
+    ].join(''),
+  });
+  assert.deepEqual(checkPage(ok, '/pt'), []);
+  const bad = page({ body: '<h1>Ryan</h1><a href="#top"><svg aria-hidden="true"></svg></a><button> </button><a href="#top"><img src="/x.png" alt=""/></a>' });
+  const problems = checkPage(bad, '/pt').filter((p) => /accessible name/.test(p));
+  assert.equal(problems.length, 3, problems.join('\n'));
+});
+
+test('aria-labelledby must point to ids on the page', () => {
+  const html = page({ body: '<section aria-labelledby="h-missing"><h1>Ryan</h1></section>' });
+  assert.match(checkPage(html, '/pt').join('\n'), /aria-labelledby.*h-missing/);
+});

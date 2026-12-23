@@ -2,7 +2,8 @@
 // automated form of the link sweep in CLAUDE.md › Fluxo de trabalho:
 //   - each page: <html lang>, exactly one <h1>, alt on every <img>, the
 //     "skip to content" link and its #conteudo target, a <title>, a canonical link,
-//     a meta description, og:image and hreflang alternates for pt-BR, en and x-default;
+//     a meta description, og:image and hreflang alternates for pt-BR, en and x-default,
+//     an accessible name on every link and button, aria-labelledby ids that exist;
 //   - across pages: every internal <a href> resolves to a built route or a file in
 //     public/ (PDFs, images), and every #fragment points to an id on its target page.
 // Usage:  node scripts/check-site.mjs [projectDir]   (exits 1 on any problem)
@@ -52,6 +53,20 @@ function tags(html, name) {
   return [...html.matchAll(re)].map((m) => ({ raw: m[0], attrs: parseAttrs(m[1].replace(/\/$/, '')) }));
 }
 
+/** Elements `name` with their attributes and inner HTML (no nesting of the same tag, true for <a> and <button>). */
+function elements(html, name) {
+  const re = new RegExp(`<${name}(?=[\\s/>])((?:[^>"']|"[^"]*"|'[^']*')*)>([\\s\\S]*?)</${name}\\s*>`, 'gi');
+  return [...html.matchAll(re)].map((m) => ({ attrs: parseAttrs(m[1]), inner: m[2] }));
+}
+
+/** True when the element has text, an aria-label/labelledby, or an image with alt text inside. */
+function hasAccessibleName({ attrs, inner }) {
+  if (attrs.get('aria-label')?.trim() || attrs.get('aria-labelledby')?.trim()) return true;
+  const visible = inner.replace(/<svg\b[\s\S]*?<\/svg\s*>/gi, (svg) => (/aria-hidden=["']?true/i.test(svg) ? '' : svg.replace(/<(?!\/?title\b)[^>]*>/gi, '')));
+  if (decodeEntities(visible.replace(/<[^>]*>/g, '')).trim()) return true;
+  return tags(inner, 'img').some((img) => img.attrs.get('alt')?.trim());
+}
+
 /** Every id on the page. */
 function idsOf(markup) {
   const ids = new Set();
@@ -84,9 +99,22 @@ export function checkPage(html, route) {
     if (!img.attrs.has('alt')) report(`<img> without alt (src="${img.attrs.get('src') ?? '?'}")`);
   }
 
+  for (const name of ['a', 'button']) {
+    for (const el of elements(markup, name)) {
+      if (!hasAccessibleName(el)) report(`<${name}> without an accessible name (${el.attrs.get('href') ?? el.attrs.get('class') ?? ''})`);
+    }
+  }
+
+  const ids = idsOf(markup);
+  for (const m of markup.matchAll(/aria-labelledby\s*=\s*["']([^"']*)["']/gi)) {
+    for (const id of m[1].split(/\s+/).filter(Boolean)) {
+      if (!ids.has(id)) report(`aria-labelledby="${m[1]}": no element with id="${id}"`);
+    }
+  }
+
   const anchors = tags(markup, 'a');
   if (!anchors.some((a) => a.attrs.get('href') === `#${SKIP_ID}`)) report(`no skip link (href="#${SKIP_ID}")`);
-  if (!idsOf(markup).has(SKIP_ID)) report(`no element with id="${SKIP_ID}" for the skip link`);
+  if (!ids.has(SKIP_ID)) report(`no element with id="${SKIP_ID}" for the skip link`);
 
   if (!documentTitle(markup)) report('<title> is missing or empty');
 
@@ -209,7 +237,7 @@ function main(root) {
     for (const p of problems) console.error(`  - ${p}`);
     return 1;
   }
-  console.log(`check-site: ${pages.size} pages OK (one h1, alt text, skip link, title, canonical, description, og:image, hreflang; links and anchors resolve).`);
+  console.log(`check-site: ${pages.size} pages OK (one h1, alt text, skip link, title, canonical, description, og:image, hreflang, accessible names; links and anchors resolve).`);
   return 0;
 }
 

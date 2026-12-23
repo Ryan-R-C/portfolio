@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { contact, getDictionary } from '@/content';
 import { cardProjects } from '@/content/projects';
-import { isLocale, projectHref, siteUrl, type Locale, ogBase } from '@/lib/i18n';
+import { isLocale, projectHref, type Locale, ogBase } from '@/lib/i18n';
+import { jsonLd, personJsonLd } from '@/lib/json-ld';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { SectionHead } from '@/components/SectionHead';
@@ -40,17 +41,6 @@ export default async function Home({ params }: Params) {
   const t = getDictionary(locale);
   const a = t.anchors;
   const langHrefs = { pt: '/pt', en: '/en' };
-
-  const personLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Ryan Costa',
-    jobTitle: t.meta.personTitle,
-    url: `${siteUrl}/${locale}`,
-    email: `mailto:${contact.email}`,
-    worksFor: { '@type': 'Organization', name: 'Stefanini Brasil' },
-    sameAs: [contact.linkedin, contact.github],
-  };
 
   return (
     <>
@@ -274,7 +264,7 @@ export default async function Home({ params }: Params) {
 
       <Footer locale={locale} top={t.footer.top} langHrefs={langHrefs} langLabel={t.nav.language} />
       <RevealObserver />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(personJsonLd(locale)) }} />
     </>
   );
 }

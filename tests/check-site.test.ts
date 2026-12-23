@@ -6,7 +6,14 @@ import { checkPage, checkSite, routeFromHtmlPath } from '../scripts/check-site.m
 function page({
   lang = 'pt-BR',
   title = 'Ryan Costa — Engenheiro de IA',
-  head = '<link rel="canonical" href="https://ryancosta.vercel.app/pt"/>',
+  head = [
+    '<meta name="description" content="Engenheiro de IA Full Stack Sênior."/>',
+    '<link rel="canonical" href="https://ryancosta.vercel.app/pt"/>',
+    '<link rel="alternate" hrefLang="pt-BR" href="https://ryancosta.vercel.app/pt"/>',
+    '<link rel="alternate" hrefLang="en" href="https://ryancosta.vercel.app/en"/>',
+    '<link rel="alternate" hrefLang="x-default" href="https://ryancosta.vercel.app/en"/>',
+    '<meta property="og:image" content="https://ryancosta.vercel.app/pt/opengraph-image/og"/>',
+  ].join(''),
   skip = '<a href="#conteudo" class="skip">Pular para o conteúdo</a>',
   mainAttrs = 'id="conteudo" tabindex="-1"',
   body = '<h1 id="hero-name" class="display">Ryan Costa</h1>',
@@ -133,4 +140,23 @@ test('prerendered file paths map to routes', () => {
   assert.equal(routeFromHtmlPath('index.html'), '/');
   assert.equal(routeFromHtmlPath('_not-found.html'), null);
   assert.equal(routeFromHtmlPath('pt/_private.html'), null);
+});
+
+test('missing meta description is reported', () => {
+  const html = page().replace(/<meta name="description"[^>]*>/, '');
+  assert.match(checkPage(html, '/pt').join('\n'), /description/);
+  const empty = page().replace(/content="Engenheiro[^"]*"/, 'content=" "');
+  assert.match(checkPage(empty, '/pt').join('\n'), /description/);
+});
+
+test('each hreflang alternate (pt-BR, en, x-default) must be present', () => {
+  for (const lang of ['pt-BR', 'en', 'x-default']) {
+    const html = page().replace(new RegExp(`<link rel="alternate" hrefLang="${lang}"[^>]*>`), '');
+    assert.match(checkPage(html, '/pt').join('\n'), new RegExp(`hreflang.*${lang}`), lang);
+  }
+});
+
+test('missing og:image is reported', () => {
+  const html = page().replace(/<meta property="og:image"[^>]*>/, '');
+  assert.match(checkPage(html, '/pt').join('\n'), /og:image/);
 });

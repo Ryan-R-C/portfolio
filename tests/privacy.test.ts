@@ -15,7 +15,7 @@ test('phone finder: common Brazilian formats are caught', () => {
     `+55${ddd}${local.join('')}`,
     `${ddd}${local.join('')}`,
     `${ddd} ${local[0]}${local[1]}-${local[2]}`,
-    `(${ddd}) ${local[1]}-${local[2]}`,
+    `(${ddd}) 3${local[1].slice(1)}-${local[2]}`, // landline: starts with 2 to 5
     `wa.me/55${ddd}${local.join('')}`,
   ];
   for (const s of samples) assert.equal(findPhoneNumbers(`call ${s} today`).length, 1, s);

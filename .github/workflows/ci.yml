@@ -34,3 +34,6 @@ jobs:
 
       - name: Static build
         run: npm run build
+
+      - name: Built pages (one h1, alt text, links and anchors resolve)
+        run: npm run check:site

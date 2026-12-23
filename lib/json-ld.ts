@@ -1,5 +1,6 @@
 import { contact, getDictionary } from '@/content';
-import { siteUrl, type Locale } from '@/lib/i18n';
+import { projectHref, siteUrl, type Locale } from '@/lib/i18n';
+import type { Project } from '@/content/types';
 
 const unsafe: Record<string, string> = {
   '<': '\\u003c',
@@ -29,5 +30,17 @@ export function personJsonLd(locale: Locale) {
     email: `mailto:${contact.email}`,
     worksFor: { '@type': 'Organization', name: 'Stefanini Brasil' },
     sameAs: [contact.linkedin, contact.github],
+  };
+}
+
+/** schema.org BreadcrumbList for a project page: home, then the project. */
+export function projectBreadcrumbJsonLd(locale: Locale, project: Project) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Ryan Costa', item: `${siteUrl}/${locale}` },
+      { '@type': 'ListItem', position: 2, name: project.title[locale], item: `${siteUrl}${projectHref(locale, project.slug)}` },
+    ],
   };
 }

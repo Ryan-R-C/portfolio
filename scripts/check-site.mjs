@@ -1,7 +1,8 @@
 // Scans the prerendered HTML in .next/server/app after `npm run build`, the
 // automated form of the link sweep in CLAUDE.md › Fluxo de trabalho:
 //   - each page: <html lang>, exactly one <h1>, alt on every <img>, the
-//     "skip to content" link and its #conteudo target, a <title>, a canonical link;
+//     "skip to content" link and its #conteudo target, a <title>, a canonical link,
+//     a meta description, og:image and hreflang alternates for pt-BR, en and x-default;
 //   - across pages: every internal <a href> resolves to a built route or a file in
 //     public/ (PDFs, images), and every #fragment points to an id on its target page.
 // Usage:  node scripts/check-site.mjs [projectDir]   (exits 1 on any problem)
@@ -11,6 +12,8 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SKIP_ID = 'conteudo';
+// Every page lists both languages and English as the default (generateMetadata › alternates).
+const HREFLANGS = ['pt-BR', 'en', 'x-default'];
 
 /** Removes content that isn't markup: scripts (RSC payload, JSON-LD), styles, comments. */
 function stripNonMarkup(html) {
@@ -91,6 +94,18 @@ export function checkPage(html, route) {
     (l) => (l.attrs.get('rel') ?? '').toLowerCase().split(/\s+/).includes('canonical') && l.attrs.get('href')?.trim(),
   );
   if (!canonical) report('no <link rel="canonical">');
+
+  const metas = tags(markup, 'meta');
+  const metaContent = (attr, name) => metas.find((m) => m.attrs.get(attr) === name)?.attrs.get('content')?.trim();
+  if (!metaContent('name', 'description')) report('<meta name="description"> is missing or empty');
+  if (!metaContent('property', 'og:image')) report('no <meta property="og:image">');
+
+  const alternates = new Set(
+    tags(markup, 'link')
+      .filter((l) => (l.attrs.get('rel') ?? '').toLowerCase().split(/\s+/).includes('alternate') && l.attrs.get('href')?.trim())
+      .map((l) => l.attrs.get('hreflang')),
+  );
+  for (const lang of HREFLANGS) if (!alternates.has(lang)) report(`no <link rel="alternate" hreflang="${lang}">`);
 
   return problems;
 }
@@ -194,7 +209,7 @@ function main(root) {
     for (const p of problems) console.error(`  - ${p}`);
     return 1;
   }
-  console.log(`check-site: ${pages.size} pages OK (one h1, alt text, skip link, title, canonical; links and anchors resolve).`);
+  console.log(`check-site: ${pages.size} pages OK (one h1, alt text, skip link, title, canonical, description, og:image, hreflang; links and anchors resolve).`);
   return 0;
 }
 

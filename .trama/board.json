@@ -12,7 +12,7 @@
   "cards": [
     {
       "id": "T-000-1",
-      "title": "Adoção da Trama: aprovar a spec (docs/spec/02-rules.md)",
+      "title": "Trama adoption: approve the spec (docs/spec/02-rules.md)",
       "column": "Spec",
       "plan": "",
       "rn": [],

@@ -1,28 +1,28 @@
-# Estado atual (adoção)
+# Current state (adoption)
 
-Mapa do Portfólio na adoção da Trama (18/12/2026), sem mudar código do app, como pede o modo de adoção da Trama. O estado do dia a dia continua em `docs/ESTADO.md`.
+Map of the portfolio when it adopted Trama (2026-12-18), without changing app code, as Trama's adoption mode requires. The day-to-day status stays in `docs/ESTADO.md`.
 
 ## Stack
 
-Next.js 15 (App Router, geração estática) na Vercel, TypeScript, textos em `content/`.
+Next.js 15 (App Router, static generation) on Vercel, TypeScript, texts in `content/`.
 
-## Checagem
+## Check
 
 `npm run lint && npm run build`
 
-## Testes
+## Tests
 
-build e CI em `.github/workflows/`; não há testes de unidade.
+Build and CI in `.github/workflows/`; there are no unit tests.
 
-## Fontes da verdade
+## Sources of truth
 
-- `CLAUDE.md`: regras de design (V1 Editorial claro) e fatos confirmados pelo dono
-- Plano: o "Próximo passo" de `docs/ESTADO.md`.
+- `CLAUDE.md`: design rules (V1 Editorial, light) and facts confirmed by the owner
+- Plan: the "Próximo passo" section of `docs/ESTADO.md`.
 
-## Skills e hooks do projeto
+## Project skills and hooks
 
-nenhuma.
+None.
 
-## Lacunas conhecidas
+## Known gaps
 
-Nenhuma aberta na adoção: o PR #2 consertou os links de currículo. O estado do dia a dia fica em `docs/ESTADO.md`.
+None open at adoption: PR #2 fixed the resume links. The day-to-day status lives in `docs/ESTADO.md`.

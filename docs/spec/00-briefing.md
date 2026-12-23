@@ -1,7 +1,7 @@
-# Briefing (adoção)
+# Briefing (adoption)
 
-O Portfólio já existia quando adotou a Trama, em 18/12/2026. Na Trama, o briefing é o pedido sem reescrita: o trecho abaixo é a descrição do próprio projeto, copiada de `CLAUDE.md` nessa data.
+The portfolio already existed when it adopted Trama, on 2026-12-18. In Trama, the briefing is the request as written: the passage below is the project's own description, copied from `CLAUDE.md`.
 
-> Site pessoal de Ryan Costa, **Engenheiro de IA Full Stack Sênior** (o cargo formal na Stefanini, "Desenvolvedor Full Stack Sênior", aparece só na trajetória). Público: recrutadores no Brasil e vagas remotas. Bilíngue PT/EN.
+> Ryan Costa's personal site, **Senior Full Stack AI Engineer** ("Engenheiro de IA Full Stack Sênior"; the formal title at Stefanini, "Desenvolvedor Full Stack Sênior", appears only in the career history). Audience: recruiters in Brazil and remote roles. Bilingual PT/EN.
 
-O mapa do que já existe está em `00-current-state.md`, e as regras em `02-rules.md`.
+The map of what already exists is in `00-current-state.md`, and the rules in `02-rules.md`.

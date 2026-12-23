@@ -1,9 +1,9 @@
-# Regras (índice para a Trama)
+# Rules (index for Trama)
 
-As regras do Portfólio já existiam antes da Trama e continuam onde estão. Este arquivo é o que o dono aprova no portão da spec (`/trama-agent:approve spec docs/spec/02-rules.md`).
+The portfolio's rules existed before Trama and stay where they are. This file is what the owner approves at the spec gate (`/trama-agent:approve spec docs/spec/02-rules.md`).
 
-| Fonte | O que tem | sha256 na aprovação |
+| Source | Contents | sha256 at approval |
 | --- | --- | --- |
-| `CLAUDE.md` | regras de design (V1 Editorial claro) e fatos confirmados pelo dono | `c6a46793216e3be280762e8d764f5cd69a5f3603b20737abfacf3670230fa09b` |
+| `CLAUDE.md` | design rules (V1 Editorial, light) and facts confirmed by the owner | `4f234ea4802fd5ee942eb570d5655644be7ab4c295e8c92a0608071849041c82` |
 
-Mudou uma fonte? Atualize o hash dela aqui no mesmo commit (`sha256sum <arquivo>`). A aprovação da spec deixa de valer até o dono aprovar de novo, que é o objetivo: regra nova não entra sem portão.
+Changed a source? Update its hash here in the same commit (`sha256sum <file>`). The spec approval stops being valid until the owner approves again, which is the point: no new rule gets in without the gate.

@@ -1,7 +1,7 @@
 [trama]
 version = "0.1.0-dev.0"
 mode = "ADOPTION"
-docs_language = "pt-BR"
+docs_language = "en"
 
 [app]
 path = "."

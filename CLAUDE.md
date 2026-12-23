@@ -2,11 +2,13 @@
 
 Project memory for future sessions. Read it before touching the code or the content.
 
+This file is the full set of rules. `AGENTS.md` is a short summary of it for any coding agent: **when you change a rule here, update `AGENTS.md` in the same commit.**
+
 ## What it is
 
 Ryan Costa's personal site, **Senior Full Stack AI Engineer** ("Engenheiro de IA Full Stack Sênior"; the formal title at Stefanini, "Desenvolvedor Full Stack Sênior", appears only in the career history). Audience: recruiters in Brazil and remote roles. Bilingual PT/EN.
 
-- Repository: `Ryan-R-C/portfolio`. PR #1 (the whole site) was merged into `main` on 2026-12-04. **`main` is the production branch: every push or merge to it deploys on its own to ryancosta.vercel.app.** New work goes on the `claude/zen-ramanujan-x0tq40` branch (rebuilt on top of `main` after the merge) and comes in through a new PR.
+- Repository: `Ryan-R-C/portfolio`. PR #1 (the whole site) was merged into `main` on 2026-12-04. **`main` is the production branch: every push/merge to it deploys by itself to ryancosta.vercel.app.** New work goes on its own branch, cut from `main`, and enters through a new PR to `main`. (The GitHub default branch is still `claude/zen-ramanujan-x0tq40`, an old work branch that is behind `main`; always branch from and target `main`.)
 - Reference design (canvas on claude.ai): https://claude.ai/artifact/6A5gZWagrsayEyxVioW9b7 — desktop, mobile, dark hero, component and project page artboards. The code is the source of truth; the canvas was kept in sync with the texts, but still has covers drawn in CSS.
 - Production: **https://ryancosta.vercel.app** (Vercel project `ryancosta`, team ryanrcs-projects; also answers at ryanrc.vercel.app and ryan-costa.vercel.app). `NEXT_PUBLIC_SITE_URL` is set in production. The `new-portfolio` and `new-portfolio-16cx` projects are the old site — do not touch them.
 - The approved briefing ("Contexto para o novo design", 2026-11-29) prevails over the audit of the old site.
@@ -47,7 +49,7 @@ CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint` and `npm run build
 
 ## Where we are
 
-Today's state (what is live, open PRs and next step) lives in `docs/ESTADO.md`, up to 30 lines. Read it before any task and update it in the same PR that changes the state. This file keeps rules and confirmed facts, not a diary.
+Today's state (what is live, open PRs and next step) lives in `docs/STATUS.md`, up to 30 lines. Read it before any task and update it in the same PR that changes the state. This file keeps rules and confirmed facts, not a diary.
 
 ## Design rules (V1 Editorial, light)
 
@@ -95,6 +97,7 @@ Today's state (what is live, open PRs and next step) lives in `docs/ESTADO.md`, 
 ## Workflow
 
 - Check visual changes with `next build` + `next start` and Playwright screenshots at 1440 and 390 px (also 320 px for horizontal scrolling), light and dark themes.
-- Language: this file, new docs, commit messages and PR titles and bodies are in English. The site text stays in both languages (`content/pt.ts` and `content/en.ts`), and docs that already exist in Portuguese (such as `docs/ESTADO.md`) stay that way until someone translates them on purpose.
+- Language: this file, new docs, commit messages (Conventional Commits, e.g. `docs: …`, `fix: …`) and PR titles and bodies are in English. The site text stays in both languages (`content/pt.ts` and `content/en.ts`), and docs that already exist in Portuguese stay that way until someone translates them on purpose.
 - Commits carry the environment's attribution lines; push to the work branch and open a PR to `main` (only when Ryan asks). A manual Vercel deploy (`create_deployment` with `target: production` from the branch) only in an emergency — the normal path is the merge into `main`.
 - Before calling something done: `npx tsc --noEmit`, `npm run build` and the link sweep (every page 200, one `h1`, images with `alt`, PDFs 200).
+- Licensing: code is MIT; the site's written content, images, photos, logos and résumés are © Ryan Costa, all rights reserved (see `LICENSE`, `NOTICE.md` and the README). Keep that split when adding files.

@@ -20,3 +20,7 @@ Open PRs change with every merge: check GitHub before you start.
 
 - Nothing goes into `main` without a PR and green CI.
 - Never write Ryan's phone number in code, commits, text or PDFs.
+
+## Trama
+
+- Adopted on 2026-12-18 (PR #4, `trama-agent` plugin). Once the tag `trama-agent-v0.1.0` exists in trama, the owner approves the spec with `/trama-agent:approve spec docs/spec/02-rules.md`.

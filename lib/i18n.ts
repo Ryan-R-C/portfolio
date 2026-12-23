@@ -25,17 +25,29 @@ export function projectHref(locale: Locale, slug: string) {
   return `/${locale}/${projectSegment[locale]}/${slug}`;
 }
 
-/** Picks a locale from an Accept-Language header: Portuguese → pt, anything else → en. */
+/** An RFC 9110 qvalue: 0 to 1 with at most three decimals. */
+const QVALUE = /^(0(\.\d{0,3})?|1(\.0{0,3})?)$/;
+
+/**
+ * Picks a locale from an Accept-Language header (RFC 9110): the range with the
+ * highest q wins, the first listed on a tie. Spaces around ";" and "=" are
+ * allowed; q=0 or an invalid q excludes a range. Portuguese → pt; anything
+ * else, "*" or no usable range → the default locale.
+ */
 export function localeFromAcceptLanguage(header: string | null): Locale {
-  if (!header) return defaultLocale;
-  const first = header
+  const ranges = (header ?? '')
     .split(',')
     .map((part) => {
-      const [tag, q] = part.trim().split(';q=');
-      return { tag: tag.toLowerCase(), q: q ? Number(q) : 1 };
+      const [tag, ...params] = part.split(';').map((s) => s.trim());
+      const qParam = params.find((p) => /^q\s*=/i.test(p));
+      const qText = qParam?.replace(/^q\s*=\s*/i, '');
+      const q = qText === undefined ? 1 : QVALUE.test(qText) ? Number(qText) : 0;
+      return { tag: tag.toLowerCase(), q };
     })
-    .sort((a, b) => b.q - a.q)[0];
-  return first?.tag.startsWith('pt') ? 'pt' : 'en';
+    .filter((range) => range.tag && range.q > 0);
+  // Array#sort is stable, so equal q keeps the listed order.
+  const best = ranges.sort((a, b) => b.q - a.q)[0];
+  return best && (best.tag === 'pt' || best.tag.startsWith('pt-')) ? 'pt' : defaultLocale;
 }
 
 export const LOCALE_COOKIE = 'lang';

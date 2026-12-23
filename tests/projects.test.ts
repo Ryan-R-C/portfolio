@@ -16,7 +16,9 @@ test('getProject finds every project by slug and nothing else', () => {
   assert.equal(getProject(''), undefined);
 });
 
-test('"next project" visits every project once and wraps around', () => {
+test('"next project" follows the display order and wraps around', () => {
+  projects.forEach((p, i) => assert.equal(nextProject(p.slug), projects[(i + 1) % projects.length], p.slug));
+
   const seen: string[] = [];
   let slug = projects[0].slug;
   for (let i = 0; i < projects.length; i++) {

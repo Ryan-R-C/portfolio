@@ -1,33 +1,35 @@
-# CLAUDE.md — portfólio de Ryan Costa
+# CLAUDE.md — Ryan Costa's portfolio
 
-Memória do projeto para sessões futuras. Leia antes de mexer no código ou no conteúdo.
+Project memory for future sessions. Read it before touching the code or the content.
 
-## O que é
+This file is the full set of rules. `AGENTS.md` is a short summary of it for any coding agent: **when you change a rule here, update `AGENTS.md` in the same commit.**
 
-Site pessoal de Ryan Costa, **Engenheiro de IA Full Stack Sênior** (o cargo formal na Stefanini, "Desenvolvedor Full Stack Sênior", aparece só na trajetória). Público: recrutadores no Brasil e vagas remotas. Bilíngue PT/EN.
+## What it is
 
-- Repositório: `Ryan-R-C/portfolio`. O PR #1 (site inteiro) foi mergeado no `main` em 04/12/2026. **`main` é o branch de produção: cada push/merge nele publica sozinho em ryancosta.vercel.app.** Trabalho novo vai no branch `claude/zen-ramanujan-x0tq40` (refeito sobre o `main` depois do merge) e entra por um PR novo.
-- Design de referência (canvas no claude.ai): https://claude.ai/artifact/6A5gZWagrsayEyxVioW9b7 — artboards de desktop, mobile, hero escuro, componentes e páginas de projeto. O código é a fonte de verdade; o canvas foi mantido em sincronia com os textos, mas ainda tem capas desenhadas em CSS.
-- Produção: **https://ryancosta.vercel.app** (projeto Vercel `ryancosta`, time ryanrcs-projects; também responde em ryanrc.vercel.app e ryan-costa.vercel.app). `NEXT_PUBLIC_SITE_URL` definida em produção. Os projetos `new-portfolio` e `new-portfolio-16cx` são o site antigo — não mexer.
-- O briefing aprovado ("Contexto para o novo design", 29/11/2026) prevalece sobre a auditoria do site antigo.
+Ryan Costa's personal site, **Senior Full Stack AI Engineer** ("Engenheiro de IA Full Stack Sênior"; the formal title at Stefanini, "Desenvolvedor Full Stack Sênior", appears only in the career history). Audience: recruiters in Brazil and remote roles. Bilingual PT/EN.
 
-## Stack e estrutura
+- Repository: `Ryan-R-C/portfolio`. PR #1 (the whole site) was merged into `main` on 2026-12-04. **`main` is the production branch: every push/merge to it deploys by itself to ryancosta.vercel.app.** New work goes on its own branch, cut from `main`, and enters through a new PR to `main`. (The GitHub default branch is still `claude/zen-ramanujan-x0tq40`, an old work branch that is behind `main`; always branch from and target `main`.)
+- Reference design (canvas on claude.ai): https://claude.ai/artifact/6A5gZWagrsayEyxVioW9b7 — desktop, mobile, dark hero, component and project page artboards. The code is the source of truth; the canvas was kept in sync with the texts, but still has covers drawn in CSS.
+- Production: **https://ryancosta.vercel.app** (Vercel project `ryancosta`, team ryanrcs-projects; also answers at ryanrc.vercel.app and ryan-costa.vercel.app). `NEXT_PUBLIC_SITE_URL` is set in production. The `new-portfolio` and `new-portfolio-16cx` projects are the old site — do not touch them.
+- The approved briefing ("Contexto para o novo design", 2026-11-29) prevails over the audit of the old site.
 
-Next.js 15 (App Router, geração estática) na Vercel, TypeScript, CSS global com tokens (`app/globals.css`), fontes `geist`.
+## Stack and structure
 
-| Caminho | Papel |
+Next.js 15 (App Router, static generation) on Vercel, TypeScript, global CSS with tokens (`app/globals.css`), `geist` fonts.
+
+| Path | Role |
 | --- | --- |
-| `content/pt.ts`, `content/en.ts` | Todos os textos, um arquivo por idioma (tipos em `content/types.ts`) |
-| `content/projects/<slug>.ts` | Um arquivo por projeto (PT+EN); ordem em `content/projects/index.ts` |
-| `app/[lang]/page.tsx` | Página principal |
-| `app/[lang]/[section]/[slug]/page.tsx` | Página de projeto (`/pt/projetos/<slug>`, `/en/projects/<slug>`) + `loading.tsx` (esqueleto) |
-| `middleware.ts` | `/` → `/pt` ou `/en` (cookie `lang`, senão `Accept-Language`) |
-| `lib/og.tsx` + `opengraph-image.tsx` | Imagens de compartilhamento 1200×630 (foto na home, capa no projeto) |
-| `content/blur.json` | Prévias borradas das imagens (gerado; ver abaixo) |
+| `content/pt.ts`, `content/en.ts` | All texts, one file per language (types in `content/types.ts`) |
+| `content/projects/<slug>.ts` | One file per project (PT+EN); order in `content/projects/index.ts` |
+| `app/[lang]/page.tsx` | Main page |
+| `app/[lang]/[section]/[slug]/page.tsx` | Project page (`/pt/projetos/<slug>`, `/en/projects/<slug>`) + `loading.tsx` (skeleton) |
+| `middleware.ts` | `/` → `/pt` or `/en` (`lang` cookie, otherwise `Accept-Language`) |
+| `lib/og.tsx` + `opengraph-image.tsx` | 1200×630 sharing images (photo on the home page, cover on the project page) |
+| `content/blur.json` | Blurred image previews (generated; see below) |
 
-Slugs: `admissao-digital` (estudo de caso, em destaque), `evoikio`, `ensino-de-computacao`, `game-de-plataforma`, `vue-time-tracker`, `react-native-news`, `barbearia-do-parra`.
+Slugs: `admissao-digital` (case study, featured), `ipsis`, `trama`, `extrator-de-documentos`, `bit-a-bit`, `gradus`, `ai-vision-pan-tilt`, `avaliacao-de-gamificacao`, `evoikio`, `ensino-de-computacao`, `game-de-plataforma`, `vue-time-tracker`, `react-native-news`, `barbearia-do-parra`.
 
-## Comandos
+## Commands
 
 ```bash
 npm run dev
@@ -41,59 +43,75 @@ npm run build
 npm run blur
 ```
 
-`npm run blur` regenera `content/blur.json`; **rode sempre que adicionar ou trocar imagem em `public/`**. `npm run lint` roda `tsc --noEmit`.
+`npm run blur` regenerates `content/blur.json`; **run it whenever you add or replace an image in `public/`**. `npm run lint` runs `tsc --noEmit`.
 
-O CI (`.github/workflows/ci.yml`) roda `npm ci`, `npm run lint` e `npm run build` em todo PR e em todo push no `main`. Não faça merge com ele vermelho.
+CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint` and `npm run build` on every PR and every push to `main`. Do not merge with it red.
 
-## Onde estamos
+## Where we are
 
-O estado de hoje (o que está no ar, PRs abertos e próximo passo) fica em `docs/ESTADO.md`, até 30 linhas. Leia antes de qualquer tarefa e atualize no mesmo PR que muda o estado. Este arquivo guarda regras e fatos confirmados, não diário.
+Today's state (what is live, open PRs and next step) lives in `docs/STATUS.md`, up to 30 lines. Read it before any task and update it in the same PR that changes the state. This file keeps rules and confirmed facts, not a diary.
 
-## Regras de design (V1 Editorial claro)
+## Design rules (V1 Editorial, light)
 
-- Tokens como variáveis CSS em `:root` e `[data-theme='dark']`, com fallback por `prefers-color-scheme`. Tema aplicado antes da primeira pintura (`components/ThemeScript.tsx`).
-- Geist (corpo/títulos) + Geist Mono (rótulos, datas, tags, números). Um único azul (`--accent`) por bloco.
-- Botões 44 px, cantos 8 px; cards cantos 12 px, sem sombra; chips mono 12 px cantos 6 px.
-- Seção abre com "NN — Nome" em mono, título grande e linha fina. Espaço entre seções 128 px (72 px no mobile).
-- Movimento: só entrada ao rolar (8 px, 200 ms, uma vez) e hover de 150 ms. **Sem animação contínua**, sem parallax; respeitar `prefers-reduced-motion`.
-- Acessibilidade: foco visível (anel 2 px accent), um `h1` por página, link "Pular para o conteúdo", menu mobile com foco preso e Esc.
-- Nada de citações, coluna "Getting Personal", filtros de portfólio, modal de projeto, bandeiras no seletor de idioma, AngularJS/jQuery/Heroku/WordPress.
+- Tokens as CSS variables in `:root` and `[data-theme='dark']`, with a `prefers-color-scheme` fallback. Theme applied before the first paint (`components/ThemeScript.tsx`).
+- Geist (body/headings) + Geist Mono (labels, dates, tags, numbers). A single blue (`--accent`) per block.
+- Buttons 44 px, 8 px corners; cards 12 px corners, no shadow; mono chips 12 px with 6 px corners.
+- A section opens with "NN — Nome" in mono, a large heading and a thin rule. Space between sections 128 px (72 px on mobile).
+- Motion: only an entrance on scroll (8 px, 200 ms, once) and a 150 ms hover. **No continuous animation**, no parallax; respect `prefers-reduced-motion`.
+- Accessibility: visible focus (2 px accent ring), one `h1` per page, a "Pular para o conteúdo" (skip to content) link, mobile menu with trapped focus and Esc.
+- No quotes, no "Getting Personal" column, no portfolio filters, no project modal, no flags in the language switcher, no AngularJS/jQuery/Heroku/WordPress.
 
-## Conteúdo: fatos confirmados pelo Ryan
+## Content: facts confirmed by Ryan
 
-- Faixa de números: **5+ anos · 7 pessoas (devs, suporte e QA) · +50%**. O "500+/mês" foi retirado da faixa a pedido; continua no destaque do Admissão Digital.
-- Time atual: 5 devs plenos, 1 suporte, 1 QA (com PO e Tech Lead). Ryan acompanhou a evolução dos 5 de júnior para pleno.
-- Datas: Stefanini ago 2025 – atual; Facilita Jurídico ago 2024 – ago 2025; 42 Dias / Symtropy nov 2021 – ago 2024; freelancer abr 2021; "Hello World" jul 2019.
-- Formação: **não aparece no site** (retirada da trajetória a pedido do Ryan). Não reincluir. No currículo: Engenharia de Software, UNINTER, 2022–2027 (em andamento).
-- Disponibilidade (hero e blocos de contato, mesmo texto): "Aberto a vagas no Brasil e no exterior" · "Brasil (UTC−3) · remoto" / "Open to roles in Brazil and internationally" · "Brazil (UTC−3) · remote".
-- TypeScript: desde 2020 (mesma data do JavaScript).
-- Python: primeira linguagem (2019), ainda usada quando é a ferramenta certa; cartão em "Principais" (grade 3 × 2).
-- **Admissão Digital — cliente confidencial.** O site diz só "empresa cliente da Stefanini". Nunca nomear o cliente em código, commit, PR ou texto público. Stack: n8n, WhatsApp, OCR, OpenAI TTS (fluxo em áudio para quem não lê), IA generativa.
-- Fluxo da admissão: manter na versão básica (5 etapas, sem detalhar cada etapa).
-- Agentes de IA (+50%): Codex e Claude Code, documentação em Markdown por camada; tarefas simples de 3 para 1,5 dia.
-- Links de projeto apontam para o **código-fonte** (GitHub); Evóikio aponta para o Figma. Ensino de Computação tem dois repositórios (front-end e back-end).
-- Não inventar números, empresas nem resultados. Texto entre `[colchetes]` é lacuna e aparece tracejado.
+- Numbers strip: **5+ years · 7 people (devs, support and QA) · +50%**. The "500+/month" was removed from the strip on request; it stays in the Admissão Digital highlight.
+- Current team: 5 mid-level devs, 1 support, 1 QA (with a PO and a Tech Lead). Ryan followed the 5 from junior to mid-level.
+- Dates: Stefanini Aug 2025 – present; Facilita Jurídico Aug 2024 – Aug 2025; 42 Dias / Symtropy Nov 2021 – Aug 2024; freelancer Apr 2021; "Hello World" Jul 2019.
+- Education: **does not appear on the site** (removed from the career history at Ryan's request). Do not add it back. On the resume: Software Engineering, UNINTER, 2022–2027 (in progress).
+- Availability (hero and contact blocks, same text): "Aberto a vagas no Brasil e no exterior" · "Brasil (UTC−3) · remoto" / "Open to roles in Brazil and internationally" · "Brazil (UTC−3) · remote".
+- TypeScript: since 2020 (same date as JavaScript).
+- Python: first language (2019), still used when it is the right tool; a card in "Principais" (3 × 2 grid).
+- **Admissão Digital — confidential client.** The site says only "empresa cliente da Stefanini" (a Stefanini client company). Never name the client in code, commits, PRs or public text. Stack: n8n, WhatsApp, OCR, OpenAI TTS (audio flow for people who cannot read), generative AI.
+- Admission flow: keep the basic version (5 steps, without detailing each step).
+- AI agents (+50%): Codex and Claude Code, Markdown documentation per layer; simple tasks from 3 days to 1.5.
+- Project links point to the **source code** (GitHub); Evóikio points to Figma. Ensino de Computação has two repositories (front end and back end).
+- Do not invent numbers, companies or results. Text in `[brackets]` is a gap and shows dashed.
 
-## Imagens
+## Images
 
-- Em `public/projects/<slug>/` (`cover.png` 16:10 + telas da galeria) e `public/ryan-costa.png` (foto 4:5, 434×542).
-- Ao receber imagens: largura máxima 1600 px, salvar sem canal alfa se for todo opaco, texto alternativo em PT e EN (descritivo; nos cards a capa é decorativa, `alt=""`), conferir os dois temas, depois `npm run blur`.
-- Pastas `originais/` dos zips enviados são só referência: não vão para o repositório.
-- Barbearia do Parra: `screen.png` é um print do site publicado (ryan-r-c.github.io/Barbershop-Client) em 1280 × 800 × 1,25; a capa reaproveita a moldura de navegador da capa anterior (tela em x 201–1398, y 141–889). O ambiente "portfolio" da sessão libera ryan-r-c.github.io e i.ibb.co para refazer o print.
-- Depois de trocar uma imagem mantendo o nome, apague `.next/cache/images` antes de conferir localmente: o otimizador do Next serve a versão antiga do cache.
-- CSS embutido no HTML (`experimental.inlineCss` em `next.config.ts`): ~0,7 s a menos no primeiro desenho em 4G. Não remover sem medir.
-- `stack` de projeto aceita `{ pt, en }` para itens que precisam de tradução (ex.: IA generativa); renderizar com `stackOf(project, locale)`.
-- `next/image` só em WebP (AVIF custava 0,7–0,9 s de codificação a frio por imagem). Galeria com `fetchPriority="low"`; 3 colunas quando o total é múltiplo de 3, senão 2.
+- In `public/projects/<slug>/` (`cover.png` 16:10 + gallery screens) and `public/ryan-costa.png` (4:5 photo, 434×542).
+- The covers of the seven projects added on 22/12/2026 (Ipsis to Avaliação de Gamificação) use the same browser frame as the other covers (background #ECEAE4, 1200 × 780 window at x 200, y 110). They come from a script outside this repository, built from real screens, outputs and diagrams of each project.
+- When you receive images: maximum width 1600 px, save without an alpha channel if it is fully opaque, alt text in PT and EN (descriptive; on the cards the cover is decorative, `alt=""`), check both themes, then `npm run blur`.
+- `originais/` folders from the zips you receive are reference only: they do not go into the repository.
+- Barbearia do Parra: `screen.png` is a screenshot of the published site (ryan-r-c.github.io/Barbershop-Client) at 1280 × 800 × 1.25; the cover reuses the browser frame of the previous cover (screen at x 201–1398, y 141–889). The session's "portfolio" environment allows ryan-r-c.github.io and i.ibb.co to retake the screenshot.
+- After replacing an image under the same name, delete `.next/cache/images` before checking locally: the Next optimizer serves the old version from the cache.
+- CSS inlined in the HTML (`experimental.inlineCss` in `next.config.ts`): ~0.7 s less to first paint on 4G. Do not remove it without measuring.
+- A project's `stack` accepts `{ pt, en }` for items that need translation (e.g. generative AI); render with `stackOf(project, locale)`.
+- `next/image` only in WebP (AVIF cost 0.7–0.9 s of cold encoding per image). Gallery with `fetchPriority="low"`; 3 columns when the total is a multiple of 3, otherwise 2.
 
-## Pendências conhecidas
+## Known pending items
 
-- Foto: só 434 px de largura e ainda mostra microfone e copo (o brief pede recorte mais fechado e mais resolução).
-- Capas de Ensino (fundo azul) e Evóikio (azul-marinho) fogem do padrão das demais (fundo neutro, tela centralizada).
-- Currículos: `public/Ryan-Costa-Curriculo.pdf` e `public/Ryan-Costa-Resume.pdf` (7 páginas) são gerados por `scripts/cv-edit.py` a partir do PDF exportado do Google Docs: **sem o telefone** (a pedido do Ryan; nunca escrever o número em código, commit ou texto), link para ryancosta.vercel.app, título "Engenheiro de IA Full Stack Sênior" / "Senior Full Stack AI Engineer", time "5 devs plenos (que ele acompanhou de júnior a pleno), 1 suporte e 1 QA" e formação 2022–2027. O Google Docs do Ryan ainda tem o texto antigo; numa nova versão, rodar o script de novo (etapas que já vierem corrigidas falham de propósito — remover a etapa).
-- Mobile da página principal: 9.472 px em 390 × 844 = 11,2 telas (meta do brief: 10, ou seja, ≤ 8.440 px). Maiores blocos: projetos 4.478 px (6 cards de ~450 px), stack 1.982 px, destaque 1.371 px. Ajuste fino rende ~600 px; chegar a 10 exige mudar um padrão no mobile (ex.: cards de projeto em carrossel horizontal ou em versão compacta) — decisão do Ryan.
+- Photo: only 434 px wide and still shows a microphone and a glass (the brief asks for a tighter crop and more resolution).
+- The Ensino (blue background) and Evóikio (navy) covers break the pattern of the others (neutral background, centered screen).
+- Resumes: `public/Ryan-Costa-Curriculo.pdf` and `public/Ryan-Costa-Resume.pdf` (7 pages) are generated by `scripts/cv-edit.py` from the PDF exported from Google Docs: **without the phone number** (at Ryan's request; never write the number in code, commits or text), a link to ryancosta.vercel.app, the title "Engenheiro de IA Full Stack Sênior" / "Senior Full Stack AI Engineer", the team "5 devs plenos (que ele acompanhou de júnior a pleno), 1 suporte e 1 QA" and education 2022–2027. Ryan's Google Doc still has the old text; for a new version, run the script again (steps that already come corrected fail on purpose — remove the step).
+- Main page on mobile: 9,472 px at 390 × 844 = 11.2 screens (the brief's target: 10, that is, ≤ 8,440 px). Largest blocks: projects 4,478 px (6 cards of ~450 px), stack 1,982 px, highlight 1,371 px. Fine-tuning saves ~600 px; reaching 10 needs a change of pattern on mobile (e.g. project cards in a horizontal carousel or in a compact version) — Ryan's decision.
 
-## Fluxo de trabalho
+## Workflow
 
-- Verificar mudanças visuais com `next build` + `next start` e capturas Playwright em 1440 e 390 px (também 320 px para rolagem horizontal), temas claro e escuro.
-- Commits em português, com as linhas de atribuição do ambiente; enviar para o branch de trabalho e abrir PR para o `main` (só quando o Ryan pedir). Deploy manual na Vercel (`create_deployment` com `target: production` a partir do branch) só em caso de urgência — o normal é o merge no `main`.
-- Antes de declarar algo pronto: `npx tsc --noEmit`, `npm run build` e a varredura de links (todas as páginas 200, um `h1`, imagens com `alt`, PDFs 200).
+- Check visual changes with `next build` + `next start` and Playwright screenshots at 1440 and 390 px (also 320 px for horizontal scrolling), light and dark themes.
+- Language: this file, new docs, commit messages (Conventional Commits, e.g. `docs: …`, `fix: …`) and PR titles and bodies are in English. The site text stays in both languages (`content/pt.ts` and `content/en.ts`), and docs that already exist in Portuguese stay that way until someone translates them on purpose.
+- Commits carry the environment's attribution lines; push to the work branch and open a PR to `main` (only when Ryan asks). A manual Vercel deploy (`create_deployment` with `target: production` from the branch) only in an emergency — the normal path is the merge into `main`.
+- Before calling something done: `npx tsc --noEmit`, `npm run build` and the link sweep (every page 200, one `h1`, images with `alt`, PDFs 200).
+- Licensing: code is MIT; the site's written content, images, photos, logos and résumés are © Ryan Costa, all rights reserved (see `LICENSE`, `NOTICE.md` and the README). Keep that split when adding files.
+
+## Trama (trama-agent plugin)
+
+This repository adopted Trama in `ADOPTION` mode (`.trama/config.toml`). With the `trama-agent` plugin, the entry skill `using-trama` runs at the start of each session, reads the state and calls the skill for the current step.
+
+- **Install:** when you trust the folder, Claude Code offers the plugin declared in `.claude/settings.json`. By hand: `/plugin marketplace add Ryan-R-C/trama#trama-agent-v0.1.0` (the same ref as `.claude/settings.json`; Claude Code refuses another one) and `/plugin install trama-agent@trama`. The skills call `uv run trama`, so the CLI must be on the PATH: `uv tool install "git+https://github.com/Ryan-R-C/trama@trama-agent-v0.1.0#subdirectory=tools/trama"`, the same version as the plugin. It only works once the tag `trama-agent-v0.1.0`, which pins the plugin version, exists in the trama repository.
+- **Gates:** only the owner types `/trama-agent:approve spec docs/spec/02-rules.md` and `/trama-agent:approve plan <plan>`. No session runs `trama approve` or edits `.trama/approvals/`.
+- **Sources:** rules in `CLAUDE.md`, indexed with its hash in `docs/spec/02-rules.md`. Plan: the "Next step" section of `docs/STATUS.md`. Changed a rule? Update its hash in the same commit; that reopens the spec gate.
+- **Plan:** when Trama calls `trama-agent:plan`, turn only the next piece of the project plan into tasks in `docs/plans/`. Do not replan the project.
+- **Implement:** a task, or a card in Approved or In Progress, is implemented as "Workflow" above says: one branch per task, PR without merge, CI green. A new fact about the owner only with his confirmation, and never the phone number. Do not use `trama-agent:implement`, which generates Python skeletons in the Trama scaffold format.
+- **Architecture:** ADR `docs/adr/0001` points to the decisions that already exist; do not call `trama-agent:architecture` to redesign.
+- **Without the CLI:** if `uv run trama` fails (CLI not installed), follow this `CLAUDE.md` as before and tell the owner. Never treat a gate as approved.
+- **Review:** `npm run lint && npm run build` and the PR's CI; then `trama-agent:review <ID>` writes `docs/reviews/<ID>.md`.

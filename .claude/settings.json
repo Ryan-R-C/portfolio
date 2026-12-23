@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "extraKnownMarketplaces": {
+    "trama": {
+      "source": {
+        "source": "github",
+        "repo": "Ryan-R-C/trama",
+        "ref": "trama-agent-v0.1.0"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "trama-agent@trama": true
+  },
+  "permissions": {
+    "deny": [
+      "Bash(uv run trama approve *)",
+      "Bash(trama approve *)",
+      "Bash(uv tool run trama approve *)",
+      "Bash(uvx trama approve *)",
+      "Edit(/.trama/approvals/**)"
+    ]
+  }
+}

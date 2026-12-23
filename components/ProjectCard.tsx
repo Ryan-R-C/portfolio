@@ -9,7 +9,12 @@ import { Text } from './Text';
 export function ProjectCard({ project, locale, viewLabel }: { project: Project; locale: Locale; viewLabel: string }) {
   return (
     <Link href={projectHref(locale, project.slug)} className="card project-card" data-reveal>
-      <Cover kind={project.cover} image={project.coverImage ? { src: project.coverImage.src, alt: '' } : undefined} />
+      <Cover
+        kind={project.cover}
+        image={project.coverImage ? { src: project.coverImage.src, alt: '' } : undefined}
+        // Thumbnail on mobile (see .project-card in globals.css): Next serves 256w/384w, not 768w
+        sizes="(min-width: 1280px) 384px, (min-width: 761px) 50vw, 96px"
+      />
       <div className="project-card-body">
         <p className="label">{project.type[locale]}</p>
         <h3 className="h3">{project.title[locale]}</h3>

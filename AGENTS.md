@@ -50,7 +50,7 @@ CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint` and `npm run build
 ## Workflow
 
 1. Read `CLAUDE.md` and `docs/STATUS.md`.
-2. One branch per task, cut from `main` (the GitHub default branch is an old work branch: do not base work on it). One PR per branch, targeting `main`.
+2. One branch per task, cut from `main` (also the GitHub default branch). One PR per branch, targeting `main`.
 3. Never push to `main` and never merge; the owner merges.
 4. Update `docs/STATUS.md` in the same PR when the state changes.
 5. Visual changes: check with `next build` + `next start` at 1440, 390 and 320 px, light and dark themes.

@@ -9,6 +9,7 @@ import { isLocale, ogBase, otherLocale, projectHref, projectSegment, locales, ty
 import { blurProps } from '@/lib/blur';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { imageSize } from '@/lib/image-size';
 import { Cover } from '@/components/Cover';
 import { FlowDiagram } from '@/components/FlowDiagram';
 import { RevealObserver } from '@/components/RevealObserver';
@@ -178,8 +179,7 @@ export default async function ProjectPage({ params }: Params) {
                           <Image
                             src={g.src}
                             alt={g.alt[locale]}
-                            width={1600}
-                            height={1000}
+                            {...imageSize(g.src)}
                             {...blurProps(g.src)}
                             fetchPriority="low"
                             sizes={project.gallery!.length % 3 === 0 ? '(min-width: 1248px) 384px, (min-width: 761px) 33vw, 100vw' : '(min-width: 1248px) 600px, (min-width: 761px) 50vw, 100vw'}

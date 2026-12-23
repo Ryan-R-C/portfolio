@@ -7,6 +7,7 @@ import { getProject, nextProject, projects, stackOf } from '@/content/projects';
 import type { Project } from '@/content/types';
 import { isLocale, ogBase, otherLocale, projectHref, projectSegment, locales, type Locale } from '@/lib/i18n';
 import { blurProps } from '@/lib/blur';
+import { imageSize } from '@/lib/image-size';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Cover } from '@/components/Cover';
@@ -178,8 +179,7 @@ export default async function ProjectPage({ params }: Params) {
                           <Image
                             src={g.src}
                             alt={g.alt[locale]}
-                            width={1600}
-                            height={1000}
+                            {...imageSize(g.src)}
                             {...blurProps(g.src)}
                             fetchPriority="low"
                             sizes={project.gallery!.length % 3 === 0 ? '(min-width: 1248px) 384px, (min-width: 761px) 33vw, 100vw' : '(min-width: 1248px) 600px, (min-width: 761px) 50vw, 100vw'}

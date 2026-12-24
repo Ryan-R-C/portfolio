@@ -1,6 +1,6 @@
 # Portfolio status
 
-Updated 2026-12-23. At most 30 lines; rules and confirmed facts live in `CLAUDE.md`.
+Updated 2026-12-24 from GitHub. At most 30 lines; rules and confirmed facts live in `CLAUDE.md`.
 
 ## Live
 
@@ -9,9 +9,9 @@ Updated 2026-12-23. At most 30 lines; rules and confirmed facts live in `CLAUDE.
 - The résumé links pointed to PDFs that did not exist in `public/`; PR #2 added the PDFs (without the phone number) and is merged into `main`, so the links work.
 - PR #5 (2026-12-22): seven new projects (Ipsis, Trama, Extrator de Documentos, Bit a Bit, Gradus, AI Vision Pan/Tilt and Avaliação de Gamificação), each with a cover. Their "O que aprendi" section is in brackets until Ryan writes it.
 - The GitHub default branch is `main` (switched on 2026-12-23).
-- Compact project cards on mobile bring the main page to 10 screens at 390 × 844 (PT 8,429 px, EN 8,439 px; target ≤ 8,440). With 13 full cards it measured 13,146 px, 15.6 screens.
+- Compact project cards on mobile (PR #20, merged 2026-12-23) bring the main page to 10 screens at 390 × 844 (PT 8,429 px, EN 8,439 px; target ≤ 8,440). With 13 full cards it measured 13,146 px, 15.6 screens.
 
-Open PRs change with every merge: check GitHub before you start.
+Also merged on 2026-12-23: unit tests, SEO and security-header fixes (#8, #9, #11 to #18 through #19) and the English README and agent docs (#6, #7, #10). No open PRs on 2026-12-24 and CI on `main` green; open PRs change with every merge, so check GitHub before you start.
 
 ## Next step
 
@@ -25,4 +25,4 @@ Open PRs change with every merge: check GitHub before you start.
 
 ## Trama
 
-- Adopted on 2026-12-18 (PR #4, `trama-agent` plugin). Once the tag `trama-agent-v0.1.0` exists in trama, the owner approves the spec with `/trama-agent:approve spec docs/spec/02-rules.md`.
+- Adopted on 2026-12-23 (PR #4, `trama-agent` plugin). Once the first release tag exists in trama, the owner approves the spec with `/trama-agent:approve spec docs/spec/02-rules.md`.

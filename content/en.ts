@@ -49,7 +49,7 @@ const en: Dictionary = {
     contact: '05 — Contact',
   },
   titles: {
-    projects: 'Studies, thesis and freelance',
+    projects: 'Personal projects, studies, thesis and freelance',
     about: 'From freelancer to technical lead',
     stack: 'What I work with',
   },

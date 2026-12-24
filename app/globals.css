@@ -1270,7 +1270,7 @@ a.card:focus-visible {
 @media (max-width: 760px) {
   .project-grid {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 8px;
     margin-top: 12px;
   }
   .project-card {

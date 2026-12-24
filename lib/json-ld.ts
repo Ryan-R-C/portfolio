@@ -1,5 +1,5 @@
 import { contact, getDictionary } from '@/content';
-import { projectHref, siteUrl, type Locale } from '@/lib/i18n';
+import { htmlLang, projectHref, siteUrl, type Locale } from '@/lib/i18n';
 import type { Project } from '@/content/types';
 
 const unsafe: Record<string, string> = {
@@ -21,15 +21,49 @@ export function jsonLd(data: unknown): string {
 
 /** schema.org Person for the home page of one locale. */
 export function personJsonLd(locale: Locale) {
+  const t = getDictionary(locale);
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Ryan Costa',
-    jobTitle: getDictionary(locale).meta.personTitle,
+    jobTitle: t.meta.personTitle,
     url: `${siteUrl}/${locale}`,
+    image: `${siteUrl}/ryan-costa.png`,
     email: `mailto:${contact.email}`,
+    address: { '@type': 'PostalAddress', addressCountry: 'BR' },
     worksFor: { '@type': 'Organization', name: 'Stefanini Brasil' },
+    knowsAbout: t.stack.principal.map((s) => s.name),
     sameAs: [contact.linkedin, contact.github],
+  };
+}
+
+/**
+ * schema.org description of a project page: SoftwareSourceCode when the project
+ * links to its GitHub repository, CreativeWork otherwise (a Figma prototype, the
+ * confidential case study).
+ */
+export function projectJsonLd(locale: Locale, project: Project) {
+  const github = project.links.find((l) => l.kind === 'github' && l.href);
+  return {
+    '@context': 'https://schema.org',
+    '@type': github ? 'SoftwareSourceCode' : 'CreativeWork',
+    name: project.title[locale],
+    description: project.summary[locale],
+    url: `${siteUrl}${projectHref(locale, project.slug)}`,
+    inLanguage: htmlLang[locale],
+    author: { '@type': 'Person', name: 'Ryan Costa', url: `${siteUrl}/${locale}` },
+    ...(github ? { codeRepository: github.href } : {}),
+    ...(project.coverImage ? { image: `${siteUrl}${project.coverImage.src}` } : {}),
+  } as {
+    '@context': string;
+    '@type': string;
+    name: string;
+    description: string;
+    url: string;
+    inLanguage: string;
+    author: { '@type': string; name: string; url: string };
+    codeRepository?: string;
+    image?: string;
   };
 }
 

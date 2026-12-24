@@ -4,7 +4,7 @@ const en: Dictionary = {
   meta: {
     title: 'Ryan Costa — Senior Full Stack AI Engineer',
     description:
-      'I take AI to production end to end, from back end to interface. At Stefanini, I lead an AI-driven hiring platform on WhatsApp.',
+      'I take AI to production end to end, from back end to interface. At Stefanini, I lead a team of seven and an AI-driven hiring platform on WhatsApp.',
     personTitle: 'Senior Full Stack AI Engineer',
   },
   nav: {

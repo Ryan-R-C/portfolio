@@ -49,7 +49,7 @@ const pt: Dictionary = {
     contact: '05 — Contato',
   },
   titles: {
-    projects: 'Estudos, TCC e freelance',
+    projects: 'Projetos pessoais, estudos, TCC e freelance',
     about: 'De freelancer à liderança técnica',
     stack: 'Com o que trabalho',
   },

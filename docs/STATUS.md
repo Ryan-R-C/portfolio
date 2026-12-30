@@ -12,7 +12,7 @@ Updated 2026-12-30 from GitHub. At most 30 lines; rules and confirmed facts live
 - Compact project cards on mobile (PR #20, merged 2026-12-23) bring the main page to 10 screens at 390 × 844. With 13 full cards it measured 13,146 px, 15.6 screens.
 - Section title "Projetos pessoais, estudos, TCC e freelance" / "Personal projects, studies, thesis and freelance" (PR #22, merged 2026-12-24); with it the main page is PT 8,436 px, EN 8,415 px (target ≤ 8,440).
 
-Also merged on 2026-12-23: unit tests, SEO and security-header fixes (#8, #9, #11 to #18 through #19) and the English README and agent docs (#6, #7, #10). PR #21 (this file) and #22 merged on 2026-12-24; CI on `main` green. Open PRs change with every merge, so check GitHub before you start.
+Also merged on 2026-12-23: unit tests, SEO and security-header fixes (#8, #9, #11 to #18 through #19) and the English README and agent docs (#6, #7, #10). On 2026-12-24: #21 and #23 (this file), #22 and #24 (JSON-LD that describes each project and the owner, and a home meta description that matches the hero; it reached `main` through #25). CI on `main` green; with the final project texts the main page is still PT 8,436 px, EN 8,415 px on mobile. Open PRs change with every merge, so check GitHub before you start.
 
 ## Next step
 

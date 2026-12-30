@@ -14,8 +14,8 @@ const project: Project = {
   coverImage: {
     src: '/projects/trama/cover.png',
     alt: {
-      pt: 'Logo do Trama, uma máscara de teatro com dois rostos desenhada em linhas brancas sobre fundo preto, ao lado de um terminal com os comandos trama init, trama board add, trama board move, trama board show e trama approvals status rodando num projeto de exemplo.',
-      en: 'The Trama logo, a two-faced theater mask drawn in white lines on black, next to a terminal running trama init, trama board add, trama board move, trama board show and trama approvals status on a sample project.',
+      pt: 'Capa do Trama: o logo da máscara ao lado de um terminal que cria um projeto de exemplo (book-club), adiciona cartões ao quadro, move um cartão para Spec e confere as aprovações da especificação.',
+      en: 'Trama cover: the mask logo beside a terminal that creates a sample project (book-club), adds cards to the board, moves a card to Spec and checks the spec approvals.',
     },
   },
   gallery: [

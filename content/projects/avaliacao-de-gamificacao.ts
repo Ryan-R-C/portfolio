@@ -14,8 +14,8 @@ const project: Project = {
   coverImage: {
     src: '/projects/avaliacao-de-gamificacao/cover.png',
     alt: {
-      pt: 'Relatório de avaliação heurística gerado pela ferramenta sobre a plataforma de exemplo: score geral de 71,4%, 10 de 14 heurísticas cumpridas, classificação Regular e a tabela com heurística, categoria, severidade, status, evidências e recomendações.',
-      en: 'Heuristic evaluation report produced by the tool for the sample platform: 71.4% overall score, 10 of 14 heuristics met, a Regular rating and a table with heuristic, category, severity, status, evidence and recommendations.',
+      pt: 'Visão geral do TCC: a revisão sistemática (strings de busca, triagem PRISMA, extração de dados), a ferramenta de avaliação heurística com seus analisadores e o resumo do relatório de exemplo, com score de 71,4%, 10 de 14 heurísticas cumpridas e classificação Regular.',
+      en: 'Thesis overview: the systematic review (search strings, PRISMA screening, data extraction), the heuristic evaluation tool with its analyzers and the summary of the sample report, with a 71.4% score, 10 of 14 heuristics met and a Fair rating.',
     },
   },
   gallery: [

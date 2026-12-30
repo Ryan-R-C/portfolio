@@ -14,8 +14,8 @@ const project: Project = {
   coverImage: {
     src: '/projects/gradus/cover.png',
     alt: {
-      pt: 'Diagrama das quatro etapas do Gradus: currículo e perfil com competências e o trecho que as sustenta, objetivo com a matriz de competências do alvo, lacunas e entrevista, e plano de 90 dias com ajustes no currículo, provas a construir e trilha de estudo.',
-      en: 'Diagram of Gradus\'s four stages: résumé and profile with skills and the excerpt that supports them, goal with the target skills matrix, gaps and interview, and a 90-day plan with résumé fixes, proofs to build and a study track.',
+      pt: 'Diagrama das quatro etapas do Gradus: currículo e perfil, objetivo, lacunas e entrevista, e o plano de 90 dias com ajustes no currículo, provas a construir e trilha de estudo.',
+      en: 'Diagram of Gradus\'s four stages: résumé and profile, target, gaps and interview, then a 90-day plan with résumé adjustments, proofs to build and a study track.',
     },
   },
   gallery: [

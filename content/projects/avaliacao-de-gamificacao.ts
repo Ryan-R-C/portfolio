@@ -20,14 +20,14 @@ const project: Project = {
   },
   sections: {
     pt: [
-      { id: 'contexto', heading: 'Contexto', body: ['Trabalho de conclusão de curso que combina uma revisão sistemática no protocolo PRISMA com uma avaliação heurística de plataformas.'] },
-      { id: 'o-que-fiz', heading: 'O que fiz', body: ['Uma ferramenta de linha de comando que avalia uma plataforma com quatro analisadores (acessibilidade pela WCAG 2.1, usabilidade pelas heurísticas de Nielsen, gamificação e conteúdo pelo Desenho Universal para a Aprendizagem) e gera um relatório em HTML com recomendações.'] },
-      { id: 'o-que-aprendi', heading: 'O que aprendi', body: ['[Ainda em andamento.]'] },
+      { id: 'contexto', heading: 'Contexto', body: ['TCC que combina uma revisão sistemática da literatura, no protocolo PRISMA, com a avaliação heurística de plataformas de ensino que usam elementos de jogo, como pontos, níveis e medalhas.'] },
+      { id: 'o-que-fiz', heading: 'O que fiz', body: ['Desenvolvi uma ferramenta de linha de comando que lê os arquivos da plataforma, aplica 14 critérios e entrega um relatório com nota, classificação e recomendações. Os critérios cobrem quatro áreas: acessibilidade, pelas diretrizes internacionais WCAG 2.1; usabilidade, pelas heurísticas de Nielsen; gamificação; e Desenho Universal para a Aprendizagem, que verifica se o conteúdo funciona para alunos com necessidades diferentes.'] },
+      { id: 'decisoes-tecnicas', heading: 'Decisões técnicas', body: ['Uma avaliação heurística feita à mão depende de quem avalia e é difícil de repetir. Transformei cada critério numa verificação automática que registra a evidência encontrada, a gravidade e o que fazer, para que a avaliação seja repetível e auditável.'] },
     ],
     en: [
-      { id: 'context', heading: 'Context', body: ['A thesis combining a PRISMA systematic review with a heuristic evaluation of platforms.'] },
-      { id: 'what-i-did', heading: 'What I did', body: ['A command-line tool that evaluates a platform with four analyzers (WCAG 2.1 accessibility, Nielsen usability heuristics, gamification, and content under Universal Design for Learning) and produces an HTML report with recommendations.'] },
-      { id: 'what-i-learned', heading: 'What I learned', body: ['[In progress.]'] },
+      { id: 'context', heading: 'Context', body: ['A thesis that combines a systematic literature review, following the PRISMA protocol, with a heuristic evaluation of learning platforms that use game elements, such as points, levels and badges.'] },
+      { id: 'what-i-did', heading: 'What I did', body: ["I built a command-line tool that reads the platform's files, applies 14 criteria and delivers a report with a score, a rating and recommendations. The criteria cover four areas: accessibility, under the international WCAG 2.1 guidelines; usability, under Nielsen's heuristics; gamification; and Universal Design for Learning, which checks whether content works for students with different needs."] },
+      { id: 'technical-decisions', heading: 'Technical decisions', body: ['A manual heuristic evaluation depends on who does it and is hard to repeat. I turned each criterion into an automated check that records the evidence found, how serious it is and what to do, so the evaluation is repeatable and auditable.'] },
     ],
   },
 };

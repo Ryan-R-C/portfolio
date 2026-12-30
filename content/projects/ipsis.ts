@@ -6,8 +6,8 @@ const project: Project = {
   title: { pt: 'Ipsis', en: 'Ipsis' },
   type: { pt: 'Projeto pessoal · IA aplicada ao Direito', en: 'Personal project · AI for law' },
   summary: {
-    pt: 'Assistente com RAG sobre a legislação federal que confere cada citação de lei na base oficial antes de mostrar a resposta.',
-    en: 'A RAG assistant for Brazilian federal law that checks every statute citation against the official text before showing the answer.',
+    pt: 'Assistente de IA para a legislação federal que confere cada citação de lei na base oficial antes de responder.',
+    en: 'An AI assistant for Brazilian federal law that checks every statute citation against the official text before answering.',
   },
   stack: ['Python', 'FastAPI', 'SQLite', 'BM25', 'fastembed', 'React', 'TypeScript', 'Anthropic', 'OpenAI'],
   links: [{ kind: 'github', href: 'https://github.com/Ryan-R-C/ipsis-brazilian-law-rag' }],
@@ -46,16 +46,16 @@ const project: Project = {
   ],
   sections: {
     pt: [
-      { id: 'contexto', heading: 'Contexto', body: ['LLMs inventam citações de lei: artigo que não existe, número trocado, trecho entre aspas que não está na lei. O Ipsis marca cada citação como Conferida, Corrigida, Divergente ou Fora da base, e o mesmo validador confere textos colados de qualquer LLM.'] },
-      { id: 'o-que-fiz', heading: 'O que fiz', body: ['Montei a base oficial versionada de 10 diplomas federais (cerca de 20 mil dispositivos), a extração de citações por regras e o validador determinístico: nenhum LLM decide se uma citação está certa. No modo Perguntar, a busca é híbrida (BM25 e embeddings locais) com resposta em streaming. Corrigir o que estava certo é o pior erro possível, e o CI barra qualquer mudança que aumente essas correções.'] },
-      { id: 'resultados', heading: 'Resultados', body: ['No conjunto de teste de 440 citações com erros injetados, o validador acertou o estado das 440 e fez zero correções indevidas, em 0,3 ms por caso na mediana. Isso mede a coerência com a especificação, não o desempenho em respostas reais de LLMs, que ainda depende de rotulação à mão.'] },
-      { id: 'o-que-aprendi', heading: 'O que aprendi', body: ['[Que confiabilidade em IA vem de deixar o modelo gerar e o código decidir, e de medir o erro mais caro primeiro.]'] },
+      { id: 'contexto', heading: 'Contexto', body: ['Modelos de linguagem inventam citações de lei com frequência: artigo que não existe, número trocado, trecho entre aspas que não está na lei. Num assistente jurídico, uma citação errada com cara de certa é pior do que nenhuma resposta.'] },
+      { id: 'o-que-fiz', heading: 'O que fiz', body: ['Criei o produto, desenvolvi o código e revisei cada etapa. Orquestrei o caminho para que a IA escreva e o código decida: a busca combina palavras-chave (BM25) com busca por significado (embeddings que rodam no próprio computador), e um validador sem IA compara cada citação com cerca de 20 mil trechos de 10 leis federais. Cada citação sai marcada como conferida, corrigida, divergente ou fora da base, e o mesmo validador confere textos colados de qualquer outra IA. O sistema funciona com modelos da Anthropic, da OpenAI ou da Moonshot sem mudar o resto.'] },
+      { id: 'resultados', heading: 'Resultados', body: ['Num conjunto de 440 citações com erros injetados, o validador acertou o estado de todas e não fez nenhuma correção indevida, em 0,3 ms por caso na mediana. Esse número mede a coerência com a especificação; o desempenho em respostas reais de IA ainda depende de rotulação feita à mão.'] },
+      { id: 'decisoes-tecnicas', heading: 'Decisões técnicas', body: ['Tratei corrigir o que estava certo como o pior erro possível. Por isso, na dúvida, o Ipsis marca a citação como divergente em vez de corrigir, e o CI bloqueia qualquer mudança no código que aumente as correções indevidas.'] },
     ],
     en: [
-      { id: 'context', heading: 'Context', body: ['LLMs make up statute citations: articles that don\'t exist, wrong numbers, quoted text that isn\'t in the law. Ipsis labels each citation as Verified, Corrected, Divergent or Out of scope, and the same validator checks text pasted from any LLM.'] },
-      { id: 'what-i-did', heading: 'What I did', body: ['I built a versioned official snapshot of 10 federal codes (about 20,000 provisions), rule-based citation extraction and a deterministic validator: no LLM decides whether a citation is right. Ask mode uses hybrid search (BM25 and local embeddings) with streamed answers. Correcting something that was right is treated as the worst bug, and CI blocks any change that increases those corrections.'] },
-      { id: 'results', heading: 'Results', body: ['On a test set of 440 citations with injected errors, the validator got all 440 states right with zero wrongful corrections, at 0.3 ms median per case. This measures consistency with the spec, not performance on real LLM answers, which still needs hand labeling.'] },
-      { id: 'what-i-learned', heading: 'What I learned', body: ['[That AI reliability comes from letting the model generate and the code decide, and from measuring the costliest error first.]'] },
+      { id: 'context', heading: 'Context', body: ["Language models often make up statute citations: articles that don't exist, wrong numbers, quoted text that isn't in the law. In a legal assistant, a wrong citation that looks right is worse than no answer."] },
+      { id: 'what-i-did', heading: 'What I did', body: ['I created the product, wrote the code and reviewed every stage. I orchestrated the flow so the AI writes and the code decides: search combines keywords (BM25) with meaning-based search (embeddings that run on the machine itself), and a validator with no AI compares each citation with about 20,000 passages from 10 federal laws. Each citation is labeled verified, corrected, divergent or out of scope, and the same validator checks text pasted from any other AI. The system works with models from Anthropic, OpenAI or Moonshot without changing the rest.'] },
+      { id: 'results', heading: 'Results', body: ['On a set of 440 citations with injected errors, the validator got every state right and made no wrongful corrections, at 0.3 ms per case at the median. That number measures consistency with the spec; performance on real AI answers still depends on hand labeling.'] },
+      { id: 'technical-decisions', heading: 'Technical decisions', body: ['I treated correcting something that was right as the worst possible error. So when in doubt, Ipsis marks the citation as divergent instead of correcting it, and CI blocks any code change that increases wrongful corrections.'] },
     ],
   },
 };

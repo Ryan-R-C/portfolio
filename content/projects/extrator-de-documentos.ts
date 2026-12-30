@@ -14,8 +14,8 @@ const project: Project = {
   coverImage: {
     src: '/projects/extrator-de-documentos/cover.png',
     alt: {
-      pt: 'Diagrama da esteira de extração: imagem e tipo declarado, pré-processamento em CPU, leitor visual e OCR clássico em paralelo, ancoragem com dígitos verificadores e releitura dirigida quando falha, motor de regras e a decisão entre aprovado, revisão e 422.',
-      en: 'Extraction pipeline diagram: image and declared type, CPU preprocessing, a vision model and a classic OCR in parallel, anchoring with check digits and a targeted re-read when it fails, a rules engine and the decision between approved, review and 422.',
+      pt: 'Diagrama do fluxo de extração passo a passo: pedido com a imagem e o tipo declarado; pré-processamento em CPU com checagens de qualidade que recusam com 422; leitura visual e PaddleOCR em paralelo; ancoragem no texto do OCR e dígitos verificadores só conferidos; releitura dirigida em que 2 de 3 leituras concordam, com o OCR entre elas; motor de regras que decide aprovado, revisão humana ou 422; e resposta com o status de cada campo, a versão do pipeline e o registro de auditoria.',
+      en: 'Step-by-step extraction flow: request with image and declared type; CPU preprocessing with quality gates that reject with 422; a vision read and a PaddleOCR read in parallel; anchoring in the OCR text and check digits that are checked, never corrected; a targeted re-read where 2 of 3 reads agree with OCR among them; a rules engine that decides approved, human review or 422 rejected; and a response with per-field status, pipeline version and an audit record.',
     },
   },
   gallery: [

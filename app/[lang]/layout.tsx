@@ -5,6 +5,7 @@ import { GeistMono } from 'geist/font/mono';
 import { getDictionary, contact } from '@/content';
 import { htmlLang, isLocale, locales, ogBase, siteUrl } from '@/lib/i18n';
 import { ThemeScript } from '@/components/ThemeScript';
+import { themeColors } from '@/lib/theme-script';
 import '../globals.css';
 
 export const dynamicParams = false;
@@ -15,8 +16,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F6F5F1' },
-    { media: '(prefers-color-scheme: dark)', color: '#0B0E14' },
+    { media: '(prefers-color-scheme: light)', color: themeColors.light },
+    { media: '(prefers-color-scheme: dark)', color: themeColors.dark },
   ],
 };
 

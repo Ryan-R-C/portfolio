@@ -18,6 +18,24 @@ const project: Project = {
       en: 'Architecture diagram: the camera sends video to the computer, which runs YOLO11n, YOLO11n-pose, ByteTrack and a Flask server; a JSON with normalized coordinates goes over HTTP to the ESP32, which drives two servos, an OLED display and three LEDs.',
     },
   },
+  gallery: [
+    {
+      src: '/projects/ai-vision-pan-tilt/firmware.png',
+      caption: { pt: 'Controle no ESP32', en: 'Control on the ESP32' },
+      alt: {
+        pt: 'Laço do firmware: lê o alvo a cada 100 ms, converte em ângulo, aplica um PID por eixo e os limites dos servos; quando perde o alvo, segura o último ângulo e depois volta ao centro, e os LEDs mostram cada estado.',
+        en: 'Firmware loop: reads the target every 100 ms, turns it into an angle, applies a PID per axis and the servo limits; when it loses the target it holds the last angle, then returns to center, and the LEDs show each state.',
+      },
+    },
+    {
+      src: '/projects/ai-vision-pan-tilt/circuito.png',
+      caption: { pt: 'Circuito no Wokwi', en: 'Wokwi circuit' },
+      alt: {
+        pt: 'Circuito simulado no Wokwi: ESP32 ligado aos servos de pan e tilt, ao display OLED por I²C e a três LEDs com resistores de 220 ohms.',
+        en: 'Circuit simulated in Wokwi: an ESP32 wired to the pan and tilt servos, an I²C OLED display and three LEDs with 220 ohm resistors.',
+      },
+    },
+  ],
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['Um estudo para ligar visão computacional a um mecanismo físico: uma câmera que gira sozinha para seguir uma pessoa, com o hardware simulado no Wokwi.'] },

@@ -18,6 +18,24 @@ const project: Project = {
       en: 'The Trama logo, a two-faced theater mask drawn in white lines on black, next to a terminal running trama init, trama board add, trama board move, trama board show and trama approvals status on a sample project.',
     },
   },
+  gallery: [
+    {
+      src: '/projects/trama/pipeline.png',
+      caption: { pt: 'Do briefing ao merge', en: 'From briefing to merge' },
+      alt: {
+        pt: 'Fluxo do Trama: briefing, entrevista, regras e arquitetura, portão 1 (trama approve spec), plano e quadro, portão 2 (trama approve plan), implementação com um branch por tarefa, revisão, pull request, portão 3 (trama approve pr) e merge feito por uma pessoa.',
+        en: 'Trama flow: briefing, interview, rules and architecture, gate 1 (trama approve spec), plan and board, gate 2 (trama approve plan), implementation with one branch per task, review, pull request, gate 3 (trama approve pr) and a merge done by a person.',
+      },
+    },
+    {
+      src: '/projects/trama/plugin.png',
+      caption: { pt: 'O que o plugin instala', en: 'What the plugin installs' },
+      alt: {
+        pt: 'Hooks do plugin trama-agent: início da sessão carrega a skill using-trama; scope_guard antes de editar; secrets_guard antes de ler, editar ou rodar comandos; formatter depois de editar; final_check no fim do turno. Ao lado, os cinco subagentes e as doze skills.',
+        en: 'Hooks of the trama-agent plugin: session start loads the using-trama skill; scope_guard before edits; secrets_guard before reads, edits or commands; formatter after edits; final_check at the end of the turn. Beside them, the five subagents and the twelve skills.',
+      },
+    },
+  ],
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['Agentes de IA programam rápido, mas sem um processo o resultado fica difícil de revisar e de confiar. Faltava um jeito de deixar o agente trabalhar sozinho sem abrir mão do controle humano sobre o que entra no código.'] },

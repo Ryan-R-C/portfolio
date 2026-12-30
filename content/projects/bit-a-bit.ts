@@ -14,10 +14,28 @@ const project: Project = {
   coverImage: {
     src: '/projects/bit-a-bit/cover.png',
     alt: {
-      pt: 'Componentes do design system em dois painéis, tema claro e tema escuro: cards de lição disponível, concluída e bloqueada, barras de progresso do módulo, barra de navegação, opções de resposta com os estados Certo e Ainda não e painéis de feedback.',
-      en: 'Design system components in two panels, light and dark theme: lesson cards (available, completed and locked), module progress bars, a navigation bar, answer options with the Certo (right) and Ainda não (not yet) states and feedback panels.',
+      pt: 'Quatro telas reais do Bit a Bit no tema escuro: a trilha com os módulos baixados, o módulo História da Internet, a lição sobre a ARPANET com a foto do primeiro IMP e um desafio respondido certo.',
+      en: 'Four real Bit a Bit screens in dark mode: the trail with downloaded modules, the História da Internet (History of the Internet) module, the ARPANET lesson with a photo of the first IMP and a challenge answered correctly.',
     },
   },
+  gallery: [
+    {
+      src: '/projects/bit-a-bit/telas-claro.png',
+      caption: { pt: 'Telas no tema claro', en: 'Light theme screens' },
+      alt: {
+        pt: 'Quatro telas do aluno no tema claro, dos testes golden do app: entrar na turma com código e apelido, lição com narração, desafio com a resposta Ainda não e a explicação, e medalhas sem ranking.',
+        en: 'Four student screens in the light theme, from the app\'s golden tests: joining a class with a code and a nickname, a lesson with narration, a challenge answered Ainda não (not yet) with the explanation, and medals without a ranking.',
+      },
+    },
+    {
+      src: '/projects/bit-a-bit/offline.png',
+      caption: { pt: 'Funciona offline', en: 'Works offline' },
+      alt: {
+        pt: 'Fluxo offline: conteúdo versionado e validado no CI, servidor de conteúdo, download por módulo com conferência de SHA-256, app Flutter com domínio, dados locais e fila de sincronização; a sincronização com o Supabase é a próxima etapa.',
+        en: 'Offline flow: versioned content checked in CI, a content server, per-module download with SHA-256 checks, a Flutter app with domain, local data and a sync queue; syncing with Supabase is the next stage.',
+      },
+    },
+  ],
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['O app original foi usado por alunos do ensino médio em Porto Feliz/SP. A nova versão mantém o conteúdo e foi pensada para o pior cenário da escola pública: celular Android de entrada, computador antigo e internet que cai.'] },

@@ -18,6 +18,24 @@ const project: Project = {
       en: 'Heuristic evaluation report produced by the tool for the sample platform: 71.4% overall score, 10 of 14 heuristics met, a Regular rating and a table with heuristic, category, severity, status, evidence and recommendations.',
     },
   },
+  gallery: [
+    {
+      src: '/projects/avaliacao-de-gamificacao/ferramenta.png',
+      caption: { pt: 'Como a ferramenta avalia', en: 'How the tool evaluates' },
+      alt: {
+        pt: 'Fluxo da ferramenta: os arquivos da plataforma passam por quatro analisadores com 27 heurísticas, um scorecard ponderado classifica o resultado de Excelente a Precisa de melhorias, e o relatório sai em HTML, JSON, Markdown ou CSV.',
+        en: 'Tool flow: the platform files go through four analyzers with 27 heuristics, a weighted scorecard rates the result from Excelente (excellent) to Precisa de melhorias (needs improvement), and the report comes out as HTML, JSON, Markdown or CSV.',
+      },
+    },
+    {
+      src: '/projects/avaliacao-de-gamificacao/prisma.png',
+      caption: { pt: 'Protocolo PRISMA', en: 'PRISMA protocol' },
+      alt: {
+        pt: 'Protocolo da revisão sistemática: cinco bases de busca, as etapas de identificação, remoção de duplicatas, triagem, elegibilidade e inclusão, e os critérios de inclusão e exclusão.',
+        en: 'Systematic review protocol: five search databases, the identification, deduplication, screening, eligibility and inclusion steps, and the inclusion and exclusion criteria.',
+      },
+    },
+  ],
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['TCC que combina uma revisão sistemática da literatura, no protocolo PRISMA, com a avaliação heurística de plataformas de ensino que usam elementos de jogo, como pontos, níveis e medalhas.'] },

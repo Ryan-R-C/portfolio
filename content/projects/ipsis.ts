@@ -14,8 +14,8 @@ const project: Project = {
   coverImage: {
     src: '/projects/ipsis/cover.png',
     alt: {
-      pt: 'Tela Verificar texto do Ipsis: um parágrafo colado com quatro citações de lei, marcadas como Conferida, Corrigida, Divergente e Fora da base, e o detalhe de uma citação divergente com os artigos candidatos.',
-      en: 'Ipsis Verify text screen: a pasted paragraph with four statute citations marked Conferida (verified), Corrigida (corrected), Divergente (divergent) and Fora da base (out of scope), and the detail of a divergent citation with candidate articles.',
+      pt: 'Diagrama do Ipsis: a resposta de um LLM ou um texto colado passa pela extração por regras e pela validação contra a base oficial da lei, e cada citação sai como conferida, corrigida, divergente ou fora da base; no conjunto de teste, 440 de 440 citações rotuladas como esperado.',
+      en: 'Ipsis diagram: an LLM answer or pasted text goes through rule-based extraction and validation against the official law snapshot, and each citation comes out verified, corrected, divergent or out of scope; on the test set, 440 of 440 citations labeled as expected.',
     },
   },
   gallery: [

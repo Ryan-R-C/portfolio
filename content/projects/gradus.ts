@@ -14,10 +14,28 @@ const project: Project = {
   coverImage: {
     src: '/projects/gradus/cover.png',
     alt: {
-      pt: 'Diagrama das quatro etapas do Gradus: currículo e perfil com competências e o trecho que as sustenta, objetivo com a matriz de competências do alvo, lacunas e entrevista, e plano de 90 dias com ajustes no currículo, provas a construir e trilha de estudo.',
-      en: 'Diagram of Gradus\'s four stages: résumé and profile with skills and the excerpt that supports them, goal with the target skills matrix, gaps and interview, and a 90-day plan with résumé fixes, proofs to build and a study track.',
+      pt: 'Diagrama das quatro etapas do Gradus: currículo e perfil, objetivo, lacunas e entrevista, e o plano de 90 dias com ajustes no currículo, provas a construir e trilha de estudo.',
+      en: 'Diagram of Gradus\'s four stages: résumé and profile, target, gaps and interview, then a 90-day plan with résumé adjustments, proofs to build and a study track.',
     },
   },
+  gallery: [
+    {
+      src: '/projects/gradus/classificacao.png',
+      caption: { pt: 'Lacuna vira ação', en: 'Gap becomes action' },
+      alt: {
+        pt: 'Árvore de decisão da RN-510: se a pessoa pulou, a lacuna fica a confirmar; com exemplo válido e nível suficiente vira ajuste no currículo; sem nível suficiente ou sem conhecimento vira trilha de estudo; se diz que conhece sem exemplo, vira prova a construir.',
+        en: 'RN-510 decision tree: if the person skipped, the gap is to confirm; with a valid example and enough level it becomes a résumé fix; without enough level or knowledge it becomes a study track; if they claim to know it without an example, a proof to build.',
+      },
+    },
+    {
+      src: '/projects/gradus/camadas.png',
+      caption: { pt: 'Camadas e contratos', en: 'Layers and contracts' },
+      alt: {
+        pt: 'Camadas do backend (api, use_cases, adapters, ports e domain) com as importações permitidas e os quatro contratos que o import-linter confere no CI; api e use_cases ainda em construção.',
+        en: 'Backend layers (api, use_cases, adapters, ports and domain) with the allowed imports and the four contracts import-linter checks in CI; api and use_cases still being built.',
+      },
+    },
+  ],
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['Ferramentas de carreira com IA tendem a elogiar e a inventar habilidades. Para um plano ter valor, cada competência atribuída precisa apontar o trecho do currículo ou da conversa que a comprova.'] },

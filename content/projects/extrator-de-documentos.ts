@@ -14,10 +14,28 @@ const project: Project = {
   coverImage: {
     src: '/projects/extrator-de-documentos/cover.png',
     alt: {
-      pt: 'Diagrama da esteira de extração: imagem, pré-processamento em CPU, leitor visual e OCR clássico em paralelo, ancoragem com dígitos verificadores e releitura dirigida quando falha, motor de regras e a decisão entre Aprovado, Revisão e 422.',
-      en: 'Extraction pipeline diagram: image, CPU preprocessing, a vision model and a classic OCR in parallel, anchoring with check digits and a targeted re-read when it fails, a rules engine and the decision between Approved, Review and 422.',
+      pt: 'Diagrama da esteira de extração: imagem e tipo declarado, pré-processamento em CPU, leitor visual e OCR clássico em paralelo, ancoragem com dígitos verificadores e releitura dirigida quando falha, motor de regras e a decisão entre aprovado, revisão e 422.',
+      en: 'Extraction pipeline diagram: image and declared type, CPU preprocessing, a vision model and a classic OCR in parallel, anchoring with check digits and a targeted re-read when it fails, a rules engine and the decision between approved, review and 422.',
     },
   },
+  gallery: [
+    {
+      src: '/projects/extrator-de-documentos/arquitetura.png',
+      caption: { pt: 'Arquitetura em produção', en: 'Production architecture' },
+      alt: {
+        pt: 'Arquitetura em produção: o sistema cliente envia a imagem com chave de API, a API enfileira no PostgreSQL e responde 202, um trabalhador roda pré-processamento, leitor visual e OCR em paralelo, ancoragem e motor de regras, e o pacote de auditoria vai para o S3 com prazo de retenção.',
+        en: 'Production architecture: the client system sends the image with an API key, the API enqueues in PostgreSQL and answers 202, a worker runs preprocessing, the vision reader and the OCR in parallel, anchoring and the rules engine, and the audit package goes to S3 with a retention period.',
+      },
+    },
+    {
+      src: '/projects/extrator-de-documentos/decisao.png',
+      caption: { pt: 'Quando aprova', en: 'When it approves' },
+      alt: {
+        pt: 'Regra de aprovação: casos que viram 422 ou revisão logo de início, e as cinco condições que cada campo crítico precisa cumprir para o documento ser aprovado; se algum falhar, vai para revisão.',
+        en: 'Approval rule: the cases that become 422 or review right away, and the five conditions every critical field must meet for the document to be approved; if any fails, it goes to review.',
+      },
+    },
+  ],
   sections: {
     pt: [
       { id: 'contexto', heading: 'Contexto', body: ['Na extração de documentos, um valor inventado e aprovado é o pior resultado possível. Um caso a mais na revisão humana custa pouco, mas um CPF errado aprovado custa caro.'] },

@@ -18,7 +18,7 @@ The personal portfolio site of Ryan Costa (Senior Full Stack AI Engineer), bilin
 | `content/projects/<slug>.ts` | One file per project; order in `content/projects/index.ts` |
 | `content/blur.json` | Generated blur previews (`npm run blur`) |
 | `lib/` | i18n helpers, blur lookup, Open Graph image layout |
-| `middleware.ts` | Redirects `/` to `/pt` or `/en` |
+| `middleware.ts` | Redirects `/` to `/pt` or `/en` (saved choice, then browser language) |
 | `public/` | Photo, project images, résumé PDFs |
 | `scripts/` | `generate-blur.mjs` (blur previews), `cv-edit.py` (résumé PDFs) |
 | `docs/STATUS.md` | Current state, open work and next step (≤ 30 lines) |
@@ -27,13 +27,14 @@ The personal portfolio site of Ryan Costa (Senior Full Stack AI Engineer), bilin
 
 ```bash
 npm ci           # install exactly as CI does (Node 22)
-npm run lint     # tsc --noEmit (type check; there is no ESLint and no test suite)
+npm run lint     # tsc --noEmit (type check; there is no ESLint)
+npm test         # unit tests (Node's test runner, tests/*.test.ts)
 npm run build    # static production build
 npm run dev      # local dev server
 npm run blur     # regenerate content/blur.json after adding or replacing an image in public/
 ```
 
-CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint` and `npm run build` on every PR and every push to `main`.
+CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm test`, `npm run lint`, `npm run build` and `npm run check:site` (a scan of the built pages) on every PR and every push to `main`.
 
 ## Non-negotiables
 
@@ -42,6 +43,7 @@ CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint` and `npm run build
 - Do not invent numbers, companies or results; new facts about Ryan only with his confirmation. Text in `[brackets]` is a visible gap.
 - Education does not appear on the site; do not add it back.
 - Design rules (V1 Editorial light): one accent blue per block, no continuous animation or parallax, respect `prefers-reduced-motion`, visible focus, one `h1` per page. Full list in `CLAUDE.md`.
+- Language and theme follow the browser on a first visit; a saved choice (`lang` cookie, `localStorage` `theme`) wins. See `CLAUDE.md` and the tests before changing `middleware.ts` or `lib/theme-script.ts`.
 - New or replaced images: max 1600 px wide, PT and EN alt text, then `npm run blur`.
 - Leave the Vercel projects `new-portfolio` and `new-portfolio-16cx` (the old site) alone.
 - Everything committed is in English (docs, comments, commits, PR text); visitor-facing site copy stays as it is in PT and EN.

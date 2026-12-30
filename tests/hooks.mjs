@@ -3,6 +3,8 @@
 // - "@/x" maps to the repo root (tsconfig "paths").
 // - Extensionless relative imports try ".ts", ".tsx" and "/index.ts".
 // - JSON imports work without an import attribute.
+// - "next/server" maps to "next/server.js" (the package has no "exports" map, so
+//   Node's ESM resolver needs the file name that Next's bundler finds by itself).
 import { register } from 'node:module';
 import { existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -11,6 +13,7 @@ const root = new URL('../', import.meta.url);
 
 export async function resolve(specifier, context, nextResolve) {
   let spec = specifier;
+  if (spec === 'next/server') spec = 'next/server.js';
   if (spec.startsWith('@/')) spec = new URL(spec.slice(2), root).href;
   const isPath = spec.startsWith('.') || spec.startsWith('file:');
   if (isPath && !/\.[cm]?[jt]sx?$|\.json$/.test(spec)) {

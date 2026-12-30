@@ -43,9 +43,9 @@ npm run build
 npm run blur
 ```
 
-`npm run blur` regenerates `content/blur.json`; **run it whenever you add or replace an image in `public/`**. `npm run lint` runs `tsc --noEmit`.
+`npm test` runs the unit tests (`tests/*.test.ts`, Node's test runner). `npm run blur` regenerates `content/blur.json`; **run it whenever you add or replace an image in `public/`**. `npm run lint` runs `tsc --noEmit`.
 
-CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint` and `npm run build` on every PR and every push to `main`. Do not merge with it red.
+CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm test`, `npm run lint`, `npm run build` and `npm run check:site` (a scan of the built pages) on every PR and every push to `main`. Do not merge with it red.
 
 ## Where we are
 
@@ -53,7 +53,8 @@ Today's state (what is live, open PRs and next step) lives in `docs/STATUS.md`, 
 
 ## Design rules (V1 Editorial, light)
 
-- Tokens as CSS variables in `:root` and `[data-theme='dark']`, with a `prefers-color-scheme` fallback. Theme applied before the first paint (`components/ThemeScript.tsx`).
+- Tokens as CSS variables in `:root` and `[data-theme='dark']`, with a `prefers-color-scheme` fallback. Theme applied before the first paint by the inline script in `lib/theme-script.ts` (rendered by `components/ThemeScript.tsx`).
+- The site opens in the browser's language and theme, and a manual choice wins. Language: `middleware.ts` sends `/` and paths without a language to `/pt` or `/en` — the `lang` cookie (set by the language switcher) first, otherwise `Accept-Language` (any `pt*` → `pt`, anything else or none, like search bots, → `en`); a link with an explicit language is never redirected. Theme: `localStorage` `theme` (set by the theme toggle) first, otherwise `prefers-color-scheme`, followed live while nothing is saved. Tests: `tests/middleware.test.ts`, `tests/theme-script.test.ts`.
 - Geist (body/headings) + Geist Mono (labels, dates, tags, numbers). A single blue (`--accent`) per block.
 - Buttons 44 px, 8 px corners; cards 12 px corners, no shadow; mono chips 12 px with 6 px corners.
 - A section opens with "NN — Nome" in mono, a large heading and a thin rule. Space between sections 128 px (72 px on mobile).

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { themeScript } from '@/lib/theme-script';
+import { themeColors, themeScript } from '@/lib/theme-script';
 
 /** Runs the inline script against a fake browser and returns handles to drive it. */
 function run({ system = 'light', saved = null as string | null, storageThrows = false, legacy = false, noMatchMedia = false } = {}) {
@@ -19,11 +19,20 @@ function run({ system = 'light', saved = null as string | null, storageThrows = 
     setItem: (k: string, v: string) => { store[k] = v; },
   };
   const window = noMatchMedia ? {} : { matchMedia: () => mq };
-  vm.runInNewContext(themeScript, { document: { documentElement: html }, window, localStorage, setTimeout: () => 0 });
+  // The two <meta name="theme-color"> tags Next renders (one per media query).
+  const metas = [{ content: themeColors.light }, { content: themeColors.dark }];
+  const observers: Array<() => void> = [];
+  const MutationObserver = function (fn: () => void) { return { observe: () => observers.push(fn) }; };
+  const document = { documentElement: html, querySelectorAll: () => metas };
+  vm.runInNewContext(themeScript, { document, window, localStorage, setTimeout: () => 0, MutationObserver });
   return {
     theme: () => html.dataset.theme,
+    barColors: () => metas.map((m) => m.content),
+    /** What ThemeToggle does: sets data-theme directly (the observer then fires). */
+    toggleTo(t: 'light' | 'dark') { html.dataset.theme = t; observers.forEach((fn) => fn()); },
     js: () => classes.has('js'),
-    setSystem(next: 'dark' | 'light') { dark = next === 'dark'; listeners.forEach((fn) => fn()); },
+    // A real MutationObserver fires after any data-theme change, the script's own included.
+    setSystem(next: 'dark' | 'light') { dark = next === 'dark'; listeners.forEach((fn) => fn()); observers.forEach((fn) => fn()); },
     save(v: string) { store.theme = v; },
   };
 }
@@ -82,4 +91,19 @@ test('without matchMedia the page falls back to light without throwing', () => {
   const page = run({ system: 'dark', noMatchMedia: true });
   assert.equal(page.theme(), 'light');
   assert.equal(page.js(), true);
+});
+
+test('the browser bar color matches the theme on first paint, not only the system', () => {
+  assert.deepEqual(run({ system: 'light', saved: 'dark' }).barColors(), [themeColors.dark, themeColors.dark]);
+  assert.deepEqual(run({ system: 'dark', saved: 'light' }).barColors(), [themeColors.light, themeColors.light]);
+  assert.deepEqual(run({ system: 'dark' }).barColors(), [themeColors.dark, themeColors.dark]);
+});
+
+test('the browser bar color follows the toggle and live system changes', () => {
+  const page = run({ system: 'light' });
+  page.toggleTo('dark');
+  assert.deepEqual(page.barColors(), [themeColors.dark, themeColors.dark]);
+  const live = run({ system: 'light' });
+  live.setSystem('dark');
+  assert.deepEqual(live.barColors(), [themeColors.dark, themeColors.dark]);
 });

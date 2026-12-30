@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/i18n';
+import { copyright } from '@/lib/copyright';
 import { ArrowUp } from './Icons';
 import { LangSwitch } from './LangSwitch';
 
@@ -6,7 +7,7 @@ export function Footer({ locale, top, langHrefs, langLabel }: { locale: Locale; 
   return (
     <footer className="site-footer">
       <div className="wrap site-footer-inner">
-        <p className="label">© 2026 Ryan Costa</p>
+        <p className="label">{copyright()}</p>
         <a href="#top" className="label footer-top">
           {top}
           <ArrowUp size={14} />

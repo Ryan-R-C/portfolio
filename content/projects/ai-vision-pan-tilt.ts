@@ -20,14 +20,14 @@ const project: Project = {
   },
   sections: {
     pt: [
-      { id: 'contexto', heading: 'Contexto', body: ['Um estudo para ligar visão computacional a um mecanismo físico, com o hardware simulado no Wokwi.'] },
-      { id: 'o-que-fiz', heading: 'O que fiz', body: ['No computador, YOLO11 faz detecção, pose com 17 pontos e rastreamento com IDs persistentes (ByteTrack), e um servidor Flask expõe o alvo em coordenadas normalizadas. No ESP32, o firmware converte essas coordenadas em ângulos de dois servos, com suavização, limites, display OLED e LEDs de estado.'] },
-      { id: 'o-que-aprendi', heading: 'O que aprendi', body: ['[Como separar a inteligência (no computador) do controle (no microcontrolador) por um contrato HTTP simples.]'] },
+      { id: 'contexto', heading: 'Contexto', body: ['Um estudo para ligar visão computacional a um mecanismo físico: uma câmera que gira sozinha para seguir uma pessoa, com o hardware simulado no Wokwi.'] },
+      { id: 'o-que-fiz', heading: 'O que fiz', body: ['Desenvolvi o software e o firmware. No computador, três modelos de visão trabalham juntos: o YOLO11 encontra as pessoas na imagem, o YOLO11-pose marca 17 pontos do corpo e o ByteTrack garante que cada pessoa mantenha o mesmo número de um quadro para o outro. Um pequeno servidor web passa a posição do alvo para um microcontrolador ESP32, que move os dois motores com controle PID, uma técnica que ajusta o movimento aos poucos para a câmera não tremer nem passar do ponto.'] },
+      { id: 'decisoes-tecnicas', heading: 'Decisões técnicas', body: ['Separei a inteligência, no computador, do controle, no microcontrolador, por um contrato simples: coordenadas de 0 a 1. Assim o modelo de visão pode mudar sem tocar no firmware. O contrato define até a falha: sem imagem nova por 2 segundos, o servidor avisa em vez de mandar uma posição antiga.'] },
     ],
     en: [
-      { id: 'context', heading: 'Context', body: ['A study connecting computer vision to a physical mechanism, with the hardware simulated on Wokwi.'] },
-      { id: 'what-i-did', heading: 'What I did', body: ['On the computer, YOLO11 runs detection, 17-keypoint pose and tracking with persistent IDs (ByteTrack), and a Flask server exposes the target as normalized coordinates. On the ESP32, the firmware turns those coordinates into two servo angles, with smoothing, limits, an OLED display and status LEDs.'] },
-      { id: 'what-i-learned', heading: 'What I learned', body: ['[How to split intelligence (on the computer) from control (on the microcontroller) with a simple HTTP contract.]'] },
+      { id: 'context', heading: 'Context', body: ['A study connecting computer vision to a physical mechanism: a camera that turns by itself to follow a person, with the hardware simulated on Wokwi.'] },
+      { id: 'what-i-did', heading: 'What I did', body: ["I built the software and the firmware. On the computer, three vision models work together: YOLO11 finds people in the image, YOLO11-pose marks 17 body points and ByteTrack makes sure each person keeps the same number from one frame to the next. A small web server sends the target's position to an ESP32 microcontroller, which moves the two motors with PID control, a technique that adjusts the motion gradually so the camera doesn't shake or overshoot."] },
+      { id: 'technical-decisions', heading: 'Technical decisions', body: ['I split intelligence, on the computer, from control, on the microcontroller, with a simple contract: coordinates from 0 to 1. That way the vision model can change without touching the firmware. The contract even defines failure: with no new frame for 2 seconds, the server says so instead of sending an old position.'] },
     ],
   },
 };

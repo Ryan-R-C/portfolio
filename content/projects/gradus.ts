@@ -20,14 +20,14 @@ const project: Project = {
   },
   sections: {
     pt: [
-      { id: 'contexto', heading: 'Contexto', body: ['A pessoa envia o currículo, conta como se vê e diz aonde quer chegar. O Gradus devolve um plano de 90 dias, e cada lacuna vira uma ação: ajuste no currículo, prova a construir ou trilha de estudo.'] },
-      { id: 'o-que-fiz', heading: 'O que fiz', body: ['Escrevi a especificação com 94 regras numeradas e um plano de 14 etapas antes do código. O desenvolvimento é conduzido por agentes: cada tarefa vira um PR com testes que citam a regra implementada, e o CI confere testes, lint, tipos e os contratos da Clean Architecture.'] },
-      { id: 'o-que-aprendi', heading: 'O que aprendi', body: ['[Ainda em andamento.]'] },
+      { id: 'contexto', heading: 'Contexto', body: ['Ferramentas de carreira com IA tendem a elogiar e a inventar habilidades. Para um plano ter valor, cada competência atribuída precisa apontar o trecho do currículo ou da conversa que a comprova.'] },
+      { id: 'o-que-fiz', heading: 'O que fiz', body: ['Defini o produto, as 94 regras que ele segue e o plano de 14 etapas, e reviso cada entrega. O código é escrito por agentes de IA e só entra depois de passar pelos testes automáticos e pelas verificações de arquitetura. Antes de qualquer texto chegar ao modelo de linguagem, o Presidio e o spaCy, bibliotecas que reconhecem nomes e contatos, removem os dados pessoais. O modelo só extrai informações e escreve, e as lacunas, as prioridades e as horas de estudo saem de regras fixas, com base em matrizes de competências ligadas aos catálogos oficiais de profissões: a ESCO, na Europa, e a CBO, no Brasil.'] },
+      { id: 'decisoes-tecnicas', heading: 'Decisões técnicas', body: ['Separei o que a IA propõe do que o código decide. Com as mesmas entradas, o plano sai sempre igual, e uma evidência só vale se for um trecho literal do texto da pessoa, conferido pelo código.'] },
     ],
     en: [
-      { id: 'context', heading: 'Context', body: ['You send your résumé, describe how you see yourself and say where you want to go. Gradus returns a 90-day plan, and each gap becomes an action: a résumé fix, a proof to build or a study track.'] },
-      { id: 'what-i-did', heading: 'What I did', body: ['I wrote a spec with 94 numbered rules and a 14-stage plan before any code. Development is agent-driven: each task becomes a PR with tests that cite the rule they implement, and CI checks tests, lint, types and the Clean Architecture contracts.'] },
-      { id: 'what-i-learned', heading: 'What I learned', body: ['[In progress.]'] },
+      { id: 'context', heading: 'Context', body: ['AI career tools tend to flatter and to make up skills. For a plan to be worth anything, every skill it assigns has to point to the part of the résumé or the conversation that proves it.'] },
+      { id: 'what-i-did', heading: 'What I did', body: ['I defined the product, the 94 rules it follows and the 14-stage plan, and I review every delivery. The code is written by AI agents and only goes in after passing the automated tests and the architecture checks. Before any text reaches the language model, Presidio and spaCy, libraries that recognize names and contact details, remove personal data. The model only extracts information and writes, while gaps, priorities and study hours come from fixed rules, based on skill matrices tied to official occupation catalogs: ESCO in Europe and CBO in Brazil.'] },
+      { id: 'technical-decisions', heading: 'Technical decisions', body: ["I separated what the AI proposes from what the code decides. With the same inputs the plan always comes out the same, and evidence only counts if it's a literal excerpt of the person's text, checked by the code."] },
     ],
   },
 };

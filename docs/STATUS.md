@@ -1,13 +1,13 @@
 # Portfolio status
 
-Updated 2026-12-24 (afternoon) from GitHub. At most 30 lines; rules and confirmed facts live in `CLAUDE.md`.
+Updated 2026-12-30 from GitHub. At most 30 lines; rules and confirmed facts live in `CLAUDE.md`.
 
 ## Live
 
 - `main` is production: every merge deploys by itself to ryancosta.vercel.app.
 - The whole site entered `main` through PR #1 (2026-12-04).
 - The résumé links pointed to PDFs that did not exist in `public/`; PR #2 added the PDFs (without the phone number) and is merged into `main`, so the links work.
-- PR #5 (2026-12-22): seven new projects (Ipsis, Trama, Extrator de Documentos, Bit a Bit, Gradus, AI Vision Pan/Tilt and Avaliação de Gamificação), each with a cover. Their "O que aprendi" section is in brackets until Ryan writes it.
+- PR #5 (2026-12-22): seven new projects (Ipsis, Trama, Extrator de Documentos, Bit a Bit, Gradus, AI Vision Pan/Tilt and Avaliação de Gamificação), each with a cover. Their texts were rewritten in the version Ryan approved on 2026-12-30: Context, What I did, Results (Ipsis) and a closing "Decisões técnicas" / "Technical decisions" section in place of the bracketed "O que aprendi".
 - The GitHub default branch is `main` (switched on 2026-12-23).
 - Compact project cards on mobile (PR #20, merged 2026-12-23) bring the main page to 10 screens at 390 × 844. With 13 full cards it measured 13,146 px, 15.6 screens.
 - Section title "Projetos pessoais, estudos, TCC e freelance" / "Personal projects, studies, thesis and freelance" (PR #22, merged 2026-12-24); with it the main page is PT 8,436 px, EN 8,415 px (target ≤ 8,440).
@@ -17,7 +17,7 @@ Also merged on 2026-12-23: unit tests, SEO and security-header fixes (#8, #9, #1
 ## Next step
 
 1. Nothing left that a session can do on its own: every item now depends on Ryan.
-2. Ryan: the "O que aprendi" text of the seven new projects (in brackets on the live site), the 404 page text, a higher-resolution photo with a tighter crop, the Ensino and Evóikio covers that break the pattern, ESLint (new dependencies), the Trama spec approval (reopened by #20 and #22, which changed the `CLAUDE.md` hash) and whether to remove the old `new-portfolio` copy on Vercel.
+2. Ryan: the 404 page text, a higher-resolution photo with a tighter crop, the Ensino and Evóikio covers that break the pattern, ESLint (new dependencies), the Trama spec approval (reopened by #20 and #22, which changed the `CLAUDE.md` hash) and whether to remove the old `new-portfolio` copy on Vercel.
 
 ## Rules for any session
 

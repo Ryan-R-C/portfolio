@@ -1,6 +1,6 @@
 # CLAUDE.md — Ryan Costa's portfolio
 
-Project memory for future sessions. Read it before touching the code or the content.
+Project rules for future sessions. Read it, then `.claude/MEMORY.md` (where the last session stopped), before touching the code or the content.
 
 This file is the full set of rules. `AGENTS.md` is a short summary of it for any coding agent: **when you change a rule here, update `AGENTS.md` in the same commit.**
 
@@ -8,7 +8,7 @@ This file is the full set of rules. `AGENTS.md` is a short summary of it for any
 
 Ryan Costa's personal site, **Senior Full Stack AI Engineer** ("Engenheiro de IA Full Stack Sênior"; the formal title at Stefanini, "Desenvolvedor Full Stack Sênior", appears only in the career history). Audience: recruiters in Brazil and remote roles. Bilingual PT/EN.
 
-- Repository: `Ryan-R-C/portfolio`. PR #1 (the whole site) was merged into `main` on 2026-12-04. **`main` is the production branch: every push/merge to it deploys by itself to ryancosta.vercel.app.** New work goes on its own branch, cut from `main`, and enters through a new PR to `main`. The GitHub default branch is `main`.
+- Repository: `Ryan-R-C/portfolio`. PR #1 (the whole site) was merged into `main` on 2026-12-04. **`main` is the production branch: every push/merge to it deploys by itself to ryancosta.vercel.app.** New work enters through PRs, stacked as "Sessions and agents" describes; the first branch of a stack is cut from `main`. The GitHub default branch is `main`.
 - Reference design (canvas on claude.ai): https://claude.ai/artifact/6A5gZWagrsayEyxVioW9b7 — desktop, mobile, dark hero, component and project page artboards. The code is the source of truth; the canvas was kept in sync with the texts, but still has covers drawn in CSS.
 - Production: **https://ryancosta.vercel.app** (Vercel project `ryancosta`, team ryanrcs-projects; also answers at ryanrc.vercel.app and ryan-costa.vercel.app). `NEXT_PUBLIC_SITE_URL` is set in production. The `new-portfolio` and `new-portfolio-16cx` projects are the old site — do not touch them.
 - The approved briefing ("Contexto para o novo design", 2026-11-29) prevails over the audit of the old site.
@@ -100,9 +100,18 @@ Today's state (what is live, open PRs and next step) lives in `docs/STATUS.md`, 
 
 - Check visual changes with `next build` + `next start` and Playwright screenshots at 1440 and 390 px (also 320 px for horizontal scrolling), light and dark themes.
 - Language: this file, new docs, commit messages (Conventional Commits, e.g. `docs: …`, `fix: …`) and PR titles and bodies are in English. The site text stays in both languages (`content/pt.ts` and `content/en.ts`), and docs that already exist in Portuguese stay that way until someone translates them on purpose.
-- Commits carry the environment's attribution lines; push to the work branch and open a PR to `main` (only when Ryan asks). A manual Vercel deploy (`create_deployment` with `target: production` from the branch) only in an emergency — the normal path is the merge into `main`.
+- Commits carry the environment's attribution lines; push to the work branch and open a PR (see "Sessions and agents" for stacking). A manual Vercel deploy (`create_deployment` with `target: production` from the branch) only in an emergency — the normal path is the merge into `main`.
 - Before calling something done: `npx tsc --noEmit`, `npm run build` and the link sweep (every page 200, one `h1`, images with `alt`, PDFs 200).
 - Licensing: code is MIT; the site's written content, images, photos, logos and résumés are © Ryan Costa, all rights reserved (see `LICENSE`, `NOTICE.md` and the README). Keep that split when adding files.
+
+## Sessions and agents
+
+How every session works here (the owner's plan of 2026-12-31). Talk to the owner in Portuguese; code, docs, commits and PRs stay in English.
+
+- **Memory:** `.claude/MEMORY.md` (plain text, committed: a cloud session loses whatever is not in the repository). It holds the current step of the plan, the next step, the open PRs with their merge order, the owner's decisions and the ones still pending. Read it at the start of every session; update it at the end of every step, in the same PR. `docs/STATUS.md` stays the public summary of what is live.
+- **Stacked PRs:** one branch and one PR per task. The first branches from `main`; each next one branches from the previous still-open PR and targets its branch. Every PR description starts with its place in the stack and the merge order. Never merge, and ask for a merge only with green CI and no conflict with the base. Head branches are not deleted automatically, so right after a PR merges, switch the next one's base to `main` (and recheck CI and conflicts); a PR left on an old base merges there and needs a rescue PR.
+- **Swarm:** the session is the orchestrator: it plans, delegates and reviews. Each task goes to an implementer subagent in its own git worktree (the Agent tool with `isolation: "worktree"`; one worktree and one branch per task, stacked as above), then a separate reviewer subagent reads the diff before the PR is presented. At most two subagents at a time. The orchestrator checks the result itself (tests, build, screenshots) and does not take a subagent's report as proof.
+- **Compaction:** when a step ends (PR open, CI green, `.claude/MEMORY.md` updated), compact the session (`/compact` with a summary focused on the next step) before starting the next one.
 
 ## Trama (trama-agent plugin)
 
@@ -112,7 +121,7 @@ This repository adopted Trama in `ADOPTION` mode (`.trama/config.toml`). With th
 - **Gates:** only the owner types `/trama-agent:approve spec docs/spec/02-rules.md` and `/trama-agent:approve plan <plan>`. No session runs `trama approve` or edits `.trama/approvals/`.
 - **Sources:** rules in `CLAUDE.md`, indexed with its hash in `docs/spec/02-rules.md`. Plan: the "Next step" section of `docs/STATUS.md`. Changed a rule? Update its hash in the same commit; that reopens the spec gate.
 - **Plan:** when Trama calls `trama-agent:plan`, turn only the next piece of the project plan into tasks in `docs/plans/`. Do not replan the project.
-- **Implement:** a task, or a card in Approved or In Progress, is implemented as "Workflow" above says: one branch per task, PR without merge, CI green. A new fact about the owner only with his confirmation, and never the phone number. Do not use `trama-agent:implement`, which generates Python skeletons in the Trama scaffold format.
+- **Implement:** a task, or a card in Approved or In Progress, is implemented as "Workflow" and "Sessions and agents" above say: one branch per task, stacked PR without merge, CI green. A new fact about the owner only with his confirmation, and never the phone number. Do not use `trama-agent:implement`, which generates Python skeletons in the Trama scaffold format.
 - **Architecture:** ADR `docs/adr/0001` points to the decisions that already exist; do not call `trama-agent:architecture` to redesign.
 - **Without the CLI:** if `uv run trama` fails (CLI not installed), follow this `CLAUDE.md` as before and tell the owner. Never treat a gate as approved.
 - **Review:** `npm run lint && npm run build` and the PR's CI; then `trama-agent:review <ID>` writes `docs/reviews/<ID>.md`.

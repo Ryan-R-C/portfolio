@@ -12,12 +12,12 @@ Updated 2026-12-31 from GitHub. At most 30 lines; rules and confirmed facts live
 - Compact project cards on mobile (#20, 2026-12-23; 13 full cards had measured 15.6 screens) and the section title "Projetos pessoais, estudos, TCC e freelance" / "Personal projects, studies, thesis and freelance" (#22, 2026-12-24) keep the main page at 10 screens at 390 × 844: PT 8,436 px, EN 8,415 px (target ≤ 8,440).
 - On 2026-12-30: browser language and theme with tests (#32; Ryan kept `en`, not `en-US`, for the English `lang`/`hreflang`), footer year from the build date (#33), browser bar color that follows the page theme (#34; #33 and #34 reached `main` through #35) and the detailed Extrator cover (#31).
 
-Also merged on 2026-12-23: unit tests, SEO and security-header fixes (#8, #9, #11 to #18 through #19) and the English README and agent docs (#6, #7, #10). On 2026-12-24: #21 and #23 (this file), #22 and #24 (JSON-LD that describes each project and the owner, and a home meta description that matches the hero; it reached `main` through #25). CI on `main` green; with the final project texts the main page is still PT 8,436 px, EN 8,415 px on mobile. The GitHub default branch is `main` (2026-12-23). Open PRs change with every merge, so check GitHub before you start.
+Also merged on 2026-12-23: unit tests, SEO and security-header fixes (#8, #9, #11 to #18 through #19) and the English README and agent docs (#6, #7, #10). On 2026-12-24: #21 and #23 (this file), #22 and #24 (JSON-LD that describes each project and the owner, and a home meta description that matches the hero; it reached `main` through #25). CI on `main` green; with the final project texts the main page is still PT 8,436 px, EN 8,415 px on mobile. The GitHub default branch is `main` (2026-12-23). Open PRs change with every merge, so check GitHub and `.claude/MEMORY.md` before you start.
 
 ## Next step
 
 1. Nothing left that a session can do on its own: every item now depends on Ryan.
-2. Ryan: the 404 page text, a higher-resolution photo with a tighter crop, the Ensino and Evóikio covers that break the pattern, ESLint (new dependencies), the Trama spec approval (reopened by #20, #22 and #32, which changed the `CLAUDE.md` hash) and whether to remove the old `new-portfolio` copy on Vercel.
+2. Ryan: the 404 page text, a higher-resolution photo with a tighter crop, the Ensino and Evóikio covers that break the pattern, ESLint (new dependencies), the Trama spec approval (reopened by #20, #22, #32 and the agent-workflow PR, which changed the `CLAUDE.md` hash) and whether to remove the old `new-portfolio` copy on Vercel.
 
 ## Rules for any session
 

@@ -51,12 +51,13 @@ CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm test`, `npm run lint`, `npm 
 
 ## Workflow
 
-1. Read `CLAUDE.md` and `docs/STATUS.md`.
-2. One branch per task, cut from `main` (also the GitHub default branch). One PR per branch, targeting `main`.
-3. Never push to `main` and never merge; the owner merges.
-4. Update `docs/STATUS.md` in the same PR when the state changes.
-5. Visual changes: check with `next build` + `next start` at 1440, 390 and 320 px, light and dark themes.
+1. Read `CLAUDE.md`, `.claude/MEMORY.md` (where the last session stopped) and `docs/STATUS.md`. Talk to the owner in Portuguese.
+2. One branch and one PR per task, stacked: the first from `main`, each next one on the previous open PR's branch, with the stack position and merge order at the top of the description. Right after a PR merges, switch the next one's base to `main`.
+3. Never push to `main` and never merge; the owner merges. Ask for a merge only with green CI and no conflict.
+4. Orchestrate: one implementer subagent per task in its own git worktree, then a separate reviewer subagent (at most two at a time); check the result yourself.
+5. At the end of each step, update `.claude/MEMORY.md` (and `docs/STATUS.md` when what is live changes) in the same PR, then compact the session.
+6. Visual changes: check with `next build` + `next start` at 1440, 390 and 320 px, light and dark themes.
 
 ## Definition of done
 
-CI is green on the PR (`npm ci`, `npm run lint`, `npm run build`), plus the link sweep from `CLAUDE.md` for changes that touch pages (every page 200, one `h1`, images with `alt`, PDFs 200).
+CI is green on the PR (`npm ci`, `npm test`, `npm run lint`, `npm run build`, `npm run check:site`) and it has no conflict with its base, plus the link sweep from `CLAUDE.md` for changes that touch pages (every page 200, one `h1`, images with `alt`, PDFs 200).

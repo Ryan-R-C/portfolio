@@ -8,7 +8,7 @@ phone number or the Admissão Digital client's name here.
 Updated: 2026-12-31
 
 CURRENT STEP
-- Agent workflow (this PR): CLAUDE.md "Sessions and agents" (memory, stacked
+- Agent workflow (#37): CLAUDE.md "Sessions and agents" (memory, stacked
   PRs, swarm in worktrees, compaction), AGENTS.md aligned, this file created.
 
 NEXT STEP
@@ -17,7 +17,7 @@ NEXT STEP
   if a stacked PR merged into an old base, open a rescue PR to main.
 
 OPEN PRS AND MERGE ORDER
-- This PR (1 of 1, on main). Nothing else open.
+- #37 (1 of 1, on main). Nothing else open.
 
 OWNER DECISIONS (taken)
 - 2026-12-30: keep "en" (not "en-US") for the English <html lang> and hreflang.

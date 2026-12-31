@@ -17,7 +17,7 @@ Also merged on 2026-12-23: unit tests, SEO and security-header fixes (#8, #9, #1
 ## Next step
 
 1. Nothing left that a session can do on its own: every item now depends on Ryan.
-2. Ryan: the 404 page text, a higher-resolution photo with a tighter crop, the Ensino and Evóikio covers that break the pattern, ESLint (new dependencies), the Trama spec approval (reopened by #20, #22, #32 and the agent-workflow PR, which changed the `CLAUDE.md` hash) and whether to remove the old `new-portfolio` copy on Vercel.
+2. Ryan: the 404 page text, a higher-resolution photo with a tighter crop, the Ensino and Evóikio covers that break the pattern, ESLint (new dependencies), the Trama spec approval (reopened by #20, #22, #32 and #37, which changed the `CLAUDE.md` hash) and whether to remove the old `new-portfolio` copy on Vercel.
 
 ## Rules for any session
 

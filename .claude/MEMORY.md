@@ -8,7 +8,7 @@ phone number or the Admissão Digital client's name here.
 Updated: 2027-01-01
 
 CURRENT STEP
-- Theme token guard tests (this PR): dark fallback = chosen dark, bar color
+- Theme token guard tests (#38): dark fallback = chosen dark, bar color
   = --bg, text contrast ≥ 4.5 in both themes. Audit on 2027-01-01 found
   every visible text above WCAG AA in both themes and every focusable element
   with a visible ring; the mobile menu traps focus and Esc returns it.
@@ -18,10 +18,10 @@ NEXT STEP
   owner decision (see PENDING). Check GitHub for new open PRs and merges first;
   if a stacked PR merged into an old base, open a rescue PR to main.
 - The footer year comes from the build date: production showed © 2026 until
-  the first merge of 2027 (this PR rebuilds it).
+  the first merge of 2027 (#38 rebuilds it).
 
 OPEN PRS AND MERGE ORDER
-- This PR (1 of 1, on main). Nothing else open.
+- #38 (1 of 1, on main). Nothing else open.
 
 OWNER DECISIONS (taken)
 - 2026-12-30: keep "en" (not "en-US") for the English <html lang> and hreflang.

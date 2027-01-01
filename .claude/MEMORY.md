@@ -45,6 +45,6 @@ PENDING (owner decides; do not choose for him)
 - Trama spec approval (reopened by every CLAUDE.md change; last one #37).
 - Whether to remove the old new-portfolio copy on Vercel.
 
-LAST VERIFIED STATE (main 247d13e, after #37)
+LAST VERIFIED STATE (this branch: main 247d13e + #38 + this PR)
 - CI green; npm test 88 pass; check:site 30 pages OK.
 - Mobile main page at 390 x 844: PT 8,436 px, EN 8,415 px (limit 8,440).

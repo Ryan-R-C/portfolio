@@ -40,7 +40,7 @@ PENDING (owner decides; do not choose for him)
 - Higher-resolution photo with a tighter crop.
 - Ensino and Evóikio covers that break the cover pattern.
 - ESLint (new dependencies).
-- Trama spec approval (reopened by every CLAUDE.md change, this PR included).
+- Trama spec approval (reopened by every CLAUDE.md change; last one #37).
 - Whether to remove the old new-portfolio copy on Vercel.
 
 LAST VERIFIED STATE (main 247d13e, after #37)

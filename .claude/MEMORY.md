@@ -8,10 +8,11 @@ phone number or the Admissão Digital client's name here.
 Updated: 2027-01-01
 
 CURRENT STEP
-- Theme token guard tests (#38): dark fallback = chosen dark, bar color
-  = --bg, text contrast ≥ 4.5 in both themes. Audit on 2027-01-01 found
-  every visible text above WCAG AA in both themes and every focusable element
-  with a visible ring; the mobile menu traps focus and Esc returns it.
+- Sitemap and robots tests (#39, stacked on #38): every project in both
+  languages, reciprocal hreflang with x-default → en, robots points to the
+  sitemap. Audit on 2027-01-01: the home HTML is 34 KB gzipped (most of it the
+  App Router payload), Lighthouse had 92–100, so no performance change.
+- Before: theme token guard tests (#38).
 
 NEXT STEP
 - Nothing left that a session can do alone: every remaining item waits on an
@@ -21,7 +22,8 @@ NEXT STEP
   the first merge of 2027 (#38 rebuilds it).
 
 OPEN PRS AND MERGE ORDER
-- #38 (1 of 1, on main). Nothing else open.
+- #38 (1 of 2, on main), then #39 (2 of 2, on #38's branch). Merge #38
+  first; then switch #39's base to main before merging it.
 
 OWNER DECISIONS (taken)
 - 2026-12-30: keep "en" (not "en-US") for the English <html lang> and hreflang.
@@ -43,6 +45,6 @@ PENDING (owner decides; do not choose for him)
 - Trama spec approval (reopened by every CLAUDE.md change; last one #37).
 - Whether to remove the old new-portfolio copy on Vercel.
 
-LAST VERIFIED STATE (main 247d13e, after #37)
-- CI green; npm test 84 pass; check:site 30 pages OK.
+LAST VERIFIED STATE (this branch: main 247d13e + #38 + #39)
+- CI green; npm test 88 pass; check:site 30 pages OK.
 - Mobile main page at 390 x 844: PT 8,436 px, EN 8,415 px (limit 8,440).
